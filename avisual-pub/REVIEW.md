@@ -6,6 +6,8 @@
 
 **Voix (mise à jour)** : la voix Gemini jugée trop robotique est remplacée par **Seed TTS 3.0 (Scenario), voix française native « Nicolas »**, consigne « chaleureux, naturel et souriant » (2 crédits). Nouveau texte en phrases courtes, découpé en 11 morceaux calés sur les actions : « En plein service… qui répond à vos avis ? » / « Avisual répond pour vous, avec votre ton. » / « Et c'est publié sur Google. » / « Un client est déçu ? » / « Avisual prépare une réponse, » / « et vous l'envoie par SMS. » / « Vous la publiez… ou vous répondez vous-même. » / « De une à trois étoiles, c'est toujours vous qui validez. » / « Bistrots, boulangeries, coiffeurs… » / « Avisual. » / « Voyez comment ça marche, sur avisual point F R. » La transcription automatique reconnaît bien « Avisual » et « avisual.fr ». La voix de femme (« Ségolène ») a été refusée par le contrôle de la session : non générée.
 
+**Voix dynamique + musique (dernière version)** : voix Seed TTS « Nicolas » regénérée avec la consigne « énergique, enjoué, rythmé, ton pub dynamique » et un débit ×1,1 (21,8 s de voix au lieu de 24,6 s ; 2 crédits). Musique ElevenLabs Music v2.5 via Scenario (pop acoustique 118 BPM, sans paroles ; ~28 crédits), une mesure répétée (12,2–14,3 s) pour que sa conclusion tombe sur la fin de la voix (~26,5 s) ; volume 0,2 : la musique seule est ~10 dB sous les passages parlés (≈ -27 dB contre ≈ -17 dB). Ambiance bistrot abaissée (0,5) et arrêtée à 21 s, bruits de frappe atténués. Mix final -15,0 LUFS, crête -2,1 dBFS, aucun silence total ; la voix est retranscrite mot pour mot sous la musique.
+
 **Rythme et lisibilité (dernière passe)** : coup de zoom (×1,04) sur « Publiée sur Google » à 6,6 s ; coup de zoom (×1,035) sur le SMS quand « Publier » s'allume (15,3 s) ; sous-titres passés de 40 à 46 px ; appel à l'action « Voir comment ça marche » à 23,7 s et avisual.fr à 23,9 s (4,1 s jusqu'à la fin), la flèche avance une fois à 25,6 s. Son final : -14,9 LUFS, crête -2,5 dBFS.
 
 ### Déroulé
@@ -34,7 +36,7 @@ Chaque étape a son texte à l'écran : accroche, carte d'avis, statut « Publi�
 ### Choix et limites
 
 - **Voix** : voir la mise à jour en tête (Seed TTS « Nicolas »).
-- **Musique** : aucune (pas de source gratuite ; ElevenLabs Music via Scenario = 30 crédits). L'ambiance de bistrot reste basse sous la voix.
+- **Musique** : ElevenLabs Music v2.5 (Scenario), basse sous la voix (voir en tête).
 - La carte « En attente » réduite (×0,72) a ses textes secondaires (« Avis de Google ») sous 28 px : elle sert de rappel, l'information principale est dans le SMS et le grand message.
 - Avertissements gardés : `line_unread` sur le statut au moment du fouetté (il a été lisible 2,75 s avant) et sur le brouillon du SMS (le brouillon complet n'a pas besoin d'être lu, les boutons oui) ; `content_overlap` pendant les transitions.
 - Prononciation d'« Avisual » : la transcription de la nouvelle voix reconnaît « Avisual » (à confirmer à l'oreille).
