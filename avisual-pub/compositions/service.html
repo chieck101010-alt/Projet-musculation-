@@ -223,6 +223,8 @@
       tl.to("#svc-ago", { opacity: 1, duration: 0.2 }, T.done);
       tl.to("#svc-bg", { height: H.done, duration: 0.3, ease: "expo.out" }, T.done - 0.05);
       tl.fromTo("#svc-status", { opacity: 0, scale: 0.7, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.9)" }, T.done);
+      // coup de zoom sur « Publiée sur Google », puis tenue
+      tl.to("#svc-cam", { scale: 1.04, duration: 0.35, ease: "expo.out" }, T.done + 0.05);
 
       // --- tenue : le statut reste lisible ; la photo bouge doucement derrière ---
       tl.to("#svc-photo-move", { scale: 1.0, x: 16, duration: 2.0, ease: "power2.inOut" }, T.back);

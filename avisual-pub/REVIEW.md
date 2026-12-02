@@ -6,6 +6,8 @@
 
 **Voix (mise à jour)** : la voix Gemini jugée trop robotique est remplacée par **Seed TTS 3.0 (Scenario), voix française native « Nicolas »**, consigne « chaleureux, naturel et souriant » (2 crédits). Nouveau texte en phrases courtes, découpé en 11 morceaux calés sur les actions : « En plein service… qui répond à vos avis ? » / « Avisual répond pour vous, avec votre ton. » / « Et c'est publié sur Google. » / « Un client est déçu ? » / « Avisual prépare une réponse, » / « et vous l'envoie par SMS. » / « Vous la publiez… ou vous répondez vous-même. » / « De une à trois étoiles, c'est toujours vous qui validez. » / « Bistrots, boulangeries, coiffeurs… » / « Avisual. » / « Voyez comment ça marche, sur avisual point F R. » La transcription automatique reconnaît bien « Avisual » et « avisual.fr ». La voix de femme (« Ségolène ») a été refusée par le contrôle de la session : non générée.
 
+**Rythme et lisibilité (dernière passe)** : coup de zoom (×1,04) sur « Publiée sur Google » à 6,6 s ; coup de zoom (×1,035) sur le SMS quand « Publier » s'allume (15,3 s) ; sous-titres passés de 40 à 46 px ; appel à l'action « Voir comment ça marche » à 23,7 s et avisual.fr à 23,9 s (4,1 s jusqu'à la fin), la flèche avance une fois à 25,6 s. Son final : -14,9 LUFS, crête -2,5 dBFS.
+
 ### Déroulé
 
 | Temps | À l'écran | Voix off |

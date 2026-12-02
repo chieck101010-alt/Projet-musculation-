@@ -238,7 +238,7 @@
 
       // --- état de départ = fin de la scène précédente ---
       gsap.set("#acc-photo-move", { scale: 1.0, x: 16 }); gsap.set("#acc-img2", { opacity: 0 });
-      gsap.set("#acc-card1", { rotationX: 5, rotationY: -5 });
+      gsap.set("#acc-card1", { rotationX: 5, rotationY: -5 }); gsap.set("#acc-cam1", { scale: 1.04 });
       gsap.set("#acc1-head", { z: 6 }); gsap.set("#acc1-rate", { z: 6 }); gsap.set("#acc1-text", { z: 14 }); gsap.set("#acc1-reply", { z: 28 }); gsap.set("#acc1-status", { z: 52 });
       gsap.set("#acc2-head", { z: 6 }); gsap.set("#acc2-rate", { z: 6 }); gsap.set("#acc2-text", { z: 14 });
       gsap.set("#acc2-reply", { z: 28, transformOrigin: "0% 0%" }); gsap.set("#acc2-status", { z: 52, opacity: 0 }); gsap.set("#acc2-reply-in", { opacity: 0 });
@@ -286,6 +286,8 @@
 
       // --- les deux options : « Publier », puis « Je réponds moi-même » ---
       tl.fromTo("#acc-ring-pub", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, T.pub);
+      // coup de zoom sur le choix : les deux boutons se rapprochent
+      tl.fromTo("#acc-sms-cam", { scale: 1, transformOrigin: "50% 75%" }, { scale: 1.035, transformOrigin: "50% 75%", duration: 0.4, ease: "expo.out" }, T.pub - 0.05);
       tl.to("#acc-btn-pub", { keyframes: { scale: [1, 1.06, 1] }, duration: 0.45, ease: "power2.out" }, T.pub);
       tl.to("#acc-ring-pub", { opacity: 0, duration: 0.25 }, T.moi - 0.05);
       tl.fromTo("#acc-ring-moi", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, T.moi);
