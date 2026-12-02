@@ -10,14 +10,14 @@
 
 | Temps | À l'écran | Voix off |
 |---|---|---|
-| 0,0–2,9 | Accroche « En plein service, qui répond à vos avis ? » dès l'image 0 ; pastille « Nouvel avis » qui vibre (0,3 s) ; la carte 5 étoiles arrive à 0,6 s avec « Le magret était parfait ! » lisible dès 1,0 s | « En plein service, qui répond à vos avis Google ? » |
-| 2,9–6,5 | La carte monte ; « Avisual écrit » 0,5 s ; réponse tapée en 1,4 s (« Julie » et « magret » surlignés) | « Avisual répond aux avis positifs avec votre ton, » |
-| 6,55–9,3 | « ✓ Publiée sur Google » (40 px) tenu 2,75 s | « directement sur votre fiche Google. » |
+| 0,0–2,9 | Accroche « En plein service, qui répond à vos avis ? » dès l'image 0 ; pastille « Nouvel avis » qui vibre (0,3 s) ; la carte 5 étoiles arrive à 0,6 s avec « Le magret était parfait ! » lisible dès 1,0 s | « En plein service… qui répond à vos avis ? » |
+| 2,9–6,5 | La carte monte ; « Avisual écrit » 0,5 s ; réponse tapée en 1,4 s (« Julie » et « magret » surlignés) | « Avisual répond pour vous, avec votre ton. » |
+| 6,55–9,3 | « ✓ Publiée sur Google » (40 px) tenu 2,75 s | « Et c'est publié sur Google. » |
 | 9,3–11,6 | Titre plein écran « Un client est déçu ? », puis la carte 2 étoiles « On a attendu trop longtemps. » | « Un client est déçu ? » |
-| 11,6–16,6 | Le brouillon part dans le SMS d'Avisual agrandi ; la carte passe « En attente de votre accord » ; les boutons « Publier » puis « Je réponds moi-même » s'allument (cadre jaune), les deux restent visibles ~2,7 s | « Vous recevez une proposition par SMS, » |
-| 16,9–21,0 | Message principal « ★★★ Avis de 1 à 3 étoiles • Vous validez la réponse », carte en attente dessous | « et vous gardez le dernier mot. » |
-| 21,0–23,0 | Terrasse de bistrot → boulangerie → salon de coiffure | « Avisual, pour les commerces de quartier. » |
-| 23,1–28,0 | Logo, « Vos avis Google. Vos réponses. Votre ton. », bouton « Voir comment ça marche → », **avisual.fr** souligné (visible de 24,1 à 28 s) | — |
+| 11,6–16,6 | Le brouillon part dans le SMS d'Avisual agrandi ; la carte passe « En attente de votre accord » ; les boutons « Publier » puis « Je réponds moi-même » s'allument (cadre jaune), les deux restent visibles ~2,7 s | « Avisual prépare une réponse, et vous l'envoie par SMS. Vous la publiez… ou vous répondez vous-même. » |
+| 16,9–21,0 | Message principal « ★★★ Avis de 1 à 3 étoiles • Vous validez la réponse », carte en attente dessous | « De une à trois étoiles, c'est toujours vous qui validez. » |
+| 21,0–23,0 | Terrasse de bistrot → boulangerie → salon de coiffure | « Bistrots, boulangeries, coiffeurs… » |
+| 23,1–28,0 | Logo, « Vos avis Google. Vos réponses. Votre ton. », bouton « Voir comment ça marche → », **avisual.fr** souligné (visible de 24,1 à 28 s) | « Avisual. Voyez comment ça marche, sur avisual point F R. » |
 
 ### Sans le son
 
@@ -35,7 +35,7 @@ Chaque étape a son texte à l'écran : accroche, carte d'avis, statut « Publi�
 - **Musique** : aucune (pas de source gratuite ; ElevenLabs Music via Scenario = 30 crédits). L'ambiance de bistrot reste basse sous la voix.
 - La carte « En attente » réduite (×0,72) a ses textes secondaires (« Avis de Google ») sous 28 px : elle sert de rappel, l'information principale est dans le SMS et le grand message.
 - Avertissements gardés : `line_unread` sur le statut au moment du fouetté (il a été lisible 2,75 s avant) et sur le brouillon du SMS (le brouillon complet n'a pas besoin d'être lu, les boutons oui) ; `content_overlap` pendant les transitions.
-- Prononciation d'« Avisual » à vérifier à l'oreille (la transcription entend « Avis Euro »).
+- Prononciation d'« Avisual » : la transcription de la nouvelle voix reconnaît « Avisual » (à confirmer à l'oreille).
 - Droits commerciaux de la formule gratuite Scenario non vérifiés.
 
 ## V1 — `renders/avisual-pub-28s-9x16.mp4`
