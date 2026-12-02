@@ -19,33 +19,35 @@
 
     /* ---------- signature sur fond bleu clair ---------- */
     #sig-end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    #sig-logo { position: absolute; left: 0; top: 436px; width: 1080px; display: flex; align-items: center; justify-content: center; gap: 30px; }
-    #sig-mark { height: 140px; width: auto; display: block; }
-    #sig-word { font-size: 120px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: #18181b; }
+    #sig-logo { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+    #sig-mark { height: 120px; width: auto; display: block; }
+    #sig-word { font-size: 104px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: #18181b; }
     #sig-word .l { display: inline-block; }
-    #sig-tag { position: absolute; left: 60px; top: 650px; width: 960px; text-align: center; font-size: 78px; line-height: 1.06; font-weight: 600;
+    #sig-tag { position: absolute; left: 60px; top: 470px; width: 960px; text-align: center; font-size: 76px; line-height: 1.06; font-weight: 600;
       letter-spacing: -0.025em; color: #18181b; }
     #sig-tag .line { display: block; }
-    #sig-cta-row { position: absolute; left: 0; top: 970px; width: 1080px; display: flex; justify-content: center; }
-    #sig-cta { display: flex; align-items: center; gap: 20px; height: 124px; padding: 0 50px 0 58px; border-radius: 30px; background: #18181b; color: #fff;
-      font-size: 56px; font-weight: 600; letter-spacing: -0.02em; box-shadow: 0 30px 60px -28px rgba(0,0,0,.55); }
-    #sig-cta svg { width: 50px; height: 50px; }
+    #sig-cta-row { position: absolute; left: 0; top: 728px; width: 1080px; display: flex; justify-content: center; }
+    #sig-url { position: absolute; left: 0; top: 872px; width: 1080px; text-align: center; font-size: 84px; font-weight: 700; letter-spacing: -0.035em; color: #18181b; line-height: 1; }
+    #sig-url span { display: inline-block; padding-bottom: 10px; background-image: linear-gradient(#fbbc05, #fbbc05); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 8px; }
+    #sig-cta { display: flex; align-items: center; gap: 18px; height: 108px; padding: 0 44px 0 52px; border-radius: 28px; background: #18181b; color: #fff;
+      font-size: 44px; font-weight: 600; letter-spacing: -0.015em; box-shadow: 0 30px 60px -28px rgba(0,0,0,.55); }
+    #sig-cta svg { width: 46px; height: 46px; }
   </style>
 
   <div id="root" data-composition-id="signature" data-width="1080" data-height="1920">
     <!-- 3 commerces de quartier (photos officielles du site, agrandies) -->
-    <div id="sig-shot1" class="sig-shot clip" data-start="0" data-duration="0.84">
+    <div id="sig-shot1" class="sig-shot clip" data-start="0" data-duration="0.8">
       <div class="sig-win" id="sig-win1"><div class="sig-move" id="sig-move1"><img id="sig-img1" src="assets/decors/bistrot-terrasse.jpg" alt="Terrasse de bistrot" /></div></div>
     </div>
-    <div id="sig-shot2" class="sig-shot clip" data-start="0.74" data-duration="0.84">
+    <div id="sig-shot2" class="sig-shot clip" data-start="0.7" data-duration="0.8">
       <div class="sig-win" id="sig-win2"><div class="sig-move" id="sig-move2"><img id="sig-img2" src="assets/decors/boulangerie.jpg" alt="Boulanger et croissants" /></div></div>
     </div>
-    <div id="sig-shot3" class="sig-shot clip" data-start="1.48" data-duration="1.2">
+    <div id="sig-shot3" class="sig-shot clip" data-start="1.4" data-duration="1.0">
       <div class="sig-win" id="sig-win3"><div class="sig-move" id="sig-move3"><img id="sig-img3" src="assets/decors/coiffeur.jpg" alt="Salon de coiffure" /></div></div>
     </div>
 
     <!-- Signature : logo noir, promesse, adresse -->
-    <div id="sig-end" class="clip" data-start="2.3" data-duration="3.7">
+    <div id="sig-end" class="clip" data-start="2.0" data-duration="5.0">
       <div id="sig-logo">
         <img id="sig-mark" src="assets/logo/avisual-mark.png" alt="" />
         <span id="sig-word"><span class="l">A</span><span class="l">v</span><span class="l">i</span><span class="l">s</span><span class="l">u</span><span class="l">a</span><span class="l">l</span></span>
@@ -57,37 +59,39 @@
       </p>
       <div id="sig-cta-row">
         <div id="sig-cta">
-          avisual.fr
+          Voir comment ça marche
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </div>
+      <p id="sig-url"><span>avisual.fr</span></p>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
-    // temps locaux (0 = 22,0 s du film)
+    // temps locaux (0 = 21,0 s du film)
     // raccords fouettés : l'image arrive floue de la droite et se pose ; elle repart floue vers la gauche
     const shots = [
-      { win: "#sig-win1", move: "#sig-move1", tin: 0.0, tout: 0.74 },
-      { win: "#sig-win2", move: "#sig-move2", tin: 0.74, tout: 1.48 },
-      { win: "#sig-win3", move: "#sig-move3", tin: 1.48, tout: null },
+      { win: "#sig-win1", move: "#sig-move1", tin: 0.0, tout: 0.7 },
+      { win: "#sig-win2", move: "#sig-move2", tin: 0.7, tout: 1.4 },
+      { win: "#sig-win3", move: "#sig-move3", tin: 1.4, tout: null },
     ];
-    shots.forEach((s, i) => {
-      tl.fromTo(s.win, { x: 360, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, s.tin);
-      tl.fromTo(s.move, { scale: 1.1 }, { scale: 1.0, duration: 1.0, ease: "power2.out" }, s.tin);
+    shots.forEach((s) => {
+      tl.fromTo(s.win, { x: 360, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, s.tin);
+      tl.fromTo(s.move, { scale: 1.1 }, { scale: 1.0, duration: 0.9, ease: "power2.out" }, s.tin);
       if (s.tout !== null) tl.to(s.win, { x: -360, filter: "blur(18px)", opacity: 0, duration: 0.1, ease: "power3.in" }, s.tout);
     });
     // le salon de coiffure recule et laisse place au fond bleu clair
-    tl.to("#sig-win3", { scale: 0.35, opacity: 0, duration: 0.38, ease: "power3.in" }, 2.22);
+    tl.to("#sig-win3", { scale: 0.35, opacity: 0, duration: 0.36, ease: "power3.in" }, 2.0);
 
-    // logo noir : le symbole se pose, puis le nom lettre par lettre
-    tl.fromTo("#sig-mark", { opacity: 0, scale: 0.6, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.42);
-    tl.fromTo("#sig-word .l", { opacity: 0.0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.035, ease: "power2.out" }, 2.55);
-    // promesse, ligne par ligne
-    tl.fromTo("#sig-tag .line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.17, ease: "power2.out" }, 2.85);
-    // adresse : visible de 25,0 s à 28,0 s
-    tl.fromTo("#sig-cta", { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 3.0);
+    // logo noir, puis le slogan ligne par ligne
+    tl.fromTo("#sig-mark", { opacity: 0, scale: 0.6, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 2.12);
+    tl.fromTo("#sig-word .l", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.03, ease: "power2.out" }, 2.22);
+    tl.fromTo("#sig-tag .line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.16, ease: "power2.out" }, 2.45);
+    // appel à l'action + adresse : visibles de 23,9 s à la fin (28 s)
+    tl.fromTo("#sig-cta", { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 2.9);
+    tl.fromTo("#sig-url span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.1);
+    tl.fromTo("#sig-url span", { backgroundSize: "0% 8px" }, { backgroundSize: "100% 8px", duration: 0.45, ease: "power2.inOut" }, 3.45);
 
     window.__timelines["signature"] = tl;
   </script>
