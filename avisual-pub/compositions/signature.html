@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: block;
+      src: url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    #root { position: absolute; inset: 0; font-family: "Geist", sans-serif; color: #18181b; -webkit-font-smoothing: antialiased; }
+    #root p { margin: 0; }
+
+    /* ---------- raccords : bistrot, boulangerie, salon de coiffure ---------- */
+    .sig-shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sig-win { position: absolute; left: 48px; top: 150px; width: 984px; height: 1180px; border-radius: 56px; overflow: hidden; background: #e7e2da;
+      box-shadow: 0 0 0 1.5px rgba(0,0,0,.05), 0 44px 90px -40px rgba(64,44,20,.38); }
+    .sig-move { position: absolute; inset: 0; }
+    .sig-move img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #sig-img1 { object-position: 50% 50%; }
+    #sig-img2 { object-position: 62% 50%; }
+    #sig-img3 { object-position: 36% 50%; }
+
+    /* ---------- signature sur fond bleu clair ---------- */
+    #sig-end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #sig-logo { position: absolute; left: 0; top: 436px; width: 1080px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+    #sig-mark { height: 140px; width: auto; display: block; }
+    #sig-word { font-size: 120px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: #18181b; }
+    #sig-word .l { display: inline-block; }
+    #sig-tag { position: absolute; left: 60px; top: 650px; width: 960px; text-align: center; font-size: 78px; line-height: 1.06; font-weight: 600;
+      letter-spacing: -0.025em; color: #18181b; }
+    #sig-tag .line { display: block; }
+    #sig-cta-row { position: absolute; left: 0; top: 970px; width: 1080px; display: flex; justify-content: center; }
+    #sig-cta { display: flex; align-items: center; gap: 20px; height: 124px; padding: 0 50px 0 58px; border-radius: 30px; background: #18181b; color: #fff;
+      font-size: 56px; font-weight: 600; letter-spacing: -0.02em; box-shadow: 0 30px 60px -28px rgba(0,0,0,.55); }
+    #sig-cta svg { width: 50px; height: 50px; }
+  </style>
+
+  <div id="root" data-composition-id="signature" data-width="1080" data-height="1920">
+    <!-- 3 commerces de quartier (photos officielles du site, agrandies) -->
+    <div id="sig-shot1" class="sig-shot clip" data-start="0" data-duration="0.84">
+      <div class="sig-win" id="sig-win1"><div class="sig-move" id="sig-move1"><img id="sig-img1" src="assets/decors/bistrot-terrasse.jpg" alt="Terrasse de bistrot" /></div></div>
+    </div>
+    <div id="sig-shot2" class="sig-shot clip" data-start="0.74" data-duration="0.84">
+      <div class="sig-win" id="sig-win2"><div class="sig-move" id="sig-move2"><img id="sig-img2" src="assets/decors/boulangerie.jpg" alt="Boulanger et croissants" /></div></div>
+    </div>
+    <div id="sig-shot3" class="sig-shot clip" data-start="1.48" data-duration="1.2">
+      <div class="sig-win" id="sig-win3"><div class="sig-move" id="sig-move3"><img id="sig-img3" src="assets/decors/coiffeur.jpg" alt="Salon de coiffure" /></div></div>
+    </div>
+
+    <!-- Signature : logo noir, promesse, adresse -->
+    <div id="sig-end" class="clip" data-start="2.3" data-duration="3.7">
+      <div id="sig-logo">
+        <img id="sig-mark" src="assets/logo/avisual-mark.png" alt="" />
+        <span id="sig-word"><span class="l">A</span><span class="l">v</span><span class="l">i</span><span class="l">s</span><span class="l">u</span><span class="l">a</span><span class="l">l</span></span>
+      </div>
+      <p id="sig-tag">
+        <span class="line">Vos avis Google.</span>
+        <span class="line">Vos réponses.</span>
+        <span class="line">Votre ton.</span>
+      </p>
+      <div id="sig-cta-row">
+        <div id="sig-cta">
+          avisual.fr
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // temps locaux (0 = 22,0 s du film)
+    // raccords fouettés : l'image arrive floue de la droite et se pose ; elle repart floue vers la gauche
+    const shots = [
+      { win: "#sig-win1", move: "#sig-move1", tin: 0.0, tout: 0.74 },
+      { win: "#sig-win2", move: "#sig-move2", tin: 0.74, tout: 1.48 },
+      { win: "#sig-win3", move: "#sig-move3", tin: 1.48, tout: null },
+    ];
+    shots.forEach((s, i) => {
+      tl.fromTo(s.win, { x: 360, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, s.tin);
+      tl.fromTo(s.move, { scale: 1.1 }, { scale: 1.0, duration: 1.0, ease: "power2.out" }, s.tin);
+      if (s.tout !== null) tl.to(s.win, { x: -360, filter: "blur(18px)", opacity: 0, duration: 0.1, ease: "power3.in" }, s.tout);
+    });
+    // le salon de coiffure recule et laisse place au fond bleu clair
+    tl.to("#sig-win3", { scale: 0.35, opacity: 0, duration: 0.38, ease: "power3.in" }, 2.22);
+
+    // logo noir : le symbole se pose, puis le nom lettre par lettre
+    tl.fromTo("#sig-mark", { opacity: 0, scale: 0.6, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.42);
+    tl.fromTo("#sig-word .l", { opacity: 0.0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.035, ease: "power2.out" }, 2.55);
+    // promesse, ligne par ligne
+    tl.fromTo("#sig-tag .line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.17, ease: "power2.out" }, 2.85);
+    // adresse : visible de 25,0 s à 28,0 s
+    tl.fromTo("#sig-cta", { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 3.0);
+
+    window.__timelines["signature"] = tl;
+  </script>
+</template>

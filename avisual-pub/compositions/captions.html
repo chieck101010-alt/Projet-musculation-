@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: block;
+      src: url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
+    /* sous-titres courts : pastille blanche du site, centrée, en bas de la zone sûre TikTok + Reels (largeur max 470 px -> x <= 780) */
+    .cap { position: absolute; left: 0; top: 1164px; width: 1080px; text-align: center; overflow: visible; }
+    .pill { display: inline-block; padding: 12px 26px 14px; border-radius: 40px; background: #ffffff; color: #18181b;
+      font-size: 40px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; white-space: nowrap;
+      box-shadow: 0 0 0 1.5px rgba(0,0,0,.08), 0 16px 36px -18px rgba(0,0,0,.45); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-1" class="cap clip" data-start="4.6" data-duration="0.9"><span class="pill" id="cap-1-p">Avisual répond</span></div>
+    <div id="cap-2" class="cap clip" data-start="5.5" data-duration="0.9"><span class="pill" id="cap-2-p">aux avis positifs</span></div>
+    <div id="cap-3" class="cap clip" data-start="6.4" data-duration="0.9"><span class="pill" id="cap-3-p">avec votre ton,</span></div>
+    <div id="cap-4" class="cap clip" data-start="7.4" data-duration="0.7"><span class="pill" id="cap-4-p">directement sur</span></div>
+    <div id="cap-5" class="cap clip" data-start="8.1" data-duration="1.0"><span class="pill" id="cap-5-p">votre fiche Google.</span></div>
+    <div id="cap-6" class="cap clip" data-start="12.3" data-duration="1.1"><span class="pill" id="cap-6-p">Un client est déçu ?</span></div>
+    <div id="cap-7" class="cap clip" data-start="13.6" data-duration="0.7"><span class="pill" id="cap-7-p">Vous recevez</span></div>
+    <div id="cap-8" class="cap clip" data-start="14.3" data-duration="1.1"><span class="pill" id="cap-8-p">une proposition par SMS</span></div>
+    <div id="cap-9" class="cap clip" data-start="15.5" data-duration="0.7"><span class="pill" id="cap-9-p">et vous gardez</span></div>
+    <div id="cap-10" class="cap clip" data-start="16.2" data-duration="1.0"><span class="pill" id="cap-10-p">le dernier mot.</span></div>
+    <div id="cap-11" class="cap clip" data-start="22.5" data-duration="0.6"><span class="pill" id="cap-11-p">Avisual,</span></div>
+    <div id="cap-12" class="cap clip" data-start="23.1" data-duration="0.8"><span class="pill" id="cap-12-p">pour les commerces</span></div>
+    <div id="cap-13" class="cap clip" data-start="23.9" data-duration="0.8"><span class="pill" id="cap-13-p">de quartier.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-1-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 4.6);
+    tl.to("#cap-1-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 5.4);
+    tl.fromTo("#cap-2-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 5.5);
+    tl.to("#cap-2-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 6.3);
+    tl.fromTo("#cap-3-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 6.4);
+    tl.to("#cap-3-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 7.2);
+    tl.fromTo("#cap-4-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 7.4);
+    tl.to("#cap-4-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 8.0);
+    tl.fromTo("#cap-5-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 8.1);
+    tl.to("#cap-5-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 9.0);
+    tl.fromTo("#cap-6-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 12.3);
+    tl.to("#cap-6-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 13.3);
+    tl.fromTo("#cap-7-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 13.6);
+    tl.to("#cap-7-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 14.2);
+    tl.fromTo("#cap-8-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 14.3);
+    tl.to("#cap-8-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 15.3);
+    tl.fromTo("#cap-9-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 15.5);
+    tl.to("#cap-9-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 16.1);
+    tl.fromTo("#cap-10-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 16.2);
+    tl.to("#cap-10-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 17.1);
+    tl.fromTo("#cap-11-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 22.5);
+    tl.to("#cap-11-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 23.0);
+    tl.fromTo("#cap-12-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 23.1);
+    tl.to("#cap-12-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 23.8);
+    tl.fromTo("#cap-13-p", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 23.9);
+    tl.to("#cap-13-p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 24.6);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

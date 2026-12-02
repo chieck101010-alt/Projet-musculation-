@@ -1,0 +1,286 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: block;
+      src: url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: block;
+      src: url("assets/fonts/geist-latin-ext-wght-normal.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    #root { position: absolute; inset: 0; font-family: "Geist", sans-serif; color: #18181b; -webkit-font-smoothing: antialiased; }
+    #root p { margin: 0; }
+
+    /* ---------- décor : la photo reste en place, le gérant passe à sa caisse ---------- */
+    #acc-photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #acc-photo-win { position: absolute; left: 72px; top: 580px; width: 936px; height: 1240px; border-radius: 48px; overflow: hidden;
+      box-shadow: 0 0 0 1.5px rgba(0,0,0,.05), 0 40px 80px -40px rgba(64,44,20,.35); background: #e7e2da; }
+    #acc-photo-move { position: absolute; inset: 0; }
+    .acc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    #acc-img1 { object-position: 68% 0%; }
+    #acc-img2 { object-position: 50% 30%; }
+
+    /* ---------- cartes ---------- */
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .cam { position: absolute; left: 120px; top: 290px; width: 840px; height: 760px; perspective: 1800px; perspective-origin: 50% 20%; }
+    .card { position: absolute; left: 0; top: 0; width: 840px; height: 760px; transform-style: preserve-3d; }
+    .c-bg { position: absolute; left: 0; top: 0; width: 840px; height: 230px; border-radius: 44px; background: #fff;
+      box-shadow: 0 0 0 1.5px rgba(0,0,0,.06), 0 2px 4px rgba(64,44,20,.06), 0 44px 90px -40px rgba(64,44,20,.34); }
+    .c-head { position: absolute; left: 36px; top: 36px; width: 768px; height: 88px; display: flex; align-items: center; gap: 26px; }
+    .c-av { width: 88px; height: 88px; flex: none; border-radius: 50%; background: #78909c; color: #fff; font-size: 40px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center; }
+    .c-who { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .c-name { font-size: 36px; line-height: 1.1; color: #18181b; }
+    .c-src { font-size: 28px; color: #5f6368; display: flex; align-items: center; gap: 8px; }
+    .c-src svg { width: 28px; height: 28px; }
+    .c-src b { font-weight: 400; color: #1a0dab; }
+    .c-place { margin-left: auto; align-self: flex-start; padding-top: 8px; font-size: 28px; color: #5f6368; white-space: nowrap; }
+    .c-rate { position: absolute; left: 36px; top: 146px; height: 48px; display: flex; align-items: center; gap: 12px; font-size: 30px; color: #4d5156; }
+    .c-rate strong { font-weight: 600; color: #18181b; }
+    .c-stars { display: flex; gap: 3px; }
+    .c-stars svg { width: 32px; height: 32px; }
+    .s-on { fill: #fbbc05; stroke: #fbbc05; } .s-off { fill: #e4e4e7; stroke: #e4e4e7; }
+    .c-text { position: absolute; left: 36px; top: 206px; width: 768px; font-size: 42px; line-height: 1.18; letter-spacing: -0.01em; color: #18181b; }
+    .c-text .w { display: inline-block; }
+    .c-reply { position: absolute; left: 36px; top: 286px; width: 768px; height: 0; border-radius: 30px; background: #f8f7f4; overflow: hidden; }
+    .c-reply-in { position: absolute; left: 28px; top: 24px; width: 712px; }
+    .c-label { display: flex; align-items: center; gap: 10px; height: 46px; font-size: 28px; }
+    .c-label b { font-weight: 500; color: #18181b; } .c-label span { color: #5f6368; }
+    .c-ico { margin-left: auto; width: 46px; height: 46px; border-radius: 12px; background: #fff; padding: 4px; box-shadow: 0 0 0 1.5px rgba(0,0,0,.06); }
+    .c-dots { position: absolute; left: 0; top: 62px; height: 51px; display: flex; align-items: center; gap: 12px; font-size: 30px; color: #71717a; }
+    .c-dot { width: 13px; height: 13px; border-radius: 50%; background: #a1a1aa; display: inline-block; }
+    .c-dots span { margin-left: 6px; }
+    .c-typed { position: absolute; left: 0; top: 60px; width: 712px; font-size: 34px; line-height: 1.5; color: #3f3f46; }
+    .c-caret { display: inline-block; width: 3px; height: 38px; background: #18181b; vertical-align: -7px; margin-left: 2px; }
+    .hl { background-image: linear-gradient(180deg, transparent 60%, rgba(251,188,5,.45) 60%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .c-status { position: absolute; left: 36px; top: 600px; height: 70px; padding: 0 28px 0 22px; border-radius: 35px; display: flex; align-items: center; gap: 12px;
+      font-size: 34px; font-weight: 600; white-space: nowrap; }
+    .c-status svg { width: 36px; height: 36px; }
+    .ok { background: #f0fdf4; color: #15803d; box-shadow: 0 0 0 2px rgba(21,128,61,.2), 0 14px 28px -16px rgba(21,128,61,.5); }
+    .warn { background: #fffbeb; color: #b45309; box-shadow: 0 0 0 2px rgba(180,83,9,.22), 0 14px 28px -16px rgba(180,83,9,.5); }
+    #acc-bell { transform-origin: 50% 12%; }
+    #acc-ring { position: absolute; left: 22px; top: 138px; width: 316px; height: 64px; border-radius: 18px; border: 3px solid #d97706; }
+
+    /* ---------- SMS d'Avisual (copie de l'illustration du site) ---------- */
+    #acc-sms-cam { position: absolute; left: 120px; top: 280px; width: 840px; height: 520px; perspective: 1800px; perspective-origin: 50% 80%; }
+    #acc-sms { position: absolute; left: 0; top: 0; width: 840px; padding: 36px; border-radius: 44px; background: rgba(255,255,255,.98);
+      box-shadow: 0 0 0 1.5px rgba(0,0,0,.06), 0 44px 90px -40px rgba(64,44,20,.36); }
+    .sms-head { display: flex; align-items: center; gap: 22px; }
+    .sms-ico { width: 76px; height: 76px; flex: none; border-radius: 20px; background: #fff; padding: 10px; box-shadow: 0 0 0 1.5px rgba(0,0,0,.06); }
+    .sms-col { flex: 1; min-width: 0; }
+    .sms-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .sms-from { font-size: 33px; font-weight: 500; color: #18181b; }
+    .sms-when { font-size: 28px; color: #71717a; }
+    .sms-msg { margin-top: 2px; font-size: 29px; color: #71717a; white-space: nowrap; }
+    .sms-draft { margin-top: 20px; padding: 22px 28px; border-radius: 30px; background: #f8f7f4; font-size: 29px; line-height: 1.5; color: #3f3f46; }
+    .sms-btns { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sms-btn { height: 76px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 500; }
+    .sms-btn.dark { background: #18181b; color: #fff; }
+    .sms-btn.light { background: #fff; color: #18181b; box-shadow: 0 0 0 1.5px rgba(0,0,0,.1); }
+
+    /* ---------- règle 1 à 3 étoiles (texte du site) ---------- */
+    #acc-rule-row { position: absolute; left: 0; top: 1150px; width: 1080px; display: flex; justify-content: center; }
+    #acc-rule { display: flex; align-items: center; gap: 18px; padding: 11px 30px 13px; border-radius: 28px; background: #18181b; color: #fff; text-align: center;
+      font-size: 30px; font-weight: 500; line-height: 1.22; letter-spacing: -0.01em; box-shadow: 0 24px 50px -24px rgba(0,0,0,.5); }
+    #acc-rule svg { width: 44px; height: 44px; flex: none; color: #fbbf24; }
+    #acc-rule .lines { display: block; white-space: nowrap; }
+    #acc-rule .w { display: inline-block; }
+    #acc-rule .amb { color: #fbbf24; }
+  </style>
+
+  <div id="root" data-composition-id="accord" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="acc-g" viewBox="0 0 48 48">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.3-.4-3.5z"/>
+          <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/>
+        </symbol>
+        <symbol id="acc-star" viewBox="0 0 24 24">
+          <path stroke-width="1.5" stroke-linejoin="round" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
+        </symbol>
+      </defs>
+    </svg>
+    <!-- Décor : bistrot (suite du service), puis le gérant à sa caisse reçoit le SMS -->
+    <div id="acc-photo" class="clip" data-start="0" data-duration="10">
+      <div id="acc-photo-win">
+        <div id="acc-photo-move">
+          <img id="acc-img1" class="acc-img" src="assets/decors/bistrot-service.jpg" alt="Le gérant sert un client" />
+          <img id="acc-img2" class="acc-img" src="assets/decors/bistrot-caisse.jpg" alt="Le gérant à sa caisse" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte 5 étoiles publiée (état final de la scène précédente), chassée par la suivante -->
+    <div id="acc-stage1" class="stage clip" data-start="0" data-duration="0.45">
+      <div class="cam" id="acc-cam1">
+        <div class="card" id="acc-card1">
+          <div class="c-bg" id="acc1-bg"></div>
+          <div class="c-head" id="acc1-head">
+            <span class="c-av">J</span>
+            <div class="c-who"><p class="c-name">Julie Durand</p><p class="c-src">Avis de <svg><use href="#acc-g" /></svg><b>Google</b></p></div>
+            <span class="c-place">Le Petit Zinc</span>
+          </div>
+          <p class="c-rate" id="acc1-rate"><strong>5/5</strong>
+            <span class="c-stars"><svg class="s-on"><use href="#acc-star" /></svg><svg class="s-on"><use href="#acc-star" /></svg><svg class="s-on"><use href="#acc-star" /></svg><svg class="s-on"><use href="#acc-star" /></svg><svg class="s-on"><use href="#acc-star" /></svg></span>
+            <span>· à l'instant</span></p>
+          <p class="c-text" id="acc1-text">Le <span class="hl" style="background-size:100% 100%">magret</span> était parfait&#8239;!</p>
+          <div class="c-reply" id="acc1-reply">
+            <div class="c-reply-in">
+              <div class="c-label"><b>Réponse du propriétaire</b><span>· il y a 4 min</span><img class="c-ico" src="assets/logo/icon-192.png" alt="Avisual" /></div>
+              <p class="c-typed" id="acc1-typed">Merci <span class="hl" style="background-size:100% 100%">Julie</span>, ravis que le <span class="hl" style="background-size:100% 100%">magret</span> vous ait plu. À très bientôt au Petit Zinc.</p>
+            </div>
+          </div>
+          <div class="c-status ok" id="acc1-status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+            Publiée sur Google
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte 2 étoiles : le brouillon part par SMS, la carte attend l'accord -->
+    <div id="acc-stage2" class="stage clip" data-start="0.08" data-duration="9.92">
+      <div class="cam" id="acc-cam2">
+        <div class="card" id="acc-card2">
+          <div class="c-bg" id="acc2-bg"></div>
+          <div class="c-head" id="acc2-head">
+            <span class="c-av">I</span>
+            <div class="c-who"><p class="c-name">Inès Garnier</p><p class="c-src">Avis de <svg><use href="#acc-g" /></svg><b>Google</b></p></div>
+            <span class="c-place" id="acc2-place">Le Petit Zinc</span>
+          </div>
+          <p class="c-rate" id="acc2-rate"><strong>2/5</strong>
+            <span class="c-stars"><svg class="s-on"><use href="#acc-star" /></svg><svg class="s-on"><use href="#acc-star" /></svg><svg class="s-off"><use href="#acc-star" /></svg><svg class="s-off"><use href="#acc-star" /></svg><svg class="s-off"><use href="#acc-star" /></svg></span>
+            <span>· à l'instant</span></p>
+          <div id="acc-ring"></div>
+          <p class="c-text" id="acc2-text"><span class="w">On</span> <span class="w">a</span> <span class="w">attendu</span> <span class="w">trop</span> <span class="w">longtemps.</span></p>
+          <div class="c-reply" id="acc2-reply">
+            <div class="c-reply-in" id="acc2-reply-in">
+              <div class="c-label"><b>Réponse du propriétaire</b><img class="c-ico" src="assets/logo/icon-192.png" alt="Avisual" /></div>
+              <div class="c-dots" id="acc2-dots"><i class="c-dot"></i><i class="c-dot"></i><i class="c-dot"></i><span>Avisual écrit</span></div>
+            </div>
+          </div>
+          <div class="c-status warn" id="acc2-status">
+            <svg id="acc-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M22 8c0-2.3-.8-4.3-2-6" />
+              <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /><path d="M4 2C2.8 3.7 2 5.7 2 8" />
+            </svg>
+            En attente de votre accord
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMS d'Avisual : le brouillon est prêt -->
+    <div id="acc-sms-stage" class="stage clip" data-start="2.3" data-duration="7.7">
+      <div id="acc-sms-cam">
+        <div id="acc-sms">
+          <div class="sms-head" id="acc-sms-head">
+            <img class="sms-ico" src="assets/logo/icon-192.png" alt="Avisual" />
+            <div class="sms-col">
+              <div class="sms-top"><p class="sms-from">SMS d'Avisual</p><span class="sms-when">maintenant</span></div>
+              <p class="sms-msg" id="acc-sms-msg">Inès a laissé 2 étoiles. Un brouillon est prêt.</p>
+            </div>
+          </div>
+          <p class="sms-draft" id="acc-sms-draft">Bonjour Inès, désolés pour ce moment. La terrasse manquait de monde ce jour-là, on a revu les plannings.</p>
+          <div class="sms-btns" id="acc-sms-btns"><span class="sms-btn dark">Publier</span><span class="sms-btn light">Je réponds moi-même</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Règle du site : de 1 à 3 étoiles, rien ne part sans vous -->
+    <div id="acc-rule-stage" class="stage clip" data-start="5.3" data-duration="4.7">
+      <div id="acc-rule-row">
+        <div id="acc-rule">
+          <span class="lines"><span class="w">De</span> <span class="w amb">1</span> <span class="w amb">à</span> <span class="w amb">3</span> <span class="w amb">étoiles,</span><br />
+          <span class="w">rien</span> <span class="w">ne</span> <span class="w">part</span> <span class="w">sans</span> <span class="w">vous.</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // temps locaux (0 = 12,0 s du film)
+    const T = { whip: 0.0, in2: 0.1, swap: 0.18, open: 0.9, carry: 2.1, sms: 2.42, status: 3.1, bell: 3.3, rule: 5.4, exit: 9.68 };
+
+    function build() {
+      // --- mesures (police chargée) ---
+      const t1 = document.getElementById("acc1-text").offsetHeight;
+      const ty1 = document.getElementById("acc1-typed").offsetHeight;
+      const r1Top = 206 + t1 + 28, r1H = 24 + 60 + ty1 + 26, s1Top = r1Top + r1H + 28;
+      gsap.set("#acc1-reply", { top: r1Top, height: r1H }); gsap.set("#acc1-status", { top: s1Top });
+      gsap.set("#acc1-bg", { height: s1Top + 70 + 36 });
+
+      const t2 = document.getElementById("acc2-text").offsetHeight;
+      const r2Top = 206 + t2 + 28, r2H = 24 + 60 + 51 + 26;
+      const H2 = { text: 206 + t2 + 36, reply: r2Top + r2H + 36, done: r2Top + 70 + 36 };
+      gsap.set("#acc2-reply", { top: r2Top }); gsap.set("#acc2-status", { top: r2Top });
+      const stars2 = document.querySelector("#acc2-rate .c-stars");
+      gsap.set("#acc-ring", { width: stars2.offsetLeft + stars2.offsetWidth + 28 });
+      gsap.set("#acc2-bg", { height: H2.text });
+
+      // brouillon : où arrive-t-il dans le SMS ? (écart vertical entre les deux panneaux)
+      const DOWN = 460; // la carte descend de 290 à 750 px pour laisser la place au SMS
+      const draftTop = 280 + 36 + document.getElementById("acc-sms-head").offsetHeight + 20;
+      const carryY = draftTop - (290 + DOWN + r2Top);
+
+      // --- état de départ = fin de la scène précédente ---
+      gsap.set("#acc-photo-move", { scale: 1.0, x: 16 }); gsap.set("#acc-img2", { opacity: 0 });
+      gsap.set("#acc-card1", { rotationX: 5, rotationY: -5 });
+      gsap.set("#acc1-head", { z: 6 }); gsap.set("#acc1-rate", { z: 6 }); gsap.set("#acc1-text", { z: 14 }); gsap.set("#acc1-reply", { z: 28 }); gsap.set("#acc1-status", { z: 52 });
+      gsap.set("#acc2-head", { z: 6 }); gsap.set("#acc2-rate", { z: 6 }); gsap.set("#acc-ring", { z: 10, opacity: 0 }); gsap.set("#acc2-text", { z: 14 });
+      gsap.set("#acc2-reply", { z: 28 }); gsap.set("#acc2-status", { z: 52, opacity: 0 }); gsap.set("#acc2-reply-in", { opacity: 0 });
+
+      // --- 12,0 s : la carte 2 étoiles chasse la première (fouetté) ---
+      tl.to("#acc-cam1", { x: -1150, duration: 0.32, ease: "power3.in" }, T.whip);
+      tl.to("#acc-card1", { rotationY: -30, filter: "blur(14px)", duration: 0.32, ease: "power3.in" }, T.whip);
+      tl.fromTo("#acc-cam2", { x: 1150 }, { x: 0, duration: 0.55, ease: "expo.out" }, T.in2);
+      tl.fromTo("#acc-card2", { rotationX: 4, rotationY: 26, filter: "blur(14px)" }, { rotationX: 4, rotationY: -3, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, T.in2);
+      tl.to("#acc-img1", { x: -520, duration: 0.3, ease: "power3.in" }, T.whip);
+      tl.set("#acc-img1", { opacity: 0 }, T.whip + 0.3);
+      tl.fromTo("#acc-img2", { opacity: 1, x: 620 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, T.in2);
+
+      // --- 12,9 s : Avisual écrit… ---
+      tl.fromTo("#acc2-reply", { height: 0 }, { height: r2H, duration: 0.35, ease: "expo.out" }, T.open);
+      tl.to("#acc2-bg", { height: H2.reply, duration: 0.35, ease: "expo.out" }, T.open);
+      tl.to("#acc2-reply-in", { opacity: 1, duration: 0.2 }, T.open + 0.1);
+      gsap.utils.toArray("#acc2-dots .c-dot").forEach((d, i) => {
+        tl.fromTo(d, { y: 0 }, { y: -12, duration: 0.24, ease: "power2.out", yoyo: true, repeat: 3 }, T.open + 0.1 + i * 0.12);
+      });
+
+      // --- 14,15 s : le brouillon ne se publie pas : il part par SMS ---
+      tl.to("#acc2-reply", { z: 90, scale: 1.03, duration: 0.15, ease: "power2.out" }, T.carry);
+      tl.to("#acc2-reply", { y: carryY, duration: 0.6, ease: "power3.inOut" }, T.carry + 0.12);
+      tl.to("#acc2-place", { opacity: 0, duration: 0.2 }, T.carry + 0.12);
+      tl.to("#acc2-reply", { opacity: 0, duration: 0.2, ease: "power2.in" }, T.carry + 0.55);
+      tl.to("#acc2-bg", { height: H2.text, duration: 0.4, ease: "power2.inOut" }, T.carry + 0.2);
+      tl.to("#acc-cam2", { y: DOWN, duration: 0.6, ease: "power3.inOut" }, T.carry + 0.12);
+      tl.fromTo("#acc-sms", { y: -90, rotationX: -12, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, T.sms);
+      tl.fromTo("#acc-sms-head", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T.sms + 0.08);
+      tl.fromTo("#acc-sms-draft", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, T.carry + 0.62);
+      tl.fromTo("#acc-sms-btns", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T.carry + 0.8);
+
+      // --- 15,05 s : la carte reste « En attente de votre accord » ---
+      tl.to("#acc2-bg", { height: H2.done, duration: 0.3, ease: "expo.out" }, T.status - 0.05);
+      tl.fromTo("#acc2-status", { opacity: 0, scale: 0.8, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, T.status);
+      tl.to("#acc-bell", { keyframes: { rotation: [0, 16, -14, 10, -8, 4, 0] }, duration: 0.6, ease: "none" }, T.bell);
+
+      // --- 17,4 s : la règle du site, et la note entourée ---
+      tl.fromTo("#acc-rule", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, T.rule);
+      tl.fromTo("#acc-rule .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.06, ease: "power2.out" }, T.rule + 0.08);
+      tl.fromTo("#acc-ring", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, T.rule + 0.2);
+      tl.to("#acc-bell", { keyframes: { rotation: [0, 14, -12, 8, -4, 0] }, duration: 0.5, ease: "none" }, T.rule + 1.6);
+      // la caméra tourne lentement autour des deux éléments pendant la lecture
+      tl.to("#acc-card2", { rotationY: 2, rotationX: 3, duration: 4.2, ease: "power1.inOut" }, T.rule - 0.1);
+      tl.fromTo("#acc-sms", { rotationY: 0 }, { rotationY: -2.5, duration: 4.2, ease: "power1.inOut" }, T.rule - 0.1);
+
+      // --- 21,7 s : tout part d'un fouetté vers la gauche ---
+      tl.to(["#acc-sms-cam", "#acc-cam2", "#acc-rule-row", "#acc-photo-win"], { x: -1150, duration: 0.3, ease: "power3.in", stagger: 0.02 }, T.exit);
+      tl.to(["#acc-sms", "#acc-card2", "#acc-rule"], { filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, T.exit);
+
+      window.__timelines["accord"] = tl;
+    }
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+  </script>
+</template>
