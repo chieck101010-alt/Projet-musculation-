@@ -6,6 +6,8 @@ OUTPUT:  HyperFrames 0.10.10, 1080 x 1920, 30 i/s, MP4 H.264 + AAC, voix off int
 TIME:    28 s x 30 = 840 images. Pas de musique (brief : voix + ambiance bistrot + bruitages).
          La voix est l'horloge : chaque élément arrive sur le mot qui le dit.
 
+LAYOUT:   zones sûres TikTok + Reels : texte entre y 270 et 1248 ; x 120–960 au-dessus de 840, x 120–780 en dessous.
+          Cartes 840 px (x 120–960), sous-titres centrés de 470 px max, à y 1164.
 LOOK (repris du site avisual.fr, mesuré dans son code) :
   sol       blanc #ffffff ; aplat bleu clair = dégradé vertical #e8f0fe -> #f6f9ff, rayon 56 px,
             9 cercles concentriques 1,5 px noir à 6 % (décor du site), rien d'autre.
@@ -47,8 +49,9 @@ SHOTS:
   4  22,0–28,0 raccords rapides bistrot -> boulangerie -> salon de coiffure (0,7 s chacun) ;
                24,3 inondation bleu clair ; logo noir ; « Vos avis Google. Vos réponses. Votre ton. » ;
                25,0 « avisual.fr » (bouton noir) tenu jusqu'à 28,0 (3 s).
-SOUND:    voix off FR (ElevenLabs) ; ambiance bistrot -24 dB sous la voix ; vibration, pop des statuts,
-          frappe légère pendant la saisie, notification SMS, 2 fouettés différents, pas de « ding ».
+SOUND:    voix off FR : Gemini 3.8 Flash TTS via Scenario, voix « Sulafat » (femme, chaleureuse), une prise
+          découpée en 4 phrases ; ambiance bistrot (ElevenLabs SFX v3 via Scenario) à -26 LUFS sous la voix ;
+          vibration (ElevenLabs), frappe, pop des statuts, notification SMS, fouettés (Pixabay). Pas de musique (brief).
           Mix -14 LUFS, crête ≤ -1 dBTP.
 BANNED:   fond noir ou bleu nuit, néon, halo, particules, dégradés violets, cartes en verre,
           logo dans un coin, trois cartes en rangée, texte qui bouge pendant qu'on le lit,

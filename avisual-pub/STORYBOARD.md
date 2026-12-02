@@ -1,5 +1,9 @@
 # Avisual — Pub « Vous servez. C'est publié. »
 
+> **Mise à jour du 2 décembre 2026** : ce premier concept (25 s) a été remplacé par le brief détaillé du client
+> (pub explicative de 28 s : bistrot, réponse publiée, SMS et accord pour les avis de 1 à 3 étoiles, signature).
+> La version produite est décrite dans `SPEC.md` ; le contrôle qualité est dans `REVIEW.md`.
+
 ## Brief
 
 | | |

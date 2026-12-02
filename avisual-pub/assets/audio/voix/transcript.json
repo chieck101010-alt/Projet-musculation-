@@ -1,0 +1,278 @@
+[
+  {
+    "text": "En",
+    "start": 0.06,
+    "end": 0.15,
+    "id": "w0"
+  },
+  {
+    "text": "plein",
+    "start": 0.15,
+    "end": 0.53,
+    "id": "w1"
+  },
+  {
+    "text": "service,",
+    "start": 0.53,
+    "end": 1.24,
+    "id": "w2"
+  },
+  {
+    "text": "qui",
+    "start": 1.31,
+    "end": 1.47,
+    "id": "w3"
+  },
+  {
+    "text": "répond",
+    "start": 1.52,
+    "end": 2.01,
+    "id": "w4"
+  },
+  {
+    "text": "à",
+    "start": 2.02,
+    "end": 2.11,
+    "id": "w5"
+  },
+  {
+    "text": "vos",
+    "start": 2.11,
+    "end": 2.35,
+    "id": "w6"
+  },
+  {
+    "text": "avis",
+    "start": 2.35,
+    "end": 2.64,
+    "id": "w7"
+  },
+  {
+    "text": "Google?",
+    "start": 2.72,
+    "end": 3.56,
+    "id": "w8"
+  },
+  {
+    "text": "Avis",
+    "start": 3.62,
+    "end": 3.85,
+    "id": "w9"
+  },
+  {
+    "text": "Euro",
+    "start": 3.85,
+    "end": 4.14,
+    "id": "w10"
+  },
+  {
+    "text": "répond",
+    "start": 4.14,
+    "end": 4.46,
+    "id": "w11"
+  },
+  {
+    "text": "aux",
+    "start": 4.46,
+    "end": 4.87,
+    "id": "w12"
+  },
+  {
+    "text": "avis",
+    "start": 4.87,
+    "end": 5.12,
+    "id": "w13"
+  },
+  {
+    "text": "positifs",
+    "start": 5.12,
+    "end": 5.76,
+    "id": "w14"
+  },
+  {
+    "text": "avec",
+    "start": 5.76,
+    "end": 6.12,
+    "id": "w15"
+  },
+  {
+    "text": "votre",
+    "start": 6.12,
+    "end": 6.22,
+    "id": "w16"
+  },
+  {
+    "text": "ton",
+    "start": 6.55,
+    "end": 6.82,
+    "id": "w17"
+  },
+  {
+    "text": "directement",
+    "start": 7.3,
+    "end": 7.48,
+    "id": "w18"
+  },
+  {
+    "text": "sur",
+    "start": 7.48,
+    "end": 7.72,
+    "id": "w19"
+  },
+  {
+    "text": "votre",
+    "start": 7.72,
+    "end": 8.13,
+    "id": "w20"
+  },
+  {
+    "text": "fiche",
+    "start": 8.13,
+    "end": 8.53,
+    "id": "w21"
+  },
+  {
+    "text": "Google.",
+    "start": 8.53,
+    "end": 9.12,
+    "id": "w22"
+  },
+  {
+    "text": "Un",
+    "start": 9.18,
+    "end": 9.27,
+    "id": "w23"
+  },
+  {
+    "text": "client",
+    "start": 9.27,
+    "end": 9.7,
+    "id": "w24"
+  },
+  {
+    "text": "est",
+    "start": 9.73,
+    "end": 9.96,
+    "id": "w25"
+  },
+  {
+    "text": "déçu,",
+    "start": 9.96,
+    "end": 10.44,
+    "id": "w26"
+  },
+  {
+    "text": "vous",
+    "start": 10.44,
+    "end": 10.7,
+    "id": "w27"
+  },
+  {
+    "text": "recevez",
+    "start": 10.7,
+    "end": 11.13,
+    "id": "w28"
+  },
+  {
+    "text": "une",
+    "start": 11.14,
+    "end": 11.33,
+    "id": "w29"
+  },
+  {
+    "text": "proposition",
+    "start": 11.33,
+    "end": 11.77,
+    "id": "w30"
+  },
+  {
+    "text": "par",
+    "start": 12.04,
+    "end": 12.25,
+    "id": "w31"
+  },
+  {
+    "text": "SMS",
+    "start": 12.32,
+    "end": 12.47,
+    "id": "w32"
+  },
+  {
+    "text": "et",
+    "start": 12.48,
+    "end": 12.63,
+    "id": "w33"
+  },
+  {
+    "text": "vous",
+    "start": 12.86,
+    "end": 12.93,
+    "id": "w34"
+  },
+  {
+    "text": "gardez",
+    "start": 12.93,
+    "end": 13.38,
+    "id": "w35"
+  },
+  {
+    "text": "le",
+    "start": 13.38,
+    "end": 13.53,
+    "id": "w36"
+  },
+  {
+    "text": "dernier",
+    "start": 13.53,
+    "end": 14.02,
+    "id": "w37"
+  },
+  {
+    "text": "mot.",
+    "start": 14.06,
+    "end": 14.36,
+    "id": "w38"
+  },
+  {
+    "text": "Avis",
+    "start": 14.4,
+    "end": 14.51,
+    "id": "w39"
+  },
+  {
+    "text": "Euro",
+    "start": 14.58,
+    "end": 14.73,
+    "id": "w40"
+  },
+  {
+    "text": "pour",
+    "start": 14.73,
+    "end": 14.92,
+    "id": "w41"
+  },
+  {
+    "text": "les",
+    "start": 14.92,
+    "end": 15.06,
+    "id": "w42"
+  },
+  {
+    "text": "commerces",
+    "start": 15.06,
+    "end": 15.49,
+    "id": "w43"
+  },
+  {
+    "text": "de",
+    "start": 15.49,
+    "end": 15.67,
+    "id": "w44"
+  },
+  {
+    "text": "quartier.",
+    "start": 15.67,
+    "end": 16.16,
+    "id": "w45"
+  }
+]

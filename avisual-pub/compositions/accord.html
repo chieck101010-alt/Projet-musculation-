@@ -188,7 +188,7 @@
     </div>
 
     <!-- Règle du site : de 1 à 3 étoiles, rien ne part sans vous -->
-    <div id="acc-rule-stage" class="stage clip" data-start="5.3" data-duration="4.7">
+    <div id="acc-rule-stage" class="stage clip" data-start="5.0" data-duration="5.0">
       <div id="acc-rule-row">
         <div id="acc-rule">
           <span class="lines"><span class="w">De</span> <span class="w amb">1</span> <span class="w amb">à</span> <span class="w amb">3</span> <span class="w amb">étoiles,</span><br />
@@ -201,7 +201,8 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     // temps locaux (0 = 12,0 s du film)
-    const T = { whip: 0.0, in2: 0.1, swap: 0.18, open: 0.9, carry: 2.1, sms: 2.42, status: 3.1, bell: 3.3, rule: 5.4, exit: 9.68 };
+    // calé sur la voix off : « une proposition » 14,24 s, « par SMS » 15,0 s, « et vous gardez » 15,7 s, fin 16,6 s
+    const T = { whip: 0.0, in2: 0.1, swap: 0.18, open: 0.9, carry: 2.2, sms: 2.58, status: 3.65, bell: 3.85, rule: 5.05, exit: 9.68 };
 
     function build() {
       // --- mesures (police chargée) ---
@@ -249,16 +250,16 @@
       });
 
       // --- 14,15 s : le brouillon ne se publie pas : il part par SMS ---
-      tl.to("#acc2-reply", { z: 90, scale: 1.03, duration: 0.15, ease: "power2.out" }, T.carry);
-      tl.to("#acc2-reply", { y: carryY, duration: 0.6, ease: "power3.inOut" }, T.carry + 0.12);
-      tl.to("#acc2-place", { opacity: 0, duration: 0.2 }, T.carry + 0.12);
-      tl.to("#acc2-reply", { opacity: 0, duration: 0.2, ease: "power2.in" }, T.carry + 0.55);
+      tl.to("#acc2-reply", { z: 90, scale: 1.03, duration: 0.15, ease: "power2.out" }, T.carry - 0.12);
+      tl.to("#acc2-reply", { y: carryY, duration: 0.5, ease: "power3.inOut" }, T.carry);
+      tl.to("#acc2-place", { opacity: 0, duration: 0.2 }, T.carry);
+      tl.to("#acc2-reply", { opacity: 0, duration: 0.2, ease: "power2.in" }, T.carry + 0.5);
       tl.to("#acc2-bg", { height: H2.text, duration: 0.4, ease: "power2.inOut" }, T.carry + 0.2);
-      tl.to("#acc-cam2", { y: DOWN, duration: 0.6, ease: "power3.inOut" }, T.carry + 0.12);
+      tl.to("#acc-cam2", { y: DOWN, duration: 0.5, ease: "power3.inOut" }, T.carry);
       tl.fromTo("#acc-sms", { y: -90, rotationX: -12, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, T.sms);
       tl.fromTo("#acc-sms-head", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T.sms + 0.08);
-      tl.fromTo("#acc-sms-draft", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, T.carry + 0.62);
-      tl.fromTo("#acc-sms-btns", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T.carry + 0.8);
+      tl.fromTo("#acc-sms-draft", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, T.carry + 0.5);
+      tl.fromTo("#acc-sms-btns", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T.sms + 0.4);
 
       // --- 15,05 s : la carte reste « En attente de votre accord » ---
       tl.to("#acc2-bg", { height: H2.done, duration: 0.3, ease: "expo.out" }, T.status - 0.05);
