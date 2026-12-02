@@ -34,11 +34,15 @@ const tankTex = () => ctex("tankSteel", 2048, 512, (g, r) => {
   g.fillStyle = "rgba(255,255,255,0.08)"; for (let i = 0; i < 30; i++) g.fillRect(r() * 2048, r() * 512, 60 + r() * 120, 3);
 });
 /** the company's brown paint, brushy */
-const paintTex = () => ctex("tankBrown", 1024, 256, (g, r) => {
-  g.fillStyle = "#6b3e22"; g.fillRect(0, 0, 1024, 256);
-  for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(${r() < 0.5 ? "120,74,44" : "70,38,20"},0.35)`; g.lineWidth = 2 + r() * 5; const y = r() * 256; g.beginPath(); g.moveTo(r() * 1024, y); g.lineTo(r() * 1024, y + (r() - 0.5) * 8); g.stroke(); }
-  g.strokeStyle = INKL; g.lineWidth = 2; for (let j = 0; j <= 5; j++) { g.beginPath(); g.moveTo(0, (j * 256) / 5); g.lineTo(1024, (j * 256) / 5); g.stroke(); }
-  g.fillStyle = "#3f2312"; for (let j = 0; j <= 5; j++) for (let x = 4; x < 1024; x += 7) { g.beginPath(); g.arc(x, (j * 256) / 5 + 3, 1.5, 0, 7); g.fill(); }
+/** brown paint over riveted plates (2 plate rows x 4 plates per tile; tiled 10 x 2.5 around the tank) */
+const paintTex = () => ctex("tankBrown2", 1024, 512, (g, r) => {
+  g.fillStyle = "#7a4526"; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 160; i++) { g.strokeStyle = `rgba(${r() < 0.5 ? "140,88,52" : "84,46,24"},0.4)`; g.lineWidth = 3 + r() * 7; const y = r() * 512; g.beginPath(); g.moveTo(r() * 1024, y); g.lineTo(r() * 1024, y + (r() - 0.5) * 10); g.stroke(); }
+  g.strokeStyle = INKL; g.lineWidth = 4;
+  for (const y of [2, 256, 510]) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
+  for (const x of [2, 256, 512, 768, 1022]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
+  for (const y of [14, 242, 270, 498]) for (let x = 12; x < 1024; x += 24) { g.fillStyle = "#3f2312"; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.fillStyle = "#b07a4e"; g.beginPath(); g.arc(x - 2, y - 2, 2, 0, 7); g.fill(); }
+  for (const x of [14, 242, 270, 498, 526, 754, 782, 1010]) for (let y = 30; y < 512; y += 24) { g.fillStyle = "#3f2312"; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }
 });
 const staveTex = () => ctex("barrel", 512, 256, (g, r) => {
   for (let x = 0; x < 512; x += 32) { g.fillStyle = jit(r, "#b27a45", 0.1, 4, 0.15); g.fillRect(x, 0, 32, 256); g.fillStyle = INKL; g.fillRect(x, 0, 2, 256); }
@@ -105,7 +109,8 @@ export class Tank {
   constructor(parent: THREE.Object3D) {
     this.root.position.set(...TANK);
     this.steel = twoTone(new THREE.MeshPhongMaterial({ map: tankTex(), specular: "#9aa0a0", shininess: 25 }));
-    this.brown = twoTone(new THREE.MeshPhongMaterial({ map: paintTex(), specular: "#6a4a30", shininess: 18 }));
+    const pt = paintTex(); pt.repeat.set(10, 2.5);
+    this.brown = twoTone(new THREE.MeshPhongMaterial({ map: pt, specular: "#6a4a30", shininess: 18 }));
     const t = (this.steel as THREE.MeshPhongMaterial).map!; t.repeat.set(1, 1);
     const roofM = lam("tankRoof", () => ({ color: "#6f7874" }));
     this.intact = new THREE.Group();

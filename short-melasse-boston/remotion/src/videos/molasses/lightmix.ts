@@ -7,7 +7,7 @@ import type { Light } from "./story";
 
 const NIGHT: LightPreset = {
   az: 55, el: 34,
-  lit: [0.42, 0.55, 1.05], shade: [0.07, 0.09, 0.24], lift: [0.03, 0.05, 0.15], lambert: 0.35, sideK: 0.85, term: 0.2,
+  lit: [0.58, 0.7, 1.25], shade: [0.1, 0.12, 0.3], lift: [0.04, 0.06, 0.17], lambert: 0.35, sideK: 0.85, term: 0.2,
   charTint: [0.66, 0.76, 1.0], charShade: 0.85, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.8, 0.86, 1.0],
   blob: [0.55, 0.6, 0.8], actorShadow: false,
   top: "#0a1640", hor: "#26457e", skyCurve: [0, 0.5, 0.6], fog: "#203b70", fogNear: 22, fogFar: 260, sunDisc: "#000000",

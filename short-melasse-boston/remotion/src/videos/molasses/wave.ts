@@ -14,18 +14,18 @@ const PROF: [number, number][] = [[0.02, 0], [0.07, 0.22], [0.12, 0.5], [0.16, 0
   [-0.75, 0.74], [-1.15, 0.6], [-1.6, 0.46], [-2.1, 0.34], [-2.7, 0.24], [-3.4, 0.16], [-4.2, 0.1]];
 
 /** painted syrup: dark amber with flowing streaks, glossy highlight ribbons and a caramel crest band (v ~ .3) */
-const flowTex = (crest: boolean) => ctex(crest ? "molWave" : "molPool", 512, 512, (g, r) => {
+const flowTex = (crest: boolean) => ctex(crest ? "molWave2" : "molPool2", 512, 512, (g, r) => {
   const base = g.createLinearGradient(0, 0, 0, 512);
   base.addColorStop(0, "#6a300d"); base.addColorStop(crest ? 0.22 : 0.5, crest ? "#a85a1c" : "#5a280b"); base.addColorStop(crest ? 0.4 : 1, crest ? "#6a300d" : "#4e2209"); base.addColorStop(1, "#4a2008");
   g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 70; i++) {
-    const x = r() * 512, w = 6 + r() * 22, dark = r() < 0.55;
-    g.strokeStyle = dark ? "rgba(40,14,4,0.45)" : "rgba(214,138,64,0.55)"; g.lineWidth = w; g.lineCap = "round";
+  for (let i = 0; i < 26; i++) {
+    const x = r() * 512, w = 18 + r() * 40, dark = r() < 0.5;
+    g.strokeStyle = dark ? "rgba(50,18,6,0.22)" : "rgba(200,120,56,0.25)"; g.lineWidth = w; g.lineCap = "round";
     g.beginPath(); g.moveTo(x, -20);
     for (let y = 0; y <= 540; y += 40) g.lineTo(x + Math.sin(y / 90 + i) * 14, y);
     g.stroke();
   }
-  for (let i = 0; i < 24; i++) { g.strokeStyle = "rgba(255,226,170,0.75)"; g.lineWidth = 3 + r() * 4; const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 20, y + 30, x + 6, y + 70 + r() * 60); g.stroke(); }
+  for (let i = 0; i < 14; i++) { g.strokeStyle = "rgba(255,226,170,0.8)"; g.lineWidth = 5 + r() * 5; const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 20, y + 30, x + 6, y + 70 + r() * 60); g.stroke(); }
 });
 export const molassesMat = (crest = true) => {
   const t = flowTex(crest); t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -37,6 +37,7 @@ export class Wave {
   pool: THREE.Mesh; poolMat: THREE.MeshPhongMaterial; mat: THREE.MeshPhongMaterial;
   constructor(parent: THREE.Object3D) {
     this.mat = molassesMat() as THREE.MeshPhongMaterial;
+    this.mat.side = THREE.DoubleSide;
     this.geo = new THREE.BufferGeometry();
     this.pos = new Float32Array((NT + 1) * NP * 3);
     this.geo.setAttribute("position", new THREE.BufferAttribute(this.pos, 3));
@@ -47,7 +48,7 @@ export class Wave {
     }
     this.geo.setIndex(idx);
     const uv = new Float32Array((NT + 1) * NP * 2);
-    for (let i = 0; i <= NT; i++) for (let j = 0; j < NP; j++) { uv[(i * NP + j) * 2] = (i / NT) * 14; uv[(i * NP + j) * 2 + 1] = 1 - j / (NP - 1); }
+    for (let i = 0; i <= NT; i++) for (let j = 0; j < NP; j++) { uv[(i * NP + j) * 2] = (i / NT) * 6; uv[(i * NP + j) * 2 + 1] = 1 - j / (NP - 1); }
     this.geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     this.mesh = new THREE.Mesh(this.geo, this.mat);
     this.mesh.castShadow = true; this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;

@@ -62,7 +62,7 @@ export class World {
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(1100, 48, 24), this.skyMat);
     this.sky.renderOrder = -1; this.sky.frustumCulled = false; this.sky.layers.set(NOINK); R.add(this.sky);
     this.hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 1.1);
-    this.sun = new THREE.DirectionalLight("#fff0d6", 2.6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun = new THREE.DirectionalLight("#fff0d6", 2.6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(1024, 1024);
     R.add(this.hemi, this.sun, this.sun.target);
     this.backdrop = new Backdrop(R, new THREE.Vector3(10, 0, -10));
 
@@ -99,18 +99,18 @@ export class World {
     ]);
     // stage crates (S11 lookout, S16 court table + docker's perch)
     const sb = new Batch(), crate = crateMat();
-    for (const [x, z, s] of [[-9.2, 4.4, 1.0], [14.2, -7.2, 1.0], [16.8, -7.7, 1.0], [-9.0, 4.2 - 1.05, 0.95]] as const)
+    for (const [x, z, s] of [[-9.2, 4.4, 1.0], [13.6, -7.3, 1.0], [16.0, -7.9, 1.0], [-9.0, 4.2 - 1.05, 0.95]] as const)
       sb.add(new THREE.BoxGeometry(s, s, s), crate, new THREE.Matrix4().makeTranslation(x, s / 2, z));
     sb.build(R);
     this.thermo = new Thermometer(R, [HERO[0] + 1.9, 0, HERO[2] - 0.8]);
     this.kitchen = new Kitchen(R);
-    this.court = new Court(R, [14.2, 1.0, -7.2], [15.5, 0.6, -7.0]);
+    this.court = new Court(R, [13.6, 1.0, -7.3], [14.8, 0.6, -6.9]);
     this.wave = new Wave(R);
     // newspaper, rescue plank and rope, painter's ladder
     this.news = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.0), lam("news", () => ({ map: newsTex(), side: THREE.DoubleSide })));
     this.news.castShadow = true; R.add(this.news);
     this.plank = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.1, 0.5), lam("wharf", () => ({ map: planksHD() })));
-    this.plank.position.set(HERO[0] + 2.6, 0.66, HERO[2] - 0.1); this.plank.rotation.y = 0.3; R.add(this.plank);
+    this.plank.position.set(HERO[0] + 2.2, 0.66, HERO[2] - 0.25); this.plank.rotation.y = 0.2; R.add(this.plank);
     this.rope = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 8), lam("rope", () => ({ color: "#d8c08a" })));
     R.add(this.rope);
     this.ladder = new THREE.Group();
@@ -225,10 +225,10 @@ export class World {
       if (f > RIVETS[4] - 4) person(16.8, 0, -5.6, { mood: "shocked", armL: ARMS.raise, armR: ARMS.raise });
       RIVETS.forEach((rf, k) => {
         const u = (f - rf) / 16; if (u < 0 || u > 1.2) return;
-        const th = 0.08 + 0.05 * k, y0 = 5.4 + 0.35 * ((k * 3) % 4), o = this.tank.at(th, y0);
+        const th = -0.02 + 0.05 * k, y0 = 5.5 + 0.3 * ((k * 3) % 4), o = this.tank.at(th, y0).add(V(0, 0, 0.35));
         const dir = cam.position.clone().sub(o).normalize().add(V(0.25 * (k % 2 ? 1 : -1), 0.15, 0)).normalize();
         const p = o.clone().addScaledVector(dir, 5.5 * u).add(V(0, -2.2 * u * u, 0));
-        fxs.push({ key: "rivet", cw: 128, ch: 128, draw: rivet, x: p.x, y: p.y, z: p.z, w: 0.28, h: 0.28, rot: u * 8 });
+        fxs.push({ key: "rivet", cw: 128, ch: 128, draw: rivet, x: p.x, y: p.y, z: p.z, w: 0.5, h: 0.5, rot: u * 8 });
         if (u < 0.3) fxs.push({ key: `spark${Math.round(u * 20)}`, cw: 256, ch: 256, draw: (pp) => spark(pp, u / 0.3), x: o.x, y: o.y, z: o.z + 0.1, w: 1.6, h: 1.6 });
       });
     }
@@ -254,10 +254,10 @@ export class World {
       person(KITCHEN[0] + 0.35, 0, KITCHEN[2] - 1.3, f < sameF ? { mood: "confused", armL: ARMS.point, armR: ARMS.hang, look: -0.8 } : { mood: "happy", armR: ARMS.point, armL: ARMS.hips, look: 0.8 });
     }
     if (id >= 13 && id <= 15) {
-      const sink = -0.55 * smooth((f - S_(13).a) / 60) - (id > 13 ? 0.55 : 0) * (id > 13 ? 1 : 0) + (id > 13 ? 0.55 : 0);
+      const sink = -0.08 * smooth((f - S_(13).a) / 60);
       const P = person(H[0], Math.min(0, sink), H[2], id === 15 ? { mood: "confused", armL: ARMS.out, armR: ARMS.hang } : { mood: "nervous", armL: ARMS.out, armR: id === 14 ? { a: 120, e: 10 } : ARMS.out, look: id === 14 ? 0.8 : 0 });
       if (id === 14) {
-        const rx = H[0] + 2.7, rz = H[2] - 0.2, RP = person(rx, 0.71, rz, { mood: "shouting", armL: { a: 60, e: 20 }, armR: { a: 70, e: 15 }, lean: 6, look: -0.8 }, "r", RESCUER);
+        const rx = H[0] + 1.75, rz = H[2] - 0.25, RP = person(rx, 0.71, rz, { mood: "shouting", armL: { a: 60, e: 20 }, armR: { a: 70, e: 15 }, lean: 6, look: -0.8 }, "r", RESCUER);
         const a = handW(H[0], Math.min(0, sink), H[2], P, 1), b = handW(rx, 0.71, rz, RP, -1);
         const mid = a.clone().add(b).multiplyScalar(0.5), len = a.distanceTo(b);
         this.rope.visible = true; this.rope.position.copy(mid); this.rope.scale.set(1, len, 1);
@@ -270,7 +270,7 @@ export class World {
       }
     }
     if (id !== 14) this.rope.visible = false;
-    if (id === 16) person(16.9, 1.0, -7.75, { mood: "neutral", armL: ARMS.point, armR: ARMS.hips, look: -0.6 });
+    if (id === 16) person(16.0, 1.0, -7.9, { mood: "neutral", armL: ARMS.point, armR: ARMS.hips, look: -0.6 });
     if (id === 17) {
       person(H[0], 0, H[2], { mood: "happy", headTilt: -9, armL: ARMS.hips, armR: ARMS.hips, blink: 1 });
       for (let k = 0; k < 7; k++) {

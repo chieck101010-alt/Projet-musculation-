@@ -12,5 +12,5 @@ const frameRange = range ? range.split("-").map(Number) : null;
 const t0 = Date.now(); let last = 0;
 await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, outputLocation: out, scale: Number(scale), browserExecutable, chromiumOptions,
   concurrency: Number(conc), timeoutInMilliseconds: 240000, inputProps, ...(frameRange ? { frameRange } : {}), muted: true,
-  onProgress: ({ renderedFrames }) => { if (renderedFrames - last >= 30) { last = renderedFrames; console.log("frames", renderedFrames, ((Date.now() - t0) / 1000).toFixed(0) + "s"); } } });
+  onProgress: ({ renderedFrames }) => { if (renderedFrames !== last) { last = renderedFrames; console.log("frames", renderedFrames, ((Date.now() - t0) / 1000).toFixed(1) + "s"); } } });
 console.log("done", ((Date.now() - t0) / 1000).toFixed(1) + "s");
