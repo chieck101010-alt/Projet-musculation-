@@ -4,6 +4,8 @@
 
 1080 × 1920, 30 i/s, H.264 + AAC 48 kHz, 28,0 s, voix off intégrée. La V1 reste dans `renders/avisual-pub-28s-9x16.mp4`.
 
+**Voix (mise à jour)** : la voix Gemini jugée trop robotique est remplacée par **Seed TTS 3.0 (Scenario), voix française native « Nicolas »**, consigne « chaleureux, naturel et souriant » (2 crédits). Nouveau texte en phrases courtes, découpé en 11 morceaux calés sur les actions : « En plein service… qui répond à vos avis ? » / « Avisual répond pour vous, avec votre ton. » / « Et c'est publié sur Google. » / « Un client est déçu ? » / « Avisual prépare une réponse, » / « et vous l'envoie par SMS. » / « Vous la publiez… ou vous répondez vous-même. » / « De une à trois étoiles, c'est toujours vous qui validez. » / « Bistrots, boulangeries, coiffeurs… » / « Avisual. » / « Voyez comment ça marche, sur avisual point F R. » La transcription automatique reconnaît bien « Avisual » et « avisual.fr ». La voix de femme (« Ségolène ») a été refusée par le contrôle de la session : non générée.
+
 ### Déroulé
 
 | Temps | À l'écran | Voix off |
@@ -24,12 +26,12 @@ Chaque étape a son texte à l'écran : accroche, carte d'avis, statut « Publi�
 ### Mesuré
 
 - `hyperframes check` (TikTok et Reels) : OK, 0 erreur.
-- Son du fichier final : -15,2 LUFS, crête -1,3 dBFS, aucun silence total. Mesuré, pas écouté.
+- Son du fichier final : -14,9 LUFS, crête -2,5 dBFS. Mesuré, pas écouté.
 - 12 images du MP4 final + planche à la largeur d'un téléphone (360 px) regardées.
 
 ### Choix et limites
 
-- **Voix** : aucune nouvelle génération (pas d'accord sur la dépense) : la prise Gemini « Sulafat » de la V1 a été redécoupée en 7 phrases courtes posées sur les actions. Elle ne dit donc pas mot pour mot « Voir comment ça marche » ni « de 1 à 3 étoiles » : ces messages sont portés par l'écran. Une voix réécrite pour la V2 coûterait 6 crédits Scenario.
+- **Voix** : voir la mise à jour en tête (Seed TTS « Nicolas »).
 - **Musique** : aucune (pas de source gratuite ; ElevenLabs Music via Scenario = 30 crédits). L'ambiance de bistrot reste basse sous la voix.
 - La carte « En attente » réduite (×0,72) a ses textes secondaires (« Avis de Google ») sous 28 px : elle sert de rappel, l'information principale est dans le SMS et le grand message.
 - Avertissements gardés : `line_unread` sur le statut au moment du fouetté (il a été lisible 2,75 s avant) et sur le brouillon du SMS (le brouillon complet n'a pas besoin d'être lu, les boutons oui) ; `content_overlap` pendant les transitions.

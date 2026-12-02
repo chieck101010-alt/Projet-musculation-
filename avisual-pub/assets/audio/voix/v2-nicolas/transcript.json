@@ -1,0 +1,362 @@
+[
+  {
+    "text": "En",
+    "start": 0.07,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "plein",
+    "start": 0.12,
+    "end": 0.42,
+    "id": "w1"
+  },
+  {
+    "text": "service,",
+    "start": 0.43,
+    "end": 0.88,
+    "id": "w2"
+  },
+  {
+    "text": "qui",
+    "start": 1.12,
+    "end": 1.18,
+    "id": "w3"
+  },
+  {
+    "text": "répond",
+    "start": 1.18,
+    "end": 1.54,
+    "id": "w4"
+  },
+  {
+    "text": "à",
+    "start": 1.54,
+    "end": 1.56,
+    "id": "w5"
+  },
+  {
+    "text": "vos",
+    "start": 1.6,
+    "end": 1.78,
+    "id": "w6"
+  },
+  {
+    "text": "avis?",
+    "start": 1.78,
+    "end": 2.22,
+    "id": "w7"
+  },
+  {
+    "text": "Avisual",
+    "start": 2.29,
+    "end": 2.78,
+    "id": "w8"
+  },
+  {
+    "text": "répond",
+    "start": 2.78,
+    "end": 3.08,
+    "id": "w9"
+  },
+  {
+    "text": "pour",
+    "start": 3.34,
+    "end": 3.58,
+    "id": "w10"
+  },
+  {
+    "text": "vous,",
+    "start": 3.58,
+    "end": 4.05,
+    "id": "w11"
+  },
+  {
+    "text": "avec",
+    "start": 4.05,
+    "end": 4.2,
+    "id": "w12"
+  },
+  {
+    "text": "votre",
+    "start": 4.63,
+    "end": 4.78,
+    "id": "w13"
+  },
+  {
+    "text": "ton",
+    "start": 4.78,
+    "end": 5.04,
+    "id": "w14"
+  },
+  {
+    "text": "et",
+    "start": 5.04,
+    "end": 5.16,
+    "id": "w15"
+  },
+  {
+    "text": "c'est",
+    "start": 5.16,
+    "end": 5.38,
+    "id": "w16"
+  },
+  {
+    "text": "publié",
+    "start": 5.46,
+    "end": 5.83,
+    "id": "w17"
+  },
+  {
+    "text": "sur",
+    "start": 5.83,
+    "end": 5.97,
+    "id": "w18"
+  },
+  {
+    "text": "Google.",
+    "start": 6.22,
+    "end": 6.62,
+    "id": "w19"
+  },
+  {
+    "text": "Un",
+    "start": 6.69,
+    "end": 6.78,
+    "id": "w20"
+  },
+  {
+    "text": "client",
+    "start": 6.78,
+    "end": 7.25,
+    "id": "w21"
+  },
+  {
+    "text": "est",
+    "start": 7.25,
+    "end": 7.47,
+    "id": "w22"
+  },
+  {
+    "text": "déçu,",
+    "start": 7.47,
+    "end": 7.98,
+    "id": "w23"
+  },
+  {
+    "text": "Avisual",
+    "start": 7.98,
+    "end": 8.43,
+    "id": "w24"
+  },
+  {
+    "text": "prépare",
+    "start": 8.43,
+    "end": 8.9,
+    "id": "w25"
+  },
+  {
+    "text": "une",
+    "start": 9.03,
+    "end": 9.1,
+    "id": "w26"
+  },
+  {
+    "text": "réponse",
+    "start": 9.1,
+    "end": 9.64,
+    "id": "w27"
+  },
+  {
+    "text": "et",
+    "start": 9.64,
+    "end": 9.9,
+    "id": "w28"
+  },
+  {
+    "text": "vous",
+    "start": 9.9,
+    "end": 10.37,
+    "id": "w29"
+  },
+  {
+    "text": "l'envoie",
+    "start": 10.56,
+    "end": 11.47,
+    "id": "w30"
+  },
+  {
+    "text": "par",
+    "start": 11.47,
+    "end": 11.87,
+    "id": "w31"
+  },
+  {
+    "text": "SMSS.",
+    "start": 11.87,
+    "end": 12.46,
+    "id": "w32"
+  },
+  {
+    "text": "Vous",
+    "start": 12.53,
+    "end": 12.64,
+    "id": "w33"
+  },
+  {
+    "text": "la",
+    "start": 12.74,
+    "end": 12.82,
+    "id": "w34"
+  },
+  {
+    "text": "publiez",
+    "start": 12.82,
+    "end": 13.22,
+    "id": "w35"
+  },
+  {
+    "text": "ou",
+    "start": 13.22,
+    "end": 13.32,
+    "id": "w36"
+  },
+  {
+    "text": "vous",
+    "start": 13.32,
+    "end": 13.58,
+    "id": "w37"
+  },
+  {
+    "text": "répondez",
+    "start": 13.58,
+    "end": 14.03,
+    "id": "w38"
+  },
+  {
+    "text": "vous-même.",
+    "start": 14.06,
+    "end": 14.8,
+    "id": "w39"
+  },
+  {
+    "text": "De",
+    "start": 14.87,
+    "end": 14.91,
+    "id": "w40"
+  },
+  {
+    "text": "1",
+    "start": 14.91,
+    "end": 15.08,
+    "id": "w41"
+  },
+  {
+    "text": "à",
+    "start": 15.08,
+    "end": 15.13,
+    "id": "w42"
+  },
+  {
+    "text": "3",
+    "start": 15.13,
+    "end": 15.3,
+    "id": "w43"
+  },
+  {
+    "text": "étoiles,",
+    "start": 15.3,
+    "end": 15.8,
+    "id": "w44"
+  },
+  {
+    "text": "c'est",
+    "start": 15.85,
+    "end": 16.07,
+    "id": "w45"
+  },
+  {
+    "text": "toujours",
+    "start": 16.07,
+    "end": 16.53,
+    "id": "w46"
+  },
+  {
+    "text": "vous",
+    "start": 16.53,
+    "end": 16.76,
+    "id": "w47"
+  },
+  {
+    "text": "qui",
+    "start": 16.76,
+    "end": 16.79,
+    "id": "w48"
+  },
+  {
+    "text": "validez.",
+    "start": 17.1,
+    "end": 17.6,
+    "id": "w49"
+  },
+  {
+    "text": "Bistro,",
+    "start": 17.66,
+    "end": 18.08,
+    "id": "w50"
+  },
+  {
+    "text": "boulangerie,",
+    "start": 18.08,
+    "end": 18.87,
+    "id": "w51"
+  },
+  {
+    "text": "coiffeur,",
+    "start": 18.87,
+    "end": 19.56,
+    "id": "w52"
+  },
+  {
+    "text": "Avisual.",
+    "start": 19.56,
+    "end": 20.5,
+    "id": "w53"
+  },
+  {
+    "text": "Voyez",
+    "start": 20.57,
+    "end": 21.02,
+    "id": "w54"
+  },
+  {
+    "text": "comment",
+    "start": 21.02,
+    "end": 21.75,
+    "id": "w55"
+  },
+  {
+    "text": "ça",
+    "start": 21.75,
+    "end": 21.96,
+    "id": "w56"
+  },
+  {
+    "text": "marche",
+    "start": 21.96,
+    "end": 22.47,
+    "id": "w57"
+  },
+  {
+    "text": "sur",
+    "start": 22.47,
+    "end": 22.91,
+    "id": "w58"
+  },
+  {
+    "text": "avisual.fr.",
+    "start": 22.91,
+    "end": 24.25,
+    "id": "w59"
+  }
+]

@@ -1,0 +1,457 @@
+[
+  {
+    "text": "En plein service… ",
+    "words": [
+      {
+        "word": "En",
+        "startTime": 0,
+        "endTime": 0.24
+      },
+      {
+        "word": "plein",
+        "startTime": 0.24,
+        "endTime": 0.4
+      },
+      {
+        "startTime": 0.48,
+        "endTime": 0.76,
+        "word": "service"
+      },
+      {
+        "word": "…",
+        "startTime": 0.76,
+        "endTime": 0.76
+      }
+    ]
+  },
+  {
+    "text": "qui répond à vos avis ? ",
+    "words": [
+      {
+        "endTime": 1.2400417,
+        "word": "qui",
+        "startTime": 1.0400417
+      },
+      {
+        "word": "répond",
+        "startTime": 1.2800417,
+        "endTime": 1.5200417
+      },
+      {
+        "startTime": 1.5600417,
+        "endTime": 1.6400416,
+        "word": "à"
+      },
+      {
+        "word": "vos",
+        "startTime": 1.6400416,
+        "endTime": 1.7600417
+      },
+      {
+        "startTime": 1.8400416,
+        "endTime": 2.0000417,
+        "word": "avis"
+      },
+      {
+        "word": "?",
+        "startTime": 2.0000417,
+        "endTime": 2.0000417
+      }
+    ]
+  },
+  {
+    "text": "Avisual répond pour vous, avec votre ton. ",
+    "words": [
+      {
+        "word": "Avisual",
+        "startTime": 2.0400834,
+        "endTime": 3.0000834
+      },
+      {
+        "word": "répond",
+        "startTime": 3.2000833,
+        "endTime": 3.4800835
+      },
+      {
+        "word": "pour",
+        "startTime": 3.5200834,
+        "endTime": 3.6800833
+      },
+      {
+        "startTime": 3.6800833,
+        "endTime": 3.8400834,
+        "word": "vous"
+      },
+      {
+        "endTime": 3.8400834,
+        "word": ",",
+        "startTime": 3.8400834
+      },
+      {
+        "word": "avec",
+        "startTime": 4.0800834,
+        "endTime": 4.2800837
+      },
+      {
+        "endTime": 4.4800835,
+        "word": "votre",
+        "startTime": 4.2800837
+      },
+      {
+        "word": "ton",
+        "startTime": 4.6800833,
+        "endTime": 4.720083
+      },
+      {
+        "endTime": 4.720083,
+        "word": ".",
+        "startTime": 4.720083
+      }
+    ]
+  },
+  {
+    "text": "Et c'est publié sur Google. ",
+    "words": [
+      {
+        "word": "Et",
+        "startTime": 5.000125,
+        "endTime": 5.400125
+      },
+      {
+        "word": "c'est",
+        "startTime": 5.400125,
+        "endTime": 5.440125
+      },
+      {
+        "startTime": 5.5601254,
+        "endTime": 5.880125,
+        "word": "publié"
+      },
+      {
+        "word": "sur",
+        "startTime": 5.920125,
+        "endTime": 6.040125
+      },
+      {
+        "word": "Google",
+        "startTime": 6.040125,
+        "endTime": 6.240125
+      },
+      {
+        "word": ".",
+        "startTime": 6.240125,
+        "endTime": 6.240125
+      }
+    ]
+  },
+  {
+    "text": "Un client est déçu ? ",
+    "words": [
+      {
+        "word": "Un",
+        "startTime": 6.7601666,
+        "endTime": 6.9601665
+      },
+      {
+        "word": "client",
+        "startTime": 7.000167,
+        "endTime": 7.2401667
+      },
+      {
+        "word": "est",
+        "startTime": 7.3201666,
+        "endTime": 7.4401665
+      },
+      {
+        "endTime": 7.7601666,
+        "word": "déçu",
+        "startTime": 7.5201664
+      },
+      {
+        "startTime": 7.7601666,
+        "endTime": 7.7601666,
+        "word": "?"
+      }
+    ]
+  },
+  {
+    "text": "Avisual prépare une réponse, et vous l'envoie par SMS. Vous la publiez… ",
+    "words": [
+      {
+        "word": "Avisual",
+        "startTime": 7.880208,
+        "endTime": 8.600208
+      },
+      {
+        "word": "prépare",
+        "startTime": 8.760208,
+        "endTime": 9.040208
+      },
+      {
+        "endTime": 9.240208,
+        "word": "une",
+        "startTime": 9.120208
+      },
+      {
+        "word": "réponse",
+        "startTime": 9.240208,
+        "endTime": 9.560208
+      },
+      {
+        "word": ",",
+        "startTime": 9.560208,
+        "endTime": 9.560208
+      },
+      {
+        "endTime": 9.800208,
+        "word": "et",
+        "startTime": 9.640208
+      },
+      {
+        "word": "vous",
+        "startTime": 9.800208,
+        "endTime": 9.960208
+      },
+      {
+        "word": "l'envoie",
+        "startTime": 9.960208,
+        "endTime": 10.480208
+      },
+      {
+        "word": "par",
+        "startTime": 10.600208,
+        "endTime": 10.760208
+      },
+      {
+        "word": "SMS",
+        "startTime": 10.760208,
+        "endTime": 12.000208
+      },
+      {
+        "word": ".",
+        "startTime": 12.000208,
+        "endTime": 12.000208
+      },
+      {
+        "word": "Vous",
+        "startTime": 12.440208,
+        "endTime": 13.160208
+      },
+      {
+        "word": "la",
+        "startTime": 13.160208,
+        "endTime": 13.200209
+      },
+      {
+        "word": "publiez",
+        "startTime": 13.200209,
+        "endTime": 13.280209
+      },
+      {
+        "word": "…",
+        "startTime": 13.280209,
+        "endTime": 13.280209
+      }
+    ]
+  },
+  {
+    "text": "ou vous répondez vous-même. ",
+    "words": [
+      {
+        "startTime": 13.480249,
+        "endTime": 13.600249,
+        "word": "ou"
+      },
+      {
+        "word": "vous",
+        "startTime": 13.640249,
+        "endTime": 13.800249
+      },
+      {
+        "startTime": 13.84025,
+        "endTime": 14.20025,
+        "word": "répondez"
+      },
+      {
+        "word": "vous-même",
+        "startTime": 14.28025,
+        "endTime": 14.520249
+      },
+      {
+        "word": ".",
+        "startTime": 14.520249,
+        "endTime": 14.520249
+      }
+    ]
+  },
+  {
+    "text": "De une à trois étoiles, c'est toujours vous qui validez. ",
+    "words": [
+      {
+        "startTime": 14.560291,
+        "endTime": 15.280292,
+        "word": "De"
+      },
+      {
+        "word": "une",
+        "startTime": 15.280292,
+        "endTime": 15.3202915
+      },
+      {
+        "startTime": 15.3202915,
+        "endTime": 15.480291,
+        "word": "à"
+      },
+      {
+        "word": "trois",
+        "startTime": 15.480291,
+        "endTime": 15.640291
+      },
+      {
+        "endTime": 16.12029,
+        "word": "étoiles",
+        "startTime": 15.680291
+      },
+      {
+        "endTime": 16.12029,
+        "word": ",",
+        "startTime": 16.12029
+      },
+      {
+        "endTime": 16.44029,
+        "word": "c'est",
+        "startTime": 16.28029
+      },
+      {
+        "word": "toujours",
+        "startTime": 16.44029,
+        "endTime": 16.600292
+      },
+      {
+        "endTime": 16.800291,
+        "word": "vous",
+        "startTime": 16.600292
+      },
+      {
+        "word": "qui",
+        "startTime": 16.800291,
+        "endTime": 16.920292
+      },
+      {
+        "endTime": 17.36029,
+        "word": "validez",
+        "startTime": 17.04029
+      },
+      {
+        "word": ".",
+        "startTime": 17.36029,
+        "endTime": 17.36029
+      }
+    ]
+  },
+  {
+    "text": "Bistrots, boulangeries, coiffeurs… Avisual. ",
+    "words": [
+      {
+        "endTime": 18.360332,
+        "word": "Bistrots",
+        "startTime": 17.760334
+      },
+      {
+        "word": ",",
+        "startTime": 18.360332,
+        "endTime": 18.360332
+      },
+      {
+        "word": "boulangeries",
+        "startTime": 18.480333,
+        "endTime": 18.920334
+      },
+      {
+        "startTime": 18.920334,
+        "endTime": 18.920334,
+        "word": ","
+      },
+      {
+        "word": "coiffeurs",
+        "startTime": 19.040333,
+        "endTime": 19.520332
+      },
+      {
+        "word": "…",
+        "startTime": 19.520332,
+        "endTime": 19.520332
+      },
+      {
+        "endTime": 20.200333,
+        "word": "Avisual",
+        "startTime": 19.680334
+      },
+      {
+        "word": ".",
+        "startTime": 20.200333,
+        "endTime": 20.200333
+      }
+    ]
+  },
+  {
+    "text": "Voyez comment ça marche, sur avisual point F R.",
+    "words": [
+      {
+        "endTime": 20.960375,
+        "word": "Voyez",
+        "startTime": 20.320375
+      },
+      {
+        "word": "comment",
+        "startTime": 21.000376,
+        "endTime": 21.200375
+      },
+      {
+        "endTime": 21.320375,
+        "word": "ça",
+        "startTime": 21.200375
+      },
+      {
+        "startTime": 21.320375,
+        "endTime": 21.560375,
+        "word": "marche"
+      },
+      {
+        "word": ",",
+        "startTime": 21.560375,
+        "endTime": 21.560375
+      },
+      {
+        "word": "sur",
+        "startTime": 21.880375,
+        "endTime": 22.080376
+      },
+      {
+        "word": "avisual",
+        "startTime": 22.440376,
+        "endTime": 22.960375
+      },
+      {
+        "word": "point",
+        "startTime": 23.160376,
+        "endTime": 23.400375
+      },
+      {
+        "word": "F",
+        "startTime": 23.560375,
+        "endTime": 23.600376
+      },
+      {
+        "startTime": 23.760376,
+        "endTime": 23.920376,
+        "word": "R"
+      },
+      {
+        "endTime": 23.920376,
+        "word": ".",
+        "startTime": 23.920376
+      }
+    ]
+  }
+]
