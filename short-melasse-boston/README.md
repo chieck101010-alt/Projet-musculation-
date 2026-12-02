@@ -28,6 +28,18 @@ Sujet : la vague de mélasse de Boston, 15 janvier 1919. Faits et sources dans `
 | Bruitages | ElevenLabs Sound Effects (21 sons) |
 | Montage, sous-titres, rendu | Remotion (sous-titres mot à mot, police Inter Black) + ffmpeg |
 
+## Contrôle qualité (vidéo finale)
+
+| Point vérifié | Résultat |
+|---|---|
+| Format | H.264 1080×1920, 30 i/s, 1800 images, 60,000 s ; audio AAC 48 kHz stéréo 320 kb/s |
+| Volume | −14,5 LUFS intégré, crête −1,0 dBFS (norme YouTube, TikTok, Instagram) |
+| Synchro son | Décalage de 0 ms entre la piste du MP4 et le mixage d'origine |
+| Sous-titres | 240 mots sur 240, identiques à la voix, calés sur le timing de chaque mot |
+| Raccords entre les 3 morceaux de rendu | Continus à 20 s et 40 s, aucun saut |
+| Images figées | Aucune |
+| Images noires | 0,1 s vers 36,7 s : c'est voulu, la vague recouvre la caméra avant la cuisine |
+
 ## Re-rendre
 
 ```bash
