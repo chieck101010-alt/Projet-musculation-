@@ -133,19 +133,20 @@ export const tankSet = (): SetObj => {
   // réservoir en coupe, plus bas (on y entre par le bouchon)
   const tank = new THREE.Group(); tank.position.set(0, -40, 0); root.add(tank);
   tank.add(mesh(new THREE.BoxGeometry(40, 30, 40), new THREE.MeshBasicMaterial({ color: "#141a2e", side: THREE.BackSide, fog: false }), [0, 3, 4]));
-  const tw = toon("#3a4466"), tl = toon("#4c5880");
-  tank.add(box(9, 0.3, 5, tw, [0, -0.15, 0]), box(9, 0.3, 5, tw, [0, 6.15, 0]), box(0.3, 6.3, 5, tl, [-4.6, 3, 0]), box(0.3, 6.3, 5, tl, [4.6, 3, 0]), box(9.5, 6.3, 0.3, tw, [0, 3, -2.6]));
-  for (let i = 1; i < 6; i++) tank.add(box(0.06, 0.06, 4.9, toon("#2a3150"), [-4.4, i, 0]));
+  const tw = toon("#3a4466"), tl = toon("#4c5880"), TW = 5.2, TH = 9;
+  tank.add(box(TW, 0.3, 5, tw, [0, -0.15, 0]), box(TW, 0.3, 5, tw, [0, TH + 0.15, 0]), box(0.3, TH + 0.3, 5, tl, [-TW / 2 - 0.1, TH / 2, 0]), box(0.3, TH + 0.3, 5, tl, [TW / 2 + 0.1, TH / 2, 0]), box(TW + 0.5, TH + 0.3, 0.3, tw, [0, TH / 2, -2.6]));
+  for (let i = 1; i < TH; i++) tank.add(box(0.06, 0.06, 4.9, toon("#2a3150"), [-TW / 2 + 0.2, i, 0]));
   // graduation : ligne « 22 300 KG » tout en haut
-  const need = new THREE.Group(); need.position.set(0, 5.4, -2.42); tank.add(need);
-  need.add(box(8.6, 0.08, 0.05, flat("#7dff9a"), [0, 0, 0]));
-  need.add(plane(3.2, 0.8, flat("#ffffff", { map: signTex("need", "22 300 KG", { w: 640, h: 160, bg: "#0e1a12", fg: "#7dff9a", size: 0.62, border: "#7dff9a" }) }), [2.3, 0.55, 0.03]));
+  const NEED = TH - 1.1;
+  const need = new THREE.Group(); need.position.set(0, NEED, -2.42); tank.add(need);
+  need.add(box(TW - 0.3, 0.1, 0.05, flat("#7dff9a"), [0, 0, 0]));
+  need.add(plane(3.4, 0.85, flat("#ffffff", { map: signTex("need", "22 300 KG", { w: 640, h: 160, bg: "#0e1a12", fg: "#7dff9a", size: 0.62, border: "#7dff9a" }) }), [0, 0.6, 0.03]));
   const fuelM = toon("#ffa23a", { emissive: "#ff7a1a", ei: 0.35 });
-  const liquid = box(8.9, 1, 4.9, fuelM, [0, 0.5, 0]); tank.add(liquid);
-  const lb = plane(3.0, 0.75, flat("#ffffff", { map: signTex("lb", "22 300 LB", { w: 640, h: 160, bg: "#3a1a0a", fg: "#ffd27a", size: 0.62, border: "#ffd27a" }), transparent: true }), [-2.3, 0, -2.38]);
+  const liquid = box(TW - 0.1, 1, 4.9, fuelM, [0, 0.5, 0]); tank.add(liquid);
+  const lb = plane(3.2, 0.8, flat("#ffffff", { map: signTex("lb", "22 300 LB", { w: 640, h: 160, bg: "#3a1a0a", fg: "#ffd27a", size: 0.62, border: "#ffd27a" }), transparent: true }), [-0.6, 0, -2.38]);
   tank.add(lb);
-  const stream = cyl(0.14, 0.14, 1, fuelM, [0, 0, 0.3]); tank.add(stream);
-  const drop = mesh(new THREE.SphereGeometry(0.12, 12, 10), fuelM, [0, 6, 0.3]); tank.add(drop);
+  const stream = cyl(0.16, 0.16, 1, fuelM, [1.7, 0, 0.3]); tank.add(stream);
+  const drop = mesh(new THREE.SphereGeometry(0.14, 12, 10), fuelM, [1.7, TH, 0.3]); tank.add(drop);
   const fog = new THREE.Fog("#b9cfe6", 150, 1500);
   const fKg = W("kilos", 1), fMis = W("mis"), fLiv = W("livres");
   return {
@@ -153,11 +154,11 @@ export const tankSet = (): SetObj => {
     update: (f, cam) => {
       skyM.position.copy(cam.position);
       need.visible = f >= fKg - 2; need.scale.setScalar(need.visible ? Math.min(1, 0.6 + 0.4 * clamp01((f - fKg + 2) / 4)) : 1);
-      const fill = smooth((f - fMis) / (fLiv - fMis)) * 0.5 * 5.4 + 0.25;
+      const fill = smooth((f - fMis) / (fLiv - fMis)) * 0.5 * NEED + 0.25;
       liquid.scale.y = fill; liquid.position.y = fill / 2;
       lb.visible = f >= fMis + 6; lb.position.y = fill + 0.45;
       stream.visible = f >= fMis - 4 && f < fLiv + 1;
-      const top = 6, h = top - fill; stream.scale.y = h; stream.position.y = fill + h / 2;
+      const top = TH, h = top - fill; stream.scale.y = h; stream.position.y = fill + h / 2;
       const d = (f - fLiv) / 12; drop.visible = d >= 0 && d < 1; drop.position.y = top - (top - fill) * d * d;
     },
   };
@@ -279,6 +280,10 @@ export const gimliSet = (): SetObj => {
   }
   for (let i = 0; i < 5; i++) { const cx = 115 + i * 17; root.add(box(6, 2.6, 2.6, toon(["#f4f1e8", "#d9a441", "#7a9ab0", "#c25a4a", "#e6d2b0"][i]), [cx, 1.7, 40]), box(2.2, 1.6, 2.4, toon("#2c3a58"), [cx + 3.4, 1.2, 40])); }
   const kid = new Card(0.85, 1.42); kid.mesh.position.set(170, 0, 24); root.add(kid.mesh);
+  // spectateurs accourus près de l'avion (tableau final)
+  const run = [[166.1, 18.3], [162.4, 20.5], [161.8, 17.75], [159.1, 17.3], [156.5, 19.2]].map(([x, z], i) => {
+    const c = new Card(1.1, 1.83); c.mesh.position.set(x, 0, z); root.add(c.mesh); return { c, o: (i + 2) % FOLKS.length, seed: 80 + i };
+  });
   // dragsters
   const d1 = dragster("#f2c230"), d2 = dragster("#d6403a"); root.add(d1, d2);
   const smoke1 = new Card(4, 4, 600, 600, 0.4, false), smoke2 = new Card(4, 4, 600, 600, 0.4, false); root.add(smoke1.mesh, smoke2.mesh);
@@ -320,6 +325,11 @@ export const gimliSet = (): SetObj => {
       for (const m of fam) {
         const look = f >= 1143 ? 1 : 0;
         const ps: Pose = { mode: m.sit ? "sit" : "stand", expr: f >= 1150 && f < 1188 ? "shock" : f >= 1188 ? "neutral" : f >= fFam ? "smile" : "neutral", blink: blinkAt(f, m.seed), seed: m.seed, look };
+        m.c.draw(JSON.stringify(ps), (p) => drawChar(p, FOLKS[m.o], ps)); m.c.face(cam);
+      }
+      for (const m of run) {
+        m.c.mesh.visible = f >= 1188; if (!m.c.mesh.visible) continue;
+        const ps: Pose = { mode: "stand", expr: m.seed % 2 ? "grin" : "smile", wave: m.seed % 3 === 0 ? 0.8 : 0, blink: blinkAt(f, m.seed), seed: m.seed, look: 1 };
         m.c.draw(JSON.stringify(ps), (p) => drawChar(p, FOLKS[m.o], ps)); m.c.face(cam);
       }
       const kp: Pose = { mode: "stand", prop: "icecream", seed: 61, blink: blinkAt(f, 61),

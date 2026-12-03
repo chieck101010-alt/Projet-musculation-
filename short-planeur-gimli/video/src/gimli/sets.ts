@@ -149,6 +149,8 @@ export const cockpitSet = (v: CockpitVariant): SetObj => {
   // écran « KG » et étiquette « EN PANNE »
   const kgScreen = plane(0.26, 0.18, flat("#ffffff", { map: signTex("kgscreen", "FUEL  KG", { w: 512, h: 352, bg: "#06120c", fg: "#57e08a", size: 0.3, border: "#0b0d12" }) }), [1.2, 1.12, 0.0], [0, -Math.PI / 2, 0.2]);
   kgScreen.visible = false; root.add(kgScreen);
+  const kgTexA = signTex("kgscreen0", "FUEL  - -", { w: 512, h: 352, bg: "#06120c", fg: "#57e08a", size: 0.3, border: "#0b0d12" });
+  const kgTexB = (kgScreen.material as THREE.MeshBasicMaterial).map;
   const tag = plane(0.22, 0.13, flat("#ffffff", { map: signTex("enpanne", "EN PANNE", { w: 512, h: 300, bg: "#fff4c2", fg: "#c0241a", size: 0.33, border: "#c0241a" }), transparent: true }), [1.135, 0.86, 0.0], [0, -Math.PI / 2, 0.2]);
   tag.visible = false; root.add(tag);
   // pupitre central, manettes, manches, sièges
@@ -201,7 +203,9 @@ export const cockpitSet = (v: CockpitVariant): SetObj => {
       const al = v === "flight" && f >= fAl - 1 && f < T.engineCut + 80 ? (Math.floor((f - fAl) / 5) % 2 === 0 ? 1 : 0.35) : 0;
       alarmMat.color.set(al ? new THREE.Color("#ff2a1a").multiplyScalar(al * 3) : new THREE.Color("#5a1010"));
       // écran KG, étiquette EN PANNE (au sol)
-      kgScreen.visible = v === "ground" && f >= fKil - 1;
+      kgScreen.visible = v === "ground";
+      (kgScreen.material as THREE.MeshBasicMaterial).map = f >= fKil - 1 ? kgTexB : kgTexA;
+      kgScreen.scale.setScalar(1 + 0.18 * Math.max(0, 1 - Math.abs(f - fKil - 1) / 5));
       const tp = v === "ground" ? clamp01((f - fPan + 1) / 4) : 0;
       tag.visible = tp > 0; tag.scale.setScalar(tp > 0 ? 0.6 + 0.4 * Math.min(1, tp) + 0.15 * Math.sin(Math.min(1, tp) * Math.PI) : 1);
       // personnages
