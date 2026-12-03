@@ -127,6 +127,14 @@ def face_outlines(bgr, k):
         c = max(cnts, key=len)[:, 0, :].astype(np.float32)
         if len(c) < 60:
             continue
+        # a face has eyes: at least 2 small dark holes inside the filled white shape (rejects toilets, tiles, moons)
+        filled = np.zeros_like(mask)
+        cv2.drawContours(filled, [c.astype(np.int32)], -1, 1, -1)
+        holes = ((filled > 0) & (mask == 0) & (g < 0.35)).astype(np.uint8)
+        nh, _, sth, _ = cv2.connectedComponentsWithStats(holes, 8)
+        eyes = [j for j in range(1, nh) if 0.002 * a <= sth[j][4] <= 0.08 * a]
+        if len(eyes) < 2:
+            continue
         hull = cv2.convexHull(c.astype(np.int32))
         if a / max(cv2.contourArea(hull), 1) < 0.9:       # faces are convex
             continue

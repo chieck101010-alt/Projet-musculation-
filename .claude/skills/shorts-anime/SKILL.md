@@ -1,6 +1,6 @@
 ---
 name: shorts-anime
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+description: Make a 35-70 s vertical cartoon story short (default 40 s, French voice-over, burned-in one-word captions) in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, 3D world with thin black ink lines, gliding ease-in-out cameras, narrator, SFX on action words, continuous cartoon score), rendered with three.js inside Remotion, with every look/edit/sound number taken from references/BIBLE_STYLE.md (measured frame by frame on the user's two reference shorts, samurai bomb + space toilet). Use when the user asks for a « short animé », « short d'histoire vraie », « dans le style des shorts samouraïs / vaisseau spatial », « personnages cartoon dans un monde 3D », a history/science fact short with cartoon characters in 3D, another video "like the bridge video", or to measure new reference shorts for this style.
 ---
 
 # Cartoon 3D story short (three.js + Remotion)
@@ -19,21 +19,48 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
 - Never say the channel's name in a voice-over or description.
 
-User rules that apply:
-- No captions or labels in the video.
-- English only.
-- Voice: one steady tone.
-- Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
-- Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
-- Save after every step.
-- "Just do it" once the script is approved.
+**Référence de style prioritaire : `references/BIBLE_STYLE.md`.** Elle a été mesurée image par image le 2026-12-03 sur les deux shorts de référence de l'utilisateur. Chaque chiffre de montage, caméra, contour, contraste, sous-titre et son vient de là. `STYLE_BIBLE.md` et `reports/` restent valables là où la bible ne dit rien.
+
+Règles de cet utilisateur (le CLAUDE.md du dépôt passe avant tout) :
+- **Avant de produire.**
+  - Faire l'inventaire des outils et des skills (CLAUDE.md § 2 bis).
+  - Présenter le concept, le script, le storyboard et les choix artistiques.
+  - Ne produire **qu'après validation**.
+  - Annoncer le prix avant toute génération payante : voix ElevenLabs, images ou vidéos IA.
+- **Voix off en français** par défaut, sauf demande contraire.
+  - Un seul narrateur au ton égal, qui démarre à l'image 0.
+  - Débit de 3,4 à 3,7 mots/s, soit 135-145 mots pour 40 s.
+  - Voix naturelle : ElevenLabs (connecté via `api.elevenlabs.io`) ou FLORA. Jamais de voix robotique sans l'avoir proposé d'abord.
+- **Durée** : 40 s par défaut (35-45 s), ou 55-70 s si le brief le demande.
+- **Sous-titres incrustés obligatoires**, selon la bible § 7 :
+  - 1 mot à la fois (2 si les mots sont courts), environ 2,8 sous-titres par seconde ;
+  - Montserrat ExtraBold, corps 74 px, blanc, contour noir de 7 px, ombre dure décalée de 2 px en x et 6 px en y ;
+  - centrés, centre à y = 1350 sur 1920 ;
+  - changement sec, 0 à 1 image avant le mot.
+  - Cette règle remplace l'ancienne règle « no captions ».
+- **Les blagues sont des faits réels sourcés.** Les sources vont en tête de `SCRIPT.md`.
+- **Mix (bible § 8)** :
+  - musique continue à -19 dB sous la voix ;
+  - bruitages à -14 dB sous la voix en médiane, climax à 0 dB ;
+  - environ 6 bruitages par 10 s, calés à ±100 ms du mot d'action ;
+  - livraison à -14 LUFS intégré, LRA 2-3 LU.
+- **Export** : 1080x1920, 30 i/s, H.264. Le 2K (1440x2560, `--scale 1.3333`) est en option.
+- **Contrôle qualité** : mesurer notre rendu avec `measure_refs.py` et comparer aux cibles de la bible (§ « Mesurer »). Un vérificateur Opus en option pour le look.
+- **Enregistrer après chaque étape** : commit et push sur la branche de la session.
+- « Just do it » une fois le script et le storyboard validés. Seules les actions payantes demandent encore un accord.
 
 ## Pipeline
 1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
    - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
+2. **Script.** En français pour 40 s : 135-145 mots. Version longue : 3,4-3,6 mots/s sur 55-70 s.
+   - **Formule mesurée sur les références (bible § 2) :**
+     1. Accroche-paradoxe de 10-14 mots, avant 3 s.
+     2. « Tu vois, » puis le contexte (vers 2,5-3 s).
+     3. Une montée en 3 à 5 temps, avec de courtes répliques au style direct.
+     4. La question-mystère, puis « Eh bien, » et le mécanisme avec une comparaison du quotidien. Entre 55 et 70 % de la durée.
+     5. La chute dans la dernière phrase. L'image finale montre la conséquence.
+   - Phrases de 10 à 13 mots en médiane.
+   - Ancienne formule du pont, toujours utilisable :
    - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
    - **Setting:** year, place, pride.
    - **Action:** escalation over three or four beats, each a little bigger.
@@ -44,8 +71,9 @@ User rules that apply:
    - **Callback twist:** the ending.
    - Never describe on screen what the viewer already sees.
 3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
-   - Put them in the project folder, e.g. `~/bridge-short/voice/`.
-   - Hand-fix the word timings. Everything is timed to words.json.
+   - Put them in the project folder, e.g. `<projet>/voice/`.
+   - Pour des temps par mot gratuits : `faster-whisper` en local, modèle `small` (`language="fr"`, `word_timestamps=True`). Passer l'audio en tableau numpy, car `av` peut planter.
+   - Hand-fix the word timings. Everything is timed to words.json: shots, captions and SFX.
 4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
    - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
    - `XFADE`: crossfades at place/time changes.
@@ -55,6 +83,26 @@ User rules that apply:
    - `DOF`/`dofAt`: lens blur per beat.
    - `FOREGROUND`: near framing props.
    - Every visual reaction lands 0-3 frames before its word.
+   - **Montage (bible § 3)** pour 40 s : environ 7 transitions, première coupe avant 1,2 s.
+     - Un ou deux plans-séquences de 8 à 12 s, où la caméra vole d'un sujet à l'autre, passe dans un objet ou sort par un hublot.
+     - Une rafale finale de 3 ou 4 plans de 0,7 à 2 s.
+     - Un fondu de 5 à 7 i aux changements de lieu, un flash blanc (6 i de montée, 9 i de descente) sur le climax.
+     - Un changement visuel (coupe ou pic de caméra) environ toutes les 1,3 s.
+   - **Caméra (bible § 4)** :
+     - mouvements ease-in-out symétriques de 28 à 32 i, avec un pic médian d'environ 25 px/i à 1080 (p90 60-85) ;
+     - 4 à 7 mouvements par 10 s, et jamais plus de 2,5 s sous 3 px/i ;
+     - poussée avant de +0,02 à +0,1 %/i pendant les calmes, deux fois plus de zooms avant que de zooms arrière ;
+     - roulis médian de 1,5-2°, 25-40 % des images au-delà de 3°.
+4b. **Sous-titres** (bible § 7).
+   - Ajouter un calque Remotion au-dessus du rendu three.js, piloté par `words.json`.
+   - Un mot par sous-titre (ou deux mots courts), affiché du début du mot (moins une image) jusqu'au mot suivant.
+   - Mise en forme :
+     - Montserrat ExtraBold, 74 px à 1080 de large, `#FFFFFF` ;
+     - `-webkit-text-stroke` 7 px noir, ou plutôt 8 `text-shadow` pour un contour propre ;
+     - ombre dure `2px 6px 0 #000` ;
+     - centré, ligne centrée à y = 1350, largeur maximale 560 px.
+   - Garder la ponctuation et la casse de phrase. Aucune animation d'entrée.
+   - Tous les px se mettent à l'échelle `height / 1920`.
 5. **World.**
    - `lights.ts`: LIGHTS plus the LOOK sky/river/cloud palette per light.
    - `shade.ts`: two-tone shading and `untone()`.
@@ -70,6 +118,13 @@ User rules that apply:
    - Every pixel parameter scales with output height / 1920.
 8. **Sound** (`~/bridge-short/audio/`: timeline.py, sfx_gen.py, sfx.py, music.py, instruments.py, dsp.py, mix.py).
    - Event table → synthesized SFX plus an original score ducked under the voice.
+   - **Chiffres de la bible (§ 8).**
+     - Environ 6 bruitages par 10 s, calés sur le **mot d'action** à ±100 ms, et pas sur les coupes.
+     - Courts (0,2 s) en majorité ; longs (1,5-2,7 s) pour les actions continues.
+     - Présents 20-25 % du temps. Pic médian à -14 dB sous la voix, un seul climax à 0 dB.
+     - Musique continue de 90 à 100 BPM (pincés en mode « mystère comique »), à -19 dB sous la voix, sans aucun silence ≥ 0,25 s.
+     - Mix final à -14 LUFS, LRA 2-3 LU.
+   - Préférer de vrais bruitages (ElevenLabs Sound Effects ou FLORA) à la synthèse quand la qualité compte. Annoncer le prix avant.
    - Output: mix.wav (48 kHz, exact length), stems and cues.md.
    - Lock the picture's time constants before the sound is made. Any later timing change means re-running the sound.
 9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
@@ -106,6 +161,34 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
   contact shadow ~.5 under the feet + sun-direction tail by day; golden rim inner only (never an offset outer copy).
 - **Camera** (`story.ts`): cuts on big jumps, smootherstep glides 18-40 f, every hold creeps (no static hold ≥4 f),
   flip kicks decaying over 7 f on impacts, 4-4.6° rolls, foreground props (`FOREGROUND`) in ~1/3 of shots.
+
+## Cibles mesurées sur les 2 références de l'utilisateur (bible du 2026-12-03 ; elles priment sur la section suivante)
+- **Contours.**
+  - Personnages : trait variable, environ 6 px en haut, 6-9 px sur les côtés, 13-15 px en bas (côté ombre), soit environ 2,5 / 3-3,5 / 6 % de la largeur du visage.
+  - Décor 3D, membres en bâton et petits détails : 3,5-4 px.
+  - Visages blancs à une luminance ≥ 0,95 (0,97-0,99 mesuré, plus clair que l'ancien 0,93).
+- **Contraste.**
+  - Nuit terrestre : luminance moyenne d'environ 0,30, écart-type 0,17, noirs relevés (p2 ≈ 0,10, bleu-gris), blancs p98 ≈ 0,92.
+  - Espace : luminance moyenne d'environ 0,23, écart-type 0,23, vrais noirs (p2 ≈ 0,005), p98 ≈ 0,96.
+  - Saturation HSV 0,38-0,53, chroma p90 26-28.
+  - Base froide sur environ 75 % de l'image, avec un ou deux accents chauds saturés (feu, orange, jaune).
+- **Caméra et montage** : voir le pipeline, étape 4. Plans médians de 2,2-3,2 s, mais des plans-séquences de 11-15 s ; pic de mouvement d'environ 25 px/i à 1080, en ease-in-out de 28 à 32 i.
+- **Sous-titres et son** : étapes 4b (sous-titres) et 8 (son), et bible § 7-8.
+
+## Mesurer de nouvelles références (ou notre propre rendu, pour le contrôle qualité)
+1. Copier les vidéos dans le scratchpad, **jamais dans le dépôt**.
+2. Lancer `python -I templates/scripts/measure_refs.py ref.mp4 meas/`. Il écrit un JSON par image avec :
+   - les coupes (mad, hcorr) ;
+   - la caméra (tx, ty, zoom, rot, vitesse en px/i à 1080) ;
+   - le roulis ;
+   - l'étalonnage (luminance, p2-p98, saturation, chroma) ;
+   - les sous-titres (boîte, hauteur des lettres) ;
+   - les contours des visages (toutes les 5 images) et les lignes fines (toutes les 10 images).
+3. **Vérifier chaque transition à l'œil.** Faire des bandes de 7 à 12 vignettes autour des pics de `mad`. Les écrans qui changent, les étincelles et les éclats lumineux dans les tuyaux donnent de faux positifs.
+4. Séparer le son : `ffmpeg -ar 44100 -ac 2`, puis `python -I templates/scripts/separate_voice.py Kim_Vocal_2.onnx in.wav out 7680`.
+   - Le modèle se télécharge depuis huggingface.co/ModernMube/HTDemucs_onnx. dl.fbaipublicfiles.com et download.pytorch.org sont bloqués ici, mais onnxruntime suffit.
+   - Ensuite : LUFS avec `ffmpeg ebur128` sur le mix, la voix et le fond. Bruitages : bouffées de bruit au-dessus de 4 kHz, à +12 dB sur le fond. Calage : distance au mot Whisper le plus proche.
+5. Reporter les chiffres dans `references/BIBLE_STYLE.md` et les données brutes dans `references/mesures/`.
 
 ## Look targets (measured from the reference; see references/reports/)
 - **Ink:**
