@@ -1,6 +1,7 @@
 # Chaîne TikTok « histoires vraies » — stratégie
 
-Validé par l'utilisateur : la promesse, les idées de nom et les 4 rubriques.
+Validé par l'utilisateur : la promesse, les idées de nom et les 4 rubriques sur le compte
+(Sport, Histoire, Géographie, Personnalités) ; les sujets de la rubrique Personnalités lui plaisent particulièrement.
 À décider : le nom définitif, le style visuel signature, le premier sujet.
 
 ## La promesse
