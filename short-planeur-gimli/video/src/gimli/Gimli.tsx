@@ -30,8 +30,9 @@ const makeBloom = () => {
   return b;
 };
 
-const Inner: React.FC<{ seg: Seg }> = ({ seg }) => {
-  const f = useCurrentFrame();
+const Inner: React.FC<{ seg: Seg; frame?: number }> = ({ seg, frame }) => {
+  const cur = useCurrentFrame();
+  const f = frame ?? cur;
   const { camera, scene, gl, size } = useThree();
   const world = useMemo(() => new World(seg.set), [seg.set]);
   const on = useMemo(toggles, []);
@@ -59,17 +60,17 @@ const Inner: React.FC<{ seg: Seg }> = ({ seg }) => {
 };
 
 const dprOverride = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;
-const SegView: React.FC<{ seg: Seg; alpha: number }> = ({ seg, alpha }) => (
+export const SegView: React.FC<{ seg: Seg; alpha: number; frame?: number }> = ({ seg, alpha, frame }) => (
   <AbsoluteFill style={{ opacity: alpha }}>
     <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})}
       gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.05, far: 4000 }}>
-      <Inner seg={seg} />
+      <Inner seg={seg} frame={frame} />
     </ThreeCanvas>
   </AbsoluteFill>
 );
 
-const useFonts = () => {
+export const useFonts = () => {
   const [ok, setOk] = useState(false);
   const [h] = useState(() => delayRender("fonts"));
   useEffect(() => {

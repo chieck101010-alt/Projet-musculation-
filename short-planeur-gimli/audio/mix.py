@@ -29,37 +29,46 @@ VREF = np.percentile(vdb[vdb > -50], 99)  # niveau crête de la voix (fenêtres 
 
 # id, image de départ, niveau crête relatif à la voix (dB), options
 # a = début dans le fichier (s), d = durée gardée (s), fo = fondu de sortie (s), r = facteur de vitesse, env = enveloppe [(t, dB)]
+# w = (mot, n) : l'image a été réglée sur la première voix (words_chris.json) ; le bruitage suit ce mot dans voice/words.json
 CUES = [
     ("beep", 12, -12, {}),                       # l'aiguille tombe, voyant LOW FUEL
-    ("cough", 36, -18, {"fo": 0.4}),              # « sèche » : le réacteur tousse
+    ("cough", 36, -18, {"fo": 0.4, "w": ("sèche", 0)}),              # « sèche » : le réacteur tousse
     ("dive", 96, -16, {"fo": 0.3}),               # plongée dans les nuages
-    ("clack", 244, -12, {"d": 0.45, "fo": 0.15}),                      # « métrique » : panneau KM
-    ("chime", 372, -14, {"d": 0.45, "fo": 0.15}),                      # « kilos » : écran KG
-    ("stamp", 425, -12, {"d": 0.45, "fo": 0.15}),                      # « panne » : étiquette EN PANNE
-    ("calc", 463, -16, {}),                       # « à la main » : calculatrice
-    ("scribble", 518, -18, {}),                   # « revérifient »
-    ("ding", 550, -12, {"d": 0.45, "fo": 0.15}),                       # « même résultat »
+    ("clack", 244, -12, {"d": 0.45, "fo": 0.15, "w": ("métrique", 0)}),                      # « métrique » : panneau KM
+    ("chime", 372, -14, {"d": 0.45, "fo": 0.15, "w": ("kilos", 0)}),                      # « kilos » : écran KG
+    ("stamp", 425, -12, {"d": 0.45, "fo": 0.15, "w": ("panne", 1)}),                      # « panne » : étiquette EN PANNE
+    ("calc", 463, -16, {"w": ("main", 0)}),                       # « à la main » : calculatrice
+    ("scribble", 518, -18, {"w": ("revérifient", 0)}),                   # « revérifient »
+    ("ding", 550, -12, {"d": 0.45, "fo": 0.15, "w": ("résultat", 0)}),                       # « même résultat »
     ("alarm", 599, -14, {"fo": 0.3}),             # « une alarme »
-    ("spooldown", 624, -14, {"fo": 0.3}),         # « s'arrête »
-    ("spooldown", 648, -13, {"r": 0.9, "fo": 0.4}),  # « le deuxième »
+    ("spooldown", 624, -14, {"fo": 0.3, "w": ("s'arr", 0)}),         # « s'arrête »
+    ("spooldown", 648, -13, {"r": 0.9, "fo": 0.4, "w": ("deuxième", 0)}),  # « le deuxième »
     ("gulp", 713, -12, {"d": 0.45, "fo": 0.15}),                       # le commandant déglutit
     ("swoosh", 741, -14, {"d": 0.45, "fo": 0.15}),                     # plongée dans le bouchon
-    ("glug", 806, -16, {"d": 1.7, "fo": 0.35}),   # « ils ont mis » : le carburant coule
+    ("glug", 806, -16, {"d": 1.7, "fo": 0.35, "w": ("mis", 0)}),   # « ils ont mis » : le carburant coule
     ("plink", 857, -12, {"d": 0.45, "fo": 0.15}),                      # la dernière goutte
-    ("bag", 926, -12, {"d": 0.45, "fo": 0.15}),                        # le sachet tombe sur la balance
-    ("ting", 947, -13, {"d": 0.45, "fo": 0.15}),                       # « une livre »
-    ("shades", 994, -12, {"d": 0.45, "fo": 0.15}),                     # « planeur » : lunettes
+    ("bag", 926, -12, {"d": 0.45, "fo": 0.15, "w": ("repartir", 0)}),                        # le sachet tombe sur la balance
+    ("ting", 947, -13, {"d": 0.45, "fo": 0.15, "w": ("livre", 1)}),                       # « une livre »
+    ("shades", 994, -12, {"d": 0.45, "fo": 0.15, "w": ("planeur", 0)}),                     # « planeur » : lunettes
     ("glide", 1006, -18, {"fo": 0.4}),            # « il pose l'avion » : vol plané
     ("dragster", 1096, -15, {"a": 0.5, "d": 1.0, "fo": 0.3}),  # « voitures »
-    ("gasp", 1131, -14, {}),                      # « sur la piste » : la foule
+    ("gasp", 1131, -14, {"w": ("piste", 0)}),                      # « sur la piste » : la foule
     ("scrape", 1144, 0, {"env": [(0, 0), (0.5, 0), (1.2, -10), (2.2, -14)], "fo": 0.5}),  # CLIMAX
-    ("slurp", 1195, -12, {"d": 0.45, "fo": 0.15}),                     # « surnom » : l'enfant lèche sa glace
+    ("slurp", 1195, -12, {"d": 0.45, "fo": 0.15, "w": ("surnom", 0)}),                     # « surnom » : l'enfant lèche sa glace
     ("cheer", 1200, -18, {"fo": 0.6}),            # la foule applaudit
 ]
+
+import re
+def word_frame(path, w, n):
+    ws = json.load(open(path))
+    hits = [x for x in ws if re.sub(r"[.,:;?!]", "", x["w"].lower()).startswith(w.lower())]
+    return round((hits[n] if n < len(hits) else hits[-1])["s"] * FPS)
+REF, CUR = os.path.join(ROOT, "voice", "words_chris.json"), os.path.join(ROOT, "voice", "words.json")
 
 sfx_bus = np.zeros(N)
 report = []
 for sid, f0, rel, o in CUES:
+    if "w" in o: f0 += word_frame(CUR, *o["w"]) - word_frame(REF, *o["w"])
     x = load(os.path.join(HERE, "sfx", sid + ".mp3"), o.get("r", 1.0))
     a = int(o.get("a", 0) * SR); x = x[a:]
     if "d" in o: x = x[: int(o["d"] * SR)]
