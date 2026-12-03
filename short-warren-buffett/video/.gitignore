@@ -1,0 +1,4 @@
+.hyperframes/
+build/__pycache__/
+node_modules/
+renders/*.tmp

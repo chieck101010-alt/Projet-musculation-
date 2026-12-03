@@ -12,7 +12,7 @@ Toutes viennent de Wikimedia Commons (https://commons.wikimedia.org/wiki/File:<n
 | wb_2013_omaha_first_pitch.jpg | Warren Buffett! He caught a ceremonial first pitch tonight.jpg | Minda Haas Kuhlmann | CC BY 2.0 | **oui** : « Photo : Minda Haas Kuhlmann, CC BY 2.0 » |
 | coke_cans_cc0.jpg | Coke cans in Haikou - 01.jpg (canettes chinoises de 2017 avec le portrait de Buffett) | Anna Frodesiak | CC0 | non |
 | wb_signature.svg | Warren Buffett Signature.svg | Warren Buffett | Domaine public | non |
-| (à venir) mill_new_bedford_1912_hine.jpg | The Mule Room in the New Bedford Cotton Mill… LOC nclc.02476.jpg | Lewis Hine (1912), Library of Congress | Domaine public | non |
+| mill_new_bedford_1912_hine.jpg | The Mule Room in the New Bedford Cotton Mill… LOC nclc.02476.jpg | Lewis Hine (1912), Library of Congress | Domaine public | non |
 
 Les vignettes téléchargées en 1920 px de large sont des réductions des originaux.
 Les crédits « oui » seront écrits en petit à la fin de la vidéo et dans la description de la publication.

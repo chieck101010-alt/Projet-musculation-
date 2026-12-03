@@ -1,4 +1,4 @@
-# Short « Warren Buffett » — concept et storyboard (à valider)
+# Short « Warren Buffett » — concept et storyboard (validé)
 
 Format : vertical 9:16, 1080 × 1920, 30 i/s, environ 40 s. YouTube Shorts, TikTok, Reels.
 Montage : HyperFrames. Voix off fr-FR, jeune homme, ton « je te raconte un truc ». Sous-titres incrustés. Musique discrète.
@@ -21,17 +21,16 @@ Le fil du récit : un gamin de 11 ans → une usine textile qui coule → un gé
 | Argent, hausse | Vert billet `#2E7D4F` |
 | Surlignage, mot actif des sous-titres | Jaune `#FFD23F` |
 | Accent Coca-Cola (une seule scène) | Rouge `#D7263D` |
-| Titres | Serif éditoriale grasse (DM Serif Display, licence libre OFL) |
+| Titres | Serif éditoriale grasse (Playfair Display Black, licence libre OFL, fichiers dans `video/assets/fonts`) |
 | Sous-titres et étiquettes | Montserrat ExtraBold / Black |
 | Photos | Cadre papier blanc, ruban adhésif, bichromie bleu nuit / crème pour les plus anciennes |
 | Mouvements | Zooms lents sur les photos, petits zooms secs sur les mots forts, coupes franches sur la voix, une déchirure de papier pour changer d'époque |
 
 ## 3. Zones de sécurité (Shorts / TikTok / Reels)
 
-- Rien dans les 168 px du haut.
-- Tous les textes entre 168 et 1330 px de haut.
-- Sous-titres en bas de cette bande, vers y = 1180-1320 : 2 à 4 mots à la fois, 72 px, blanc à contour noir, mot prononcé en jaune.
-- Sous 1330 px : seulement du décor.
+- Titres à partir de y = 290 (zones Reels et Shorts), textes entre x ≈ 120 et 960.
+- Sous-titres vers y = 1150-1230 : 2 à 3 mots à la fois, 70 px, blanc à contour noir, mot prononcé en jaune.
+- Sous 1250 px : seulement du décor.
 
 ## 4. Storyboard
 
@@ -41,7 +40,7 @@ Les temps sont des estimations. Le montage final sera calé mot à mot sur la vo
 |---|---|---|---|---|
 | 0,0-1,6 | **Accroche.** Portrait d'archive 2015 qui claque à l'écran dans un cadre papier, zoom avant | « SES PREMIÈRES ACTIONS À **11 ANS** » (11 ANS en jaune, gros) | « À onze ans, Warren Buffett… » | Claquement de papier + « ding » de caisse |
 | 1,6-4,0 | Buffett dessiné **à 11 ans** tient son certificat « 3 actions · 1942 ». Le compteur tourne jusqu'à 114,75 $. À côté, sa vraie photo de lycée (1947) scotchée | « 1942 · 114,75 $ » | « …achetait déjà ses premières actions. » | Roulement de chiffres |
-| 4,0-7,8 | **Carte animée** des États-Unis à l'encre, zoom vers le Nebraska, épingle qui pulse sur Omaha ; l'épingle s'ouvre sur une vraie photo de Buffett à Omaha (2013) | « OMAHA · NEBRASKA » | « Vingt-trois ans plus tard, cet Américain d'Omaha… » | Souffle de zoom, « pop » de l'épingle |
+| 4,0-7,8 | **Carte animée** des États-Unis à l'encre, zoom vers le Nebraska, épingle qui pulse sur Omaha | « OMAHA · NEBRASKA » | « Vingt-trois ans plus tard, cet Américain d'Omaha… » | Souffle de zoom, « pop » de l'épingle |
 | 7,8-10,2 | **Usine textile** : vraie photo d'une filature de New Bedford (ville de l'usine Hathaway), lent travelling | « Filature · New Bedford » (petite légende) | « …prenait le contrôle de Berkshire Hathaway… » | Bruit de métiers à tisser, très bas |
 | 10,2-12,0 | Sur la photo, un tampon s'abat : « BERKSHIRE HATHAWAY · 1965 », puis une flèche rouge qui pique vers le bas | « BERKSHIRE HATHAWAY · 1965 » | « …une entreprise textile en difficulté. » | Coup de tampon, petite descente sonore |
 | 12,0-14,0 | Buffett dessiné grandit jusqu'à devenir un géant au-dessus d'une mini-ville | « UN GÉANT » | « Il en a fait un géant… » | Montée rapide |
@@ -50,7 +49,7 @@ Les temps sont des estimations. Le montage final sera calé mot à mot sur la vo
 | 18,5-20,6 | **Étape 1** : une loupe passe sur une liste d'entreprises et en entoure une | « 1 · REPÉRER » | « repérer des entreprises solides, » | Feutre qui entoure |
 | 20,6-22,8 | **Étape 2** : flèche dessinée, étiquette de prix barrée puis plus basse, tampon « ACHETÉ » | « → 2 · ACHETER » | « les acheter à un prix intéressant, » | Tampon |
 | 22,8-25,2 | **Étape 3** : flèche, coffre qui se ferme. Puis la **frise du temps** défile : 1965 → 1975 → 1988 → 2000 → 2026, une courbe verte monte, Buffett dessiné attend, yeux fermés | « → 3 · GARDER », puis les années | « puis les garder pendant des années. » | Tic-tac d'horloge qui accélère |
-| 25,2-29,5 | **Retour aux archives** : photo de 2011 où il lit des documents, puis titre en grand | « L'ORACLE D'OMAHA » | « Cette patience lui a valu le surnom d'« Oracle d'Omaha ». » | Note de piano, souffle |
+| 25,2-29,5 | **Retour aux archives** : photo de 2011 où il lit des documents, puis titre en grand sur sa photo au stade d'Omaha (2013) | « L'ORACLE D'OMAHA » | « Cette patience lui a valu le surnom d'« Oracle d'Omaha ». » | Note de piano, souffle |
 | 29,5-33,0 | Archives : portrait souriant de 2010, léger zoom | « 1930-2026 » (petit) | « Mort à 96 ans, il s'était engagé… » | La musique baisse |
 | 33,0-36,5 | Sur le papier, « 99 % » se remplit en vert, puis se transforme en petites icônes (école, hôpital, cœur) | « PLUS DE 99 % DE SA FORTUNE PROMIS AUX ŒUVRES » | « …à donner la quasi-totalité de sa fortune à des œuvres caritatives. » | Carillon doux |
 | 36,5-40,0 | **Fin sobre** : fond bleu nuit, portrait 2015 en noir et blanc, sa vraie signature se dessine à l'encre | « Warren Buffett · 1930–2026 » | — | Dernier accord de piano, silence |
