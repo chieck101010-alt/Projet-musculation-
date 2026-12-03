@@ -145,7 +145,10 @@ export const camOf = (seg: Seg, f: number): Cam => {
   const a = k[i], b = k[Math.min(i + 1, k.length - 1)];
   const u = b.f === a.f ? 1 : ease(b.e, (f - a.f) / (b.f - a.f));
   const fu = f < a.f ? 0 : f > b.f ? 1 : u;
-  return { p: lerp3(a.p, b.p, fu), l: lerp3(a.l, b.l, fu), fov: lerp(a.fov ?? 40, b.fov ?? a.fov ?? 40, fu), roll: lerp(a.roll ?? 0, b.roll ?? a.roll ?? 0, fu) };
+  // une clé sans fov / roulis garde la valeur de la clé précédente (sinon saut de focale d'une image)
+  const carry = (j: number, key: "fov" | "roll", def: number) => { for (let n = j; n >= 0; n--) if (k[n][key] !== undefined) return k[n][key] as number; return def; };
+  const ib = Math.min(i + 1, k.length - 1);
+  return { p: lerp3(a.p, b.p, fu), l: lerp3(a.l, b.l, fu), fov: lerp(carry(i, "fov", 40), carry(ib, "fov", 40), fu), roll: lerp(carry(i, "roll", 0), carry(ib, "roll", 0), fu) };
 };
 
 /** secousses (impacts) : signe alterné à chaque image, amorties sur 7 images */
