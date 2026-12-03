@@ -53,7 +53,7 @@ export const flightSet = (): SetObj => {
   // fumée du réacteur droit sur « sèche », bouffées à l'arrêt des moteurs
   const smoke = new Card(14, 14, 600, 600, 0.5, false); smoke.mesh.position.set(-5, -3, 7.8); root.add(smoke.mesh);
   const pffs = [new Card(9, 9, 600, 600, 0.5, false), new Card(9, 9, 600, 600, 0.5, false)]; pffs.forEach((p) => root.add(p.mesh));
-  const fSec = W("sèche"), stops = [W("arrête"), W("deuxième")];
+  const fSec = W("sèche"), stops = [W("s'arr"), W("deuxième")];
   const spinOf = (f: number, fs: number) => (f < fs ? f * 1.7 : fs * 1.7 + 1.7 * 12 * (1 - Math.exp(-(f - fs) / 12)));
   return {
     root, fog,
@@ -121,13 +121,13 @@ export const cockpitSet = (v: CockpitVariant): SetObj => {
   // tableau de bord + auvent + pare-brise
   const panel = new THREE.Group(); panel.position.set(1.28, 0.98, 0); panel.rotation.z = -0.2; root.add(panel);
   panel.add(box(0.1, 0.72, 3.0, dark, [0, 0, 0]));
-  const pface = plane(3.0, 0.72, toon("#ffffff", { map: panelTex() }), [-0.052, 0, 0], [0, -Math.PI / 2, 0]); panel.add(pface);
+  const pface = plane(3.0, 0.72, flat("#d8dbe4", { map: panelTex() }), [-0.052, 0, 0], [0, -Math.PI / 2, 0]); panel.add(pface);
   root.add(box(0.5, 0.1, 3.1, dark, [1.18, 1.38, 0]));
   root.add(box(0.1, 0.62, 0.1, trim, [1.5, 1.72, 0]), box(0.1, 0.62, 0.1, trim, [1.42, 1.72, 0.9]), box(0.1, 0.62, 0.1, trim, [1.42, 1.72, -0.9]));
   root.add(box(0.12, 0.62, 0.1, trim, [1.25, 1.72, 1.5]), box(0.12, 0.62, 0.1, trim, [1.25, 1.72, -1.5]));
   // voyants d'alarme sur l'auvent
   const alarmMat = new THREE.MeshBasicMaterial({ color: "#5a1010" });
-  for (const s of [-1, 1]) root.add(mesh(new THREE.BoxGeometry(0.03, 0.06, 0.16), alarmMat, [0.92, 1.38, 0.55 * s]));
+  for (const s of [-1, 1]) root.add(mesh(new THREE.BoxGeometry(0.04, 0.09, 0.3), alarmMat, [0.92, 1.38, 0.5 * s]));
   // jauge de carburant : cadran + aiguille + voyant
   const gauge = new THREE.Group(); gauge.position.set(1.22, 0.86, 0); gauge.rotation.z = -0.2; root.add(gauge);
   const gtex = ctx("fuelgauge", 512, 512, (g) => {

@@ -6,7 +6,7 @@ import { rng } from "./paint";
 
 export type SkyCfg = { top: string; mid: string; hor: string; low: string; glow: string; sun: [number, number]; sunCol?: string; sunSize?: number };
 export const SKY: Record<string, SkyCfg> = {
-  dusk: { top: "#0b1233", mid: "#2b3270", hor: "#d77b62", low: "#3b3a6e", glow: "#ff9a5a", sun: [200, 4], sunCol: "#ffd9a0", sunSize: 0.9994 },
+  dusk: { top: "#060a22", mid: "#232860", hor: "#c96a58", low: "#2c2b58", glow: "#ff9a5a", sun: [200, 4], sunCol: "#ffd9a0", sunSize: 0.9994 },
   day: { top: "#2f5f9e", mid: "#5d8fcb", hor: "#b9cfe6", low: "#8aa1b9", glow: "#fff1d6", sun: [130, 45], sunCol: "#fff6e0", sunSize: 0.9997 },
   golden: { top: "#28306e", mid: "#7a5a9a", hor: "#ffb36b", low: "#6a4f7a", glow: "#ffb070", sun: [180, 6], sunCol: "#ffe2a8", sunSize: 0.9992 },
 };
@@ -53,7 +53,7 @@ export const makeLights = (root: THREE.Object3D, o: { sun: THREE.Vector3; sunCol
 };
 
 export type CloudPal = { lit: string; mid: string; shade: string };
-export const CLOUD_DUSK: CloudPal = { lit: "#ffc49a", mid: "#c58ea8", shade: "#5c5d9a" };
+export const CLOUD_DUSK: CloudPal = { lit: "#ffb98a", mid: "#9f7aaa", shade: "#3f4282" };
 export const CLOUD_DAYP: CloudPal = { lit: "#fbf8f1", mid: "#dfe4f2", shade: "#b9c3e3" };
 export const CLOUD_GOLDP: CloudPal = { lit: "#ffd2a8", mid: "#f2a08f", shade: "#8f7ab8" };
 

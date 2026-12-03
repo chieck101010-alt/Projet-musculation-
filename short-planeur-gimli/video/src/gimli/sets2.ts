@@ -18,8 +18,11 @@ const asphalt = () => ctx("asphalt", 1024, 1024, (g) => {
 }, [40, 40]);
 const grass = (key: string, c0: string, c1: string) => ctx("grass_" + key, 512, 512, (g) => {
   const r = rng(9); g.fillStyle = c0; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 1600; i++) { g.fillStyle = r() < 0.5 ? c1 : "rgba(0,0,0,0.08)"; g.fillRect(r() * 512, r() * 512, 2 + r() * 5, 2 + r() * 5); }
-}, [120, 120]);
+  g.filter = "blur(18px)";
+  for (let i = 0; i < 40; i++) { g.fillStyle = r() < 0.5 ? c1 : "rgba(0,0,0,0.10)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 40 + 60 * r(), 30 + 40 * r(), 0, 0, 7); g.fill(); }
+  g.filter = "none";
+  for (let i = 0; i < 300; i++) { g.strokeStyle = "rgba(30,40,10,0.25)"; g.lineWidth = 2; const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 2, y - 7); g.stroke(); }
+}, [60, 60]);
 const runwayTex = () => ctx("runway", 512, 2048, (g) => {
   g.fillStyle = "#8a8a8c"; g.fillRect(0, 0, 512, 2048);
   const r = rng(4); for (let i = 0; i < 2500; i++) { g.fillStyle = r() < 0.5 ? "rgba(60,58,60,0.22)" : "rgba(190,188,182,0.2)"; g.fillRect(r() * 512, r() * 2048, 3 + r() * 6, 3 + r() * 6); }
@@ -124,9 +127,9 @@ export const tankSet = (): SetObj => {
   const truck = fuelTruck(root, -2, 9, Math.PI / 2 + 0.25, true);
   void truck;
   // tuyau : tube du camion au bouchon + pistolet
-  const curve = new THREE.CatmullRomCurve3([V(-0.6, 2.2, 7.2), V(-0.6, 3.4, 5.5), V(-0.3, 5.6, 2.5), V(0, 5.3, 0.7), V(0, 4.75, 0.05)]);
+  const curve = new THREE.CatmullRomCurve3([V(-0.6, 2.2, 7.2), V(-0.6, 3.4, 5.5), V(-0.3, 5.6, 2.5), V(0, 5.4, 1.0), V(0, 5.05, 0.62)]);
   root.add(mesh(new THREE.TubeGeometry(curve, 40, 0.09, 10), toon("#22242a")));
-  root.add(box(0.22, 0.5, 0.2, toon("#ffb02e"), [0, 4.95, 0.12], [0.3, 0, 0]));
+  root.add(box(0.22, 0.5, 0.2, toon("#ffb02e"), [0, 4.85, 0.5], [0.5, 0, 0]));
   // réservoir en coupe, plus bas (on y entre par le bouchon)
   const tank = new THREE.Group(); tank.position.set(0, -40, 0); root.add(tank);
   tank.add(mesh(new THREE.BoxGeometry(40, 30, 40), new THREE.MeshBasicMaterial({ color: "#141a2e", side: THREE.BackSide, fog: false }), [0, 3, 4]));
@@ -137,7 +140,7 @@ export const tankSet = (): SetObj => {
   const need = new THREE.Group(); need.position.set(0, 5.4, -2.42); tank.add(need);
   need.add(box(8.6, 0.08, 0.05, flat("#7dff9a"), [0, 0, 0]));
   need.add(plane(3.2, 0.8, flat("#ffffff", { map: signTex("need", "22 300 KG", { w: 640, h: 160, bg: "#0e1a12", fg: "#7dff9a", size: 0.62, border: "#7dff9a" }) }), [2.3, 0.55, 0.03]));
-  const fuelM = toon("#ffb347", { emissive: "#ff8a2a", ei: 0.25 });
+  const fuelM = toon("#ffa23a", { emissive: "#ff7a1a", ei: 0.35 });
   const liquid = box(8.9, 1, 4.9, fuelM, [0, 0.5, 0]); tank.add(liquid);
   const lb = plane(3.0, 0.75, flat("#ffffff", { map: signTex("lb", "22 300 LB", { w: 640, h: 160, bg: "#3a1a0a", fg: "#ffd27a", size: 0.62, border: "#ffd27a" }), transparent: true }), [-2.3, 0, -2.38]);
   tank.add(lb);
@@ -261,7 +264,7 @@ export const gimliSet = (): SetObj => {
   }
   root.add(cyl(2.5, 3, 22, toon("#b9b09c"), [120, 11, -110]), cyl(4.5, 4, 4, toon("#3f5f86"), [120, 24, -110]));
   root.add(cyl(0.6, 0.6, 26, toon("#9aa0aa"), [250, 13, -130]), mesh(new THREE.SphereGeometry(7, 20, 14), toon("#d9dde3"), [250, 28, -130]));
-  const gsign = new THREE.Group(); gsign.position.set(112, 0, -62); root.add(gsign);
+  const gsign = new THREE.Group(); gsign.position.set(135, 0, -62); root.add(gsign);
   gsign.add(cyl(0.3, 0.3, 9, toon("#6b6f78"), [-7, 4.5, 0]), cyl(0.3, 0.3, 9, toon("#6b6f78"), [7, 4.5, 0]));
   gsign.add(box(18, 6, 0.4, toon("#f4f1e8"), [0, 10, 0]));
   gsign.add(plane(17, 5.2, toon("#ffffff", { map: signTex("gimli", "GIMLI", { w: 1024, h: 300, bg: "#f4f1e8", fg: "#c0241a", size: 0.72, border: "#1d2b57" }) }), [0, 10, 0.22]));
@@ -269,13 +272,13 @@ export const gimliSet = (): SetObj => {
   // public : chaises pliantes, familles, campeurs, l'enfant à la glace
   const fam: { c: Card; o: number; sit: boolean; seed: number }[] = [];
   for (let i = 0; i < 12; i++) {
-    const x = 112 + i * 6.5 + (i % 2) * 1.5, z = 31 + (i % 3) * 2.2, sit = i % 4 !== 1;
+    const x = 112 + i * 6.5 + (i % 2) * 1.5, z = 26 + (i % 3) * 2.2, sit = i % 4 !== 1;
     if (sit) chair(root, x, z + 0.15);
     const c = new Card(sit ? 1.1 : 1.1, sit ? 1.83 : 1.83); c.mesh.position.set(x, sit ? 0.08 : 0, z); root.add(c.mesh);
     fam.push({ c, o: i % FOLKS.length, sit, seed: 50 + i });
   }
-  for (let i = 0; i < 5; i++) { const cx = 115 + i * 17; root.add(box(6, 2.6, 2.6, toon(["#f4f1e8", "#d9a441", "#7a9ab0", "#c25a4a", "#e6d2b0"][i]), [cx, 1.7, 47]), box(2.2, 1.6, 2.4, toon("#2c3a58"), [cx + 3.4, 1.2, 47])); }
-  const kid = new Card(0.85, 1.42); kid.mesh.position.set(170, 0, 28.5); root.add(kid.mesh);
+  for (let i = 0; i < 5; i++) { const cx = 115 + i * 17; root.add(box(6, 2.6, 2.6, toon(["#f4f1e8", "#d9a441", "#7a9ab0", "#c25a4a", "#e6d2b0"][i]), [cx, 1.7, 40]), box(2.2, 1.6, 2.4, toon("#2c3a58"), [cx + 3.4, 1.2, 40])); }
+  const kid = new Card(0.85, 1.42); kid.mesh.position.set(170, 0, 24); root.add(kid.mesh);
   // dragsters
   const d1 = dragster("#f2c230"), d2 = dragster("#d6403a"); root.add(d1, d2);
   const smoke1 = new Card(4, 4, 600, 600, 0.4, false), smoke2 = new Card(4, 4, 600, 600, 0.4, false); root.add(smoke1.mesh, smoke2.mesh);
@@ -298,7 +301,7 @@ export const gimliSet = (): SetObj => {
       pl.spin([f * 0.15, f * 0.15 + 2]);
       // dragsters (sur « voitures »)
       const dx = (f - (fVoit - 14)) * 5.5;
-      d1.position.set(60 + dx, 0, 14.5); d2.position.set(52 + dx * 0.97, 0, 17.5);
+      d1.position.set(60 + dx, 0, 11); d2.position.set(52 + dx * 0.97, 0, 14);
       d1.visible = d2.visible = f > fVoit - 40 && f < fVoit + 60;
       for (const [sm, d, k] of [[smoke1, d1, 0], [smoke2, d2, 1]] as const) {
         const t = ((f + k * 5) % 12) / 12; sm.mesh.visible = d.visible; sm.mesh.position.set(d.position.x - 3 - 6 * t, 0.6, d.position.z);

@@ -31,22 +31,23 @@ const G = "g" as const, L = "l" as const, I = "i" as const, O = "o" as const;
 export const SEGS: Seg[] = [
   // 1. cadran carburant : l'aiguille tombe à 0 (accroche)
   { a: 0, b: 32, set: "gauge", grade: "dusk", keys: [
-    { f: 0, p: [0.3, 1.0, 0.14], l: [1.22, 0.86, 0], fov: 26, roll: -3 },
-    { f: 32, p: [0.6, 0.95, 0.07], l: [1.22, 0.86, 0], fov: 24, roll: -1.5, e: O } ] },
+    { f: 0, p: [0.42, 1.0, 0.16], l: [1.22, 0.86, 0], fov: 40, roll: -3 },
+    { f: 32, p: [0.62, 0.95, 0.08], l: [1.22, 0.86, 0], fov: 36, roll: -1.5, e: O } ] },
   // 2. le 767 au-dessus des nuages au crépuscule, toux du réacteur, plongée dans les nuages
   { a: 32, b: 123, set: "flight", grade: "dusk", keys: [
     { f: 32, p: [34, 8, 36], l: [0, -1, 4], fov: 40, roll: 3 },
     { f: 75, p: [22, 5, 30], l: [-4, -1.5, 6], roll: 4, e: L },
-    { f: 100, p: [8, 2, 28], l: [-8, -8, 8], fov: 44, roll: 3 },
+    { f: 100, p: [12, 3, 32], l: [-6, -6, 8], fov: 44, roll: 3 },
     { f: 123, p: [-4, -75, 22], l: [-8, -160, 0], fov: 60, roll: 8, e: I } ] },
   // 3. plan-séquence : sortie des nuages, aéroport 1983, panneau MILES -> KM, le 767 tout neuf
   { a: 123, b: 350, set: "airport", grade: "day", keys: [
     { f: 123, p: [-20, 175, 60], l: [-25, 40, 10], fov: 60, roll: 6 },
     { f: 165, p: [-30, 40, 58], l: [-32, 3, 18], fov: 46, roll: 2, e: O },
-    { f: 205, p: [-41, 5, 40], l: [-34, 3, 22], fov: 40, roll: 1 },
-    { f: 240, p: [-38.5, 4, 32], l: [-34, 3.2, 22], roll: 1.5, e: L },
-    { f: 266, p: [-38, 3.9, 31], l: [-34, 3.2, 22], roll: 2, e: L },
-    { f: 302, p: [42, 8, 26], l: [12, 5.5, 0], fov: 42, roll: -2 },
+    { f: 205, p: [-40, 4.2, 33], l: [-34, 3.0, 22], fov: 40, roll: 1 },
+    { f: 240, p: [-38, 3.8, 29.5], l: [-34.2, 3.1, 22], roll: 1.5, e: L },
+    { f: 266, p: [-37.6, 3.7, 29], l: [-34.2, 3.1, 22], roll: 2, e: L },
+    { f: 286, p: [2, 16, 44], l: [10, 5, 0], fov: 44, roll: -1 },
+    { f: 304, p: [42, 8, 26], l: [12, 5.5, 0], fov: 42, roll: -2 },
     { f: 330, p: [34, 7.5, 16], l: [16, 6.5, 0], roll: -2.5, e: L },
     { f: 350, p: [26, 7.3, 6], l: [19, 7.0, -0.6], fov: 40, roll: -3, e: I } ] },
   // 4. cockpit au sol : écran KG, étiquette EN PANNE, calculatrice, vérifications, pouces levés
@@ -58,14 +59,14 @@ export const SEGS: Seg[] = [
     { f: 446, p: [0.7, 0.98, 0.07], l: [1.22, 0.86, 0], roll: -2.5, e: L },
     { f: 470, p: [1.0, 1.35, 0.25], l: [-0.85, 1.25, 0], fov: 46, roll: 2 },
     { f: 502, p: [0.78, 1.33, 0.18], l: [-0.85, 1.3, 0], roll: 3, e: L },
-    { f: 518, p: [0.75, 1.15, 0.72], l: [-0.08, 1.06, 0.55], fov: 44, roll: -3 },
-    { f: 542, p: [0.6, 1.12, 0.68], l: [-0.08, 1.06, 0.55], roll: -4, e: L },
+    { f: 518, p: [0.98, 1.2, 0.86], l: [-0.08, 0.98, 0.55], fov: 46, roll: -3 },
+    { f: 542, p: [0.85, 1.17, 0.8], l: [-0.08, 0.98, 0.55], roll: -4, e: L },
     { f: 558, p: [1.15, 1.3, 0.0], l: [-0.4, 0.98, 0], fov: 56, roll: 1 },
     { f: 567, p: [1.17, 1.3, 0.0], l: [-0.4, 0.98, 0], roll: 1.5, e: L } ] },
   // 5. (fondu) en vol : alarme, la caméra file vers le pare-brise
   { a: 567, b: 616, set: "cockpitFlight", grade: "dusk", fadeIn: 6, keys: [
-    { f: 561, p: [-0.6, 1.38, 0], l: [1.6, 1.42, 0], fov: 50, roll: 0 },
-    { f: 600, p: [-0.38, 1.37, 0], l: [1.6, 1.42, 0], roll: 2, e: L },
+    { f: 561, p: [-0.2, 1.25, 0], l: [1.3, 1.33, 0], fov: 52, roll: 0 },
+    { f: 600, p: [0.0, 1.27, 0], l: [1.3, 1.35, 0], roll: 2, e: L },
     { f: 616, p: [1.3, 1.55, 0], l: [4, 1.62, 0], fov: 58, roll: 4, e: I } ] },
   // 6. dehors : un moteur s'arrête, puis le deuxième
   { a: 616, b: 669, set: "flight", grade: "dusk", keys: [
@@ -77,49 +78,51 @@ export const SEGS: Seg[] = [
     { f: 669, p: [7, 0.6, 14], l: [0.5, -2.6, 7.8], roll: 6, e: L } ] },
   // 7. gros plan sur le commandant qui transpire (question)
   { a: 669, b: 726, set: "cockpitFlight", grade: "dusk", keys: [
-    { f: 669, p: [0.55, 1.12, -0.46], l: [-0.08, 1.07, -0.55], fov: 44, roll: 4 },
-    { f: 726, p: [0.36, 1.1, -0.5], l: [-0.08, 1.07, -0.55], fov: 42, roll: 4.5, e: L } ] },
+    { f: 669, p: [0.8, 1.12, -0.42], l: [-0.08, 1.0, -0.55], fov: 44, roll: 4 },
+    { f: 726, p: [0.6, 1.1, -0.47], l: [-0.08, 1.0, -0.55], fov: 42, roll: 4.5, e: L } ] },
   // 8. retour en arrière : compteur du camion, tuyau, plongée dans le bouchon
   { a: 726, b: 752, set: "tank", grade: "flashback", keys: [
     { f: 726, p: [1.6, 2.45, 6.8], l: [-1.07, 2.2, 7.52], fov: 40, roll: -2 },
     { f: 740, p: [1.2, 6.2, 1.9], l: [0, 4.6, 0.1], fov: 44, roll: 2 },
-    { f: 752, p: [0.03, 4.72, 0.12], l: [0.01, 0, 0.2], fov: 56, roll: 6, e: I } ] },
+    { f: 752, p: [0.0, 4.66, 0.0], l: [0.01, 0, 0.05], fov: 56, roll: 6, e: I } ] },
   // 9. le réservoir en coupe : 22 300 KG en haut, le carburant s'arrête à mi-hauteur
   { a: 752, b: 866, set: "tank", grade: "flashback", keys: [
-    { f: 752, p: [0.3, -34.3, 1.0], l: [0, -40, -1.0], fov: 60, roll: 4 },
-    { f: 778, p: [0, -36.6, 8.2], l: [0, -36.9, -2], fov: 52, roll: 1, e: O },
-    { f: 846, p: [0, -37.0, 6.6], l: [0, -37.1, -2], roll: -1, e: L },
-    { f: 866, p: [0, -37.1, 6.3], l: [0, -37.15, -2], roll: -1.5, e: L } ] },
+    { f: 752, p: [0.2, -34.6, 0.6], l: [0, -40, -0.6], fov: 60, roll: 4 },
+    { f: 780, p: [0, -36.6, 11.5], l: [0, -37, -2], fov: 48, roll: 1, e: O },
+    { f: 846, p: [0, -36.9, 10.2], l: [0, -37.1, -2], roll: -1, e: L },
+    { f: 866, p: [0, -37.0, 9.9], l: [0, -37.15, -2], roll: -1.5, e: L } ] },
   // 10. le marché : un kilo de cerises demandé, une livre sur la balance
   { a: 866, b: 963, set: "market", grade: "day", keys: [
-    { f: 866, p: [1.6, 1.75, 3.6], l: [-0.1, 1.15, 0], fov: 42, roll: -2 },
-    { f: 902, p: [1.25, 1.62, 3.05], l: [-0.1, 1.15, 0], roll: -2.5, e: L },
-    { f: 926, p: [0.95, 1.4, 1.6], l: [0.35, 1.25, 0.15], fov: 40, roll: 1 },
-    { f: 963, p: [0.75, 1.33, 1.2], l: [0.35, 1.22, 0.15], roll: 2, e: L } ] },
+    { f: 866, p: [2.3, 1.75, 4.0], l: [-0.25, 1.1, 0.4], fov: 46, roll: -2 },
+    { f: 902, p: [2.0, 1.65, 3.5], l: [-0.25, 1.1, 0.4], roll: -2.5, e: L },
+    { f: 926, p: [0.95, 1.42, 1.65], l: [0.35, 1.25, 0.15], fov: 40, roll: 1 },
+    { f: 963, p: [0.78, 1.35, 1.25], l: [0.35, 1.22, 0.15], roll: 2, e: L } ] },
   // 11. le commandant met ses lunettes d'aviateur (lumière dorée)
   { a: 963, b: 1011, set: "cockpitGolden", grade: "golden", keys: [
-    { f: 963, p: [0.6, 1.13, -0.45], l: [-0.08, 1.07, -0.55], fov: 40, roll: -3 },
-    { f: 1011, p: [0.36, 1.1, -0.52], l: [-0.08, 1.07, -0.55], roll: -3.5, e: L } ] },
+    { f: 963, p: [0.82, 1.12, -0.4], l: [-0.08, 1.0, -0.55], fov: 42, roll: -3 },
+    { f: 1011, p: [0.6, 1.1, -0.47], l: [-0.08, 1.0, -0.55], roll: -3.5, e: L } ] },
   // 12. Gimli : le planeur silencieux arrive sur l'ancienne base
   { a: 1011, b: 1064, set: "gimli", grade: "golden", keys: [
-    { f: 1011, p: [-440, 72, 22], l: [-492, 71, 0], fov: 40, roll: -4 },
-    { f: 1035, p: [-372, 60, 30], l: [-396, 60, 0], roll: -4.5, e: L },
-    { f: 1064, p: [-262, 42, 42], l: [-40, 4, -30], fov: 46, roll: -2 } ] },
+    { f: 1011, p: [-432, 74, 26], l: [-492, 71, 0], fov: 40, roll: -4 },
+    { f: 1035, p: [-338, 58, 30], l: [-396, 55, 0], roll: -4.5, e: L },
+    { f: 1064, p: [-215, 44, 34], l: [60, 0, -40], fov: 46, roll: -2 } ] },
   // 13. les familles, la course de dragsters, l'enfant à la glace
   { a: 1064, b: 1143, set: "gimli", grade: "golden", keys: [
-    { f: 1064, p: [126, 1.7, 10], l: [146, 1.5, 33], fov: 44, roll: 2 },
-    { f: 1108, p: [131, 1.7, 9], l: [148, 1.5, 33], roll: 2.5, e: L },
-    { f: 1124, p: [174.6, 0.55, 30.8], l: [-40, 14, 0], fov: 30, roll: 5 },
-    { f: 1143, p: [174.3, 0.55, 30.9], l: [-40, 14, 0], roll: 5.5, e: L } ] },
+    { f: 1064, p: [130, 1.5, 17.5], l: [146, 1.3, 27], fov: 40, roll: 2 },
+    { f: 1092, p: [133, 1.5, 17.2], l: [148, 1.3, 27], roll: 2.5, e: L },
+    { f: 1100, p: [134, 1.0, 17], l: [134, 1.2, 0], fov: 46, roll: -3 },
+    { f: 1112, p: [135, 1.0, 17], l: [130, 1.2, 0], roll: -3.5, e: L },
+    { f: 1124, p: [173.3, 0.55, 25.7], l: [-16, 9, 0], fov: 40, roll: 5 },
+    { f: 1143, p: [173.1, 0.55, 25.8], l: [-16, 9, 0], roll: 5.5, e: L } ] },
   // 14. CLIMAX : le nez racle la piste (flash)
   { a: 1143, b: 1188, set: "gimli", grade: "golden", keys: [
-    { f: 1143, p: [100, 0.8, 11], l: [60, 2, 0], fov: 40, roll: -5 },
-    { f: 1170, p: [101, 0.9, 11.5], l: [133, 2, 0], fov: 42, roll: -3 },
-    { f: 1188, p: [102, 1.0, 12], l: [140, 2.5, 0], roll: -2, e: L } ] },
+    { f: 1143, p: [78, 0.55, 11.5], l: [59, 1.2, 0], fov: 42, roll: -6 },
+    { f: 1160, p: [79, 0.6, 12], l: [100, 1.5, 0], roll: -4 },
+    { f: 1188, p: [80, 0.7, 12.3], l: [138, 2.2, 0], roll: -2, e: L } ] },
   // 15. l'avion arrêté devant le public, panneau GIMLI au fond
   { a: 1188, b: 1250, set: "gimli", grade: "golden", keys: [
-    { f: 1188, p: [205, 2.6, 24], l: [120, 5, -8], fov: 46, roll: 1 },
-    { f: 1250, p: [210, 3.0, 27], l: [120, 5, -8], fov: 47, roll: 1.5, e: L } ] },
+    { f: 1188, p: [172, 1.65, 40], l: [126, 3.5, -8], fov: 44, roll: 1 },
+    { f: 1250, p: [176, 1.8, 43], l: [126, 3.5, -8], fov: 45, roll: 1.5, e: L } ] },
 ];
 
 export const segAt = (f: number) => SEGS.find((s) => f >= s.a && f < s.b) ?? SEGS[SEGS.length - 1];

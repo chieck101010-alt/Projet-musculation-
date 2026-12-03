@@ -60,8 +60,8 @@ export const buildPlane = (): Plane => {
     body.add(mesh(lathe(prof, -a1, -a0, a0 === 0 ? 20 : 6), m));
   }
   body.add(mesh(lathe(prof, 1.71, 2 * Math.PI - 1.71, 24), toon(BELLY)));
-  const wsProf = prof.filter((p) => p[0] >= 17.6 && p[0] <= 20.9);
-  const ws = mesh(lathe(wsProf, -0.98, 0.98, 24, 0.035), new THREE.MeshBasicMaterial({ map: windshieldTex(), transparent: true, alphaTest: 0.3 }));
+  const wsProf = prof.filter((p) => p[0] >= 18.8 && p[0] <= 22.0);
+  const ws = mesh(lathe(wsProf, -1.12, 1.12, 24, 0.035), new THREE.MeshBasicMaterial({ map: windshieldTex(), transparent: true, alphaTest: 0.3 }));
   body.add(ws);
 
   // ailes (dièdre 6°, flèche 31°) + empennages

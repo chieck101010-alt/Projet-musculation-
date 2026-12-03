@@ -16,7 +16,7 @@ const GR: Record<GradeId, GradeParams> = {
   dusk: { ky: [0, 0.075, 0.22, 0.5, 0.78, 0.93, 1], sat: [1.0, 1.08, 1.05], tintS: [0.03, 0.0], tintM: [0.01, 0.0], tintH: [-0.01, 0.01], vig: [0.22, 0.4] },
   day: { ky: [0, 0.085, 0.25, 0.55, 0.82, 0.94, 1], sat: [1.0, 1.04, 1.0], tintS: [0.02, 0.0], tintM: [0, 0], tintH: [0, 0], vig: [0.16, 0.42] },
   golden: { ky: [0, 0.08, 0.235, 0.52, 0.8, 0.93, 1], sat: [1.0, 1.1, 1.12], tintS: [0.025, 0.004], tintM: [0, 0], tintH: [-0.014, 0.008], vig: [0.22, 0.4] },
-  flashback: { ky: [0.03, 0.12, 0.27, 0.53, 0.78, 0.9, 0.97], sat: [0.45, 0.5, 0.5], tintS: [0.01, 0.01], tintM: [-0.01, 0.015], tintH: [-0.02, 0.02], vig: [0.32, 0.35] },
+  flashback: { ky: [0.03, 0.12, 0.27, 0.53, 0.78, 0.9, 0.97], sat: [0.68, 0.72, 0.7], tintS: [0.01, 0.01], tintM: [-0.01, 0.015], tintH: [-0.02, 0.02], vig: [0.32, 0.35] },
   night: { ky: [0, 0.07, 0.2, 0.47, 0.76, 0.92, 1], sat: [1, 1.05, 1], tintS: [0.03, 0], tintM: [0.01, 0], tintH: [0, 0], vig: [0.25, 0.4] },
 };
 
@@ -85,9 +85,12 @@ export const Gimli: React.FC = () => {
   if (!ok) return null;
   const d = f - FLASH_AT;
   const flash = d >= 0 && d < 15 ? (d < 6 ? (d + 1) / 6 : 1 - (d - 5) / 10) : 0;
+  const ALARM = 600, inAl = (f >= ALARM && f < 616) || (f >= 669 && f < 726);
+  const alarm = inAl ? (Math.floor((f - ALARM) / 6) % 2 === 0 ? (f < 616 ? 0.75 : 0.35) : 0.12) : 0;
   return (
     <AbsoluteFill style={{ background: "#0b1233" }}>
       {layersAt(f).map((l) => <SegView key={l.seg.a} seg={l.seg} alpha={l.alpha} />)}
+      {alarm > 0 && <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(255,40,20,0) 35%, rgba(255,30,10,0.9) 100%)", opacity: alarm, mixBlendMode: "screen" }} />}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: Math.min(1, flash) }} />}
       <Captions />
       {audio ? <Audio src={staticFile("mix.wav")} /> : null}
