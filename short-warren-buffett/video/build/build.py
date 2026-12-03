@@ -332,12 +332,16 @@ def s4():
     # Coca-Cola
     tl.set("#s4-coke", {"opacity": 0})
     tl.set("#s4-coke", {"opacity": 1}, tco)
-    tl.ft("#s4-cans", {"x": 1100, "rotation": 5}, {"x": 0, "rotation": 1.5}, tco, 0.34)
+    # transition « poussée » : la photo arrive par la droite pendant que le géant sort par la gauche (pas d'image vide)
+    giant = ["#s4-title", "#s4-city", "#s4-char"] + [f"#s4-bd{i}" for i in range(4)]
+    tl.ft("#s4-coke", {"x": 1100}, {"x": 0}, tco, 0.34)
+    tl.to(giant, {"x": -1100}, tco, 0.34)
+    tl.ft("#s4-cans", {"rotation": 5}, {"rotation": 1.5}, tco, 0.34)
     tl.set("#s4-cans-img", {"transformOrigin": "88% 32%"})
     tl.ft("#s4-cans-img", {"scale": 1.0}, {"scale": 1.32}, tco + 0.2, max(0.6, dur - tco - 0.2), "power1.inOut")
     tl.ft("#s4-tag", {"opacity": 0, "scale": 1.5}, {"opacity": 1, "scale": 1}, tco + 0.05, 0.18, "power4.in")
     tl.ft("#s4-note", {"opacity": 0}, {"opacity": 1}, tco + 0.12, 0.2, "none")
-    tl.set(["#s4-title", "#s4-city", "#s4-char"] + [f"#s4-bd{i}" for i in range(4)], {"opacity": 0}, tco + 0.02)
+    tl.set(giant, {"opacity": 0}, tco + 0.36)
     tl.raw(boil_tl("s4c", 0, tco))
     scene_file(cid, body, tl)
 
