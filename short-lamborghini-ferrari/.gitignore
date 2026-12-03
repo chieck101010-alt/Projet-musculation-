@@ -1,0 +1,9 @@
+# régénérable : python3 voice/resserrer.py voice/will/will_v4_complet.mp3 voice/will/will_v4_complet_words.json voice/voice.wav voice/words.json --duree_cible 45
+voice/voice.wav
+video/node_modules
+video/out/
+video/.remotion/
+video/public/*.wav
+audio/stems/
+audio/*.wav
+renders/*_rendu.mp4

@@ -1,7 +1,7 @@
 # Génère la voix off avec ElevenLabs (voix et réglages ci-dessous) et écrit les temps de chaque mot pour le montage.
 # Les temps viennent de l'alignement lettre par lettre renvoyé par ElevenLabs : pas besoin de Whisper.
 # La clé n'est jamais écrite ici : le proxy de la session l'ajoute aux requêtes vers api.elevenlabs.io.
-# usage : python3 voix_elevenlabs.py texte.txt sortie_sans_extension [--essai N] [--voix ID]
+# usage : python3 voix_elevenlabs.py texte.txt sortie_sans_extension [--essai N] [--voix ID] [--vitesse V]
 #   --essai N : seulement les N premières phrases ; --voix : autre voix que celle par défaut
 # Le compte ElevenLabs gratuit n'accepte que les voix de base (pas celles de la bibliothèque, ni les voix créées).
 import json, re, sys, base64, subprocess, tempfile, os
@@ -12,6 +12,7 @@ SETTINGS = {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speak
 
 txt_path, out = sys.argv[1], sys.argv[2]
 if "--voix" in sys.argv: VOICE = sys.argv[sys.argv.index("--voix") + 1]
+if "--vitesse" in sys.argv: SETTINGS["speed"] = float(sys.argv[sys.argv.index("--vitesse") + 1])  # 0,7 à 1,2
 text = open(txt_path, encoding="utf-8").read().replace(" ", " ").strip()
 if "--essai" in sys.argv:
     n = int(sys.argv[sys.argv.index("--essai") + 1])
