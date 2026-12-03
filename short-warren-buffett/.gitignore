@@ -4,3 +4,5 @@ voice/extraits_voix_*.mp3
 # dossiers de travail du rendu HyperFrames
 renders/work-*/
 renders/.*.hf-transaction-*/
+# fichiers intermédiaires du mixage
+video/build/_somme.wav

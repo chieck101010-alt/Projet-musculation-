@@ -45,6 +45,11 @@ S = {  # scènes : (début, fin) absolus
 S["s8"] = (S["s7"][1], S["s7"][1] + 3.7)
 END = round(S["s8"][1], 3)
 
+# bruitages calés sur les actions à l'écran (temps absolus), mixés par build/mix.py
+SFX_EV = []
+def sfx(cid, name, t_local, db=0.0):
+    SFX_EV.append({"n": name, "t": round(S[cid][0] + t_local, 3), "db": db})
+
 # ---------- briques communes ----------
 FONTS = """
 @font-face{font-family:"Playfair Display";font-weight:900;font-style:normal;src:url("assets/fonts/playfair-display-latin-900-normal.woff2") format("woff2");}
@@ -168,6 +173,8 @@ def s1():
     tl.raw(f'(() => {{ const o = {{v: 0}}; const el = document.querySelector("#s1-num");'
            f' tl.to(o, {{v: 114.75, duration: 1.1, ease: "power2.out", onUpdate: () => {{ el.textContent = o.v.toFixed(2).replace(".", ",") + " $"; }} }}, {tc + 0.15:.3f}); }})();')
     tl.blink("s1k", t_kid + 1.3)
+    sfx(cid, "papier", 0.02, -2); sfx(cid, "souffle", t_kid - 0.05, -4); sfx(cid, "pop", t_kid + 0.2, -3)
+    sfx(cid, "papier", t_kid + 0.5, -6); sfx(cid, "caisse", tc + 1.1, -5)
     tl.raw(boil_tl("s1k", 0, dur))
     scene_file(cid, body, tl)
 
@@ -217,6 +224,7 @@ def s2():
     tl.to(["#s2-years", "#s2-plus"], {"opacity": 0, "y": -40}, tz + 0.4, 0.25, "power2.in")
     # épingle + étiquette
     tp = max(tz + 0.35, L(cid, C["omaha"]) - 0.2)
+    sfx(cid, "feutre", 0.05, -8); sfx(cid, "souffle", tz, -6); sfx(cid, "pop", tp + 0.28, -2)
     tl.set("#s2-drop", {"y": -140, "opacity": 0}); tl.set(["#s2-ring1", "#s2-ring2"], {"opacity": 0, "scale": 0.2, "transformOrigin": "50% 50%"})
     tl.to("#s2-drop", {"y": 0, "opacity": 1}, tp, 0.32, "bounce.out")
     tl.ft("#s2-ring1", {"opacity": 1, "scale": 0.3}, {"opacity": 0, "scale": 3.2}, tp + 0.28, 0.6, "power2.out")
@@ -252,6 +260,7 @@ def s3():
     tl.set("#s3-year", {"opacity": 0, "scale": 1.8, "rotation": 8})
     tl.to("#s3-year", {"opacity": 1, "scale": 1}, tb + 0.42, 0.14, "power4.in")
     td = max(tb + 0.7, L(cid, C["difficulte"]) - 0.45)
+    sfx(cid, "papier", 0.3, -4); sfx(cid, "tampon", tb + 0.14, 0); sfx(cid, "tampon", tb + 0.54, -7); sfx(cid, "feutre", td, -6)
     tl.set(["#s3-arrow-l", "#s3-arrow-h"], {"attr": {"pathLength": 100}, "strokeDasharray": "100 120", "strokeDashoffset": 110})
     tl.to("#s3-arrow-l", {"strokeDashoffset": 0}, td, 0.55, "power2.in")
     tl.to("#s3-arrow-h", {"strokeDashoffset": 0}, td + 0.5, 0.16, "power2.out")
@@ -315,6 +324,9 @@ def s4():
     tl.to("#s4-title", {"opacity": 1, "scale": 1}, tg + 0.05, 0.35, "back.out(2)")
     tl.blink("s4c", tg + 0.7)
     te = max(tg + 0.5, L(cid, C["entreprises"]) - 0.35)
+    sfx(cid, "pop", tg + 0.05, -4)
+    for i in range(4): sfx(cid, "pop", te + 0.09 * i + 0.1, -9)
+    sfx(cid, "canette", tco + 0.05, -3); sfx(cid, "papier", tco + 0.3, -6)
     for i in range(4):
         tl.ft(f"#s4-bd{i}", {"opacity": 0, "scale": 0.2}, {"opacity": 1, "scale": 1}, te + 0.09 * i, 0.3, "back.out(2.2)")
     # Coca-Cola
@@ -412,6 +424,9 @@ def s5():
     tl.to("#s5-ic2-sh", {"y": 0}, tg + 0.25, 0.15, "power4.in")
     # frise : les années passent, la courbe monte
     tf = max(tg + 0.15, tp - 0.15); tend = dur - 0.05
+    sfx(cid, "pop", 0.05, -6)
+    for t in (tr, ta, tg): sfx(cid, "souffle", t - 0.18, -8); sfx(cid, "pop", t + 0.02, -8)
+    sfx(cid, "tictac", tf, -6)
     tl.set("#s5-frise", {"opacity": 0})
     tl.to("#s5-frise", {"opacity": 1}, tf, 0.2, "none")
     tl.to("#s5-title", {"opacity": 0}, tf, 0.2, "none")
@@ -438,6 +453,7 @@ def s6():
     cid, tl = "s6", TL()
     a, b = S[cid]; dur = b - a
     to = max(0.9, L(cid, C["oracle"]) - 0.15)
+    sfx(cid, "papier", 0.05, -4); sfx(cid, "souffle", to - 0.05, -7); sfx(cid, "papier", to + 0.35, -5)
     body = f"""
 {photo("s6-wh", "assets/archives/wb_2011_whitehouse.jpg", 200, 300, 680, 780, pos="20% 40%", credit="Maison-Blanche, 2011")}
 <div id="s6-t1" class="abs center serif" style="top:312px;font-size:124px;line-height:1">L'ORACLE</div>
@@ -463,6 +479,8 @@ def s7():
     cid, tl = "s7", TL()
     a, b = S[cid]; dur = b - a
     td, to = L(cid, C["donner"]), L(cid, C["oeuvres"])
+    sfx(cid, "papier", 0.2, -5); sfx(cid, "souffle", td - 0.2, -8); sfx(cid, "carillon", td + 0.1, -4)
+    for i in range(4): sfx(cid, "pop", to - 0.15 + 0.1 * i, -9)
     icons = "".join(f'<div id="s7-i{i}" class="abs" style="left:{213+i*175}px;top:830px;width:130px;height:130px;border-radius:50%;background:#fbf8f1;border:6px solid {NAVY};display:flex;align-items:center;justify-content:center">{icon(nm, f"s7-ic{i}", 86)}</div>'
                     for i, nm in enumerate(["school", "cross", "heart", "book"]))
     body = f"""
@@ -495,6 +513,7 @@ def s7():
 def s8():
     cid, tl = "s8", TL()
     a, b = S[cid]; dur = b - a
+    sfx(cid, "feutre", 0.5, -12)
     sig = open(os.path.join(ROOT, "assets", "archives", "wb_signature.svg"), encoding="utf-8").read()
     sig = sig[sig.rindex("</pattern>") + 10: sig.rindex("</svg>")]
     sig = re.sub(r'<path fill="none"[^>]*/>', "", sig, flags=re.S)
@@ -563,13 +582,19 @@ def index():
         f'    <div id="{c}" data-composition-id="{c}" data-composition-src="compositions/{c}.html" data-start="{S[c][0]:.3f}" '
         f'data-duration="{S[c][1]-S[c][0]:.3f}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>'
         for c in ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"])
+    def dur(path):
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                    capture_output=True, text=True).stdout.strip())
     audio = ""
     if VOICE:
-        audio += f'\n    <audio id="voice" src="{VOICE}" data-start="{OFF:.3f}" data-volume="1" data-track-index="3"></audio>'
-    for extra in ("music", "sfx"):
+        vd = min(dur(os.path.join(ROOT, VOICE)), END - OFF)
+        audio += f'\n    <audio id="voice" src="{VOICE}" data-start="{OFF:.3f}" data-duration="{vd:.3f}" data-volume="1" data-track-index="5"></audio>'
+    # musique et bruitages : pistes pré-mixées par build/mix.py (la musique y est déjà baissée sous la voix)
+    for k, extra in enumerate(("music", "sfx")):
         p = os.path.join(ROOT, "assets", "audio", f"{extra}.wav")
         if os.path.exists(p):
-            audio += f'\n    <audio id="{extra}" src="assets/audio/{extra}.wav" data-start="0" data-volume="1" data-track-index="{4 if extra=="music" else 5}"></audio>'
+            audio += (f'\n    <audio id="{extra}" src="assets/audio/{extra}.wav" data-start="0" data-duration="{min(dur(p), END):.3f}" '
+                      f'data-volume="1" data-track-index="{6 + k}"></audio>')
     html = f"""<!doctype html>
 <html lang="fr">
   <head>
@@ -625,5 +650,6 @@ for file, sel, preset in [("s1", "#s1-por-img", "muted-editorial"), ("s1", "#s1-
     r = subprocess.run(CLI + [f"--file=compositions/{file}.html", f"--selector={sel}", f'--grading={{"preset":"{preset}"}}', "--apply", "--json"],
                        capture_output=True, text=True)
     if '"ok": true' not in r.stdout and '"ok":true' not in r.stdout: print("traitement refusé", sel, r.stdout[:300], r.stderr[:300])
-json.dump({"scenes": S, "cues": C, "end": END}, open(os.path.join(ROOT, "build", "timing.json"), "w"), indent=1)
+json.dump({"scenes": S, "cues": C, "end": END, "voice_offset": OFF, "sfx": sorted(SFX_EV, key=lambda e: e["t"])},
+          open(os.path.join(ROOT, "build", "timing.json"), "w"), indent=1)
 print(f"durée {END:.2f} s · {n} sous-titres · scènes : " + ", ".join(f"{k} {v[0]:.2f}-{v[1]:.2f}" for k, v in S.items() if k.startswith("s")))

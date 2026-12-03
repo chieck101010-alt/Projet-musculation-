@@ -39,14 +39,14 @@ gsap.set("#s3-year", {"opacity": 0, "scale": 1.8, "rotation": 8});
 gsap.set(["#s3-arrow-l", "#s3-arrow-h"], {"attr": {"pathLength": 100}, "strokeDasharray": "100 120", "strokeDashoffset": 110});
 const tl = gsap.timeline({ paused: true });
 tl.fromTo("#s3-mill", {"x": 1100, "rotation": 6}, {"x": 0, "rotation": -1.5, "duration": 0.36, "ease": "power3.out"}, 0.000);
-tl.fromTo("#s3-mill-img", {"scale": 1.0}, {"scale": 1.1, "duration": 4.26, "ease": "none"}, 0.000);
+tl.fromTo("#s3-mill-img", {"scale": 1.0}, {"scale": 1.1, "duration": 4.44, "ease": "none"}, 0.000);
 tl.fromTo("#s3-leg", {"opacity": 0}, {"opacity": 1, "duration": 0.3, "ease": "none", "immediateRender": false}, 0.300);
 tl.to("#s3-stamp", {"opacity": 1, "scale": 1, "duration": 0.16, "ease": "power4.in"}, 0.400);
 tl.to("#s3-stamp", {x: 9, duration: 0.033, yoyo: true, repeat: 5, ease: "none"}, 0.560); tl.set("#s3-stamp", {x: 0}, 0.770);
 tl.to("#s3-year", {"opacity": 1, "scale": 1, "duration": 0.14, "ease": "power4.in"}, 0.820);
-tl.to("#s3-arrow-l", {"strokeDashoffset": 0, "duration": 0.55, "ease": "power2.in"}, 2.810);
-tl.to("#s3-arrow-h", {"strokeDashoffset": 0, "duration": 0.16, "ease": "power2.out"}, 3.310);
-tl.set({}, {}, 4.260);
+tl.to("#s3-arrow-l", {"strokeDashoffset": 0, "duration": 0.55, "ease": "power2.in"}, 2.770);
+tl.to("#s3-arrow-h", {"strokeDashoffset": 0, "duration": 0.16, "ease": "power2.out"}, 3.270);
+tl.set({}, {}, 4.440);
 window.__timelines = window.__timelines || {};
 window.__timelines["s3"] = tl;
 </script>

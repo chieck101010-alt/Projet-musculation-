@@ -1,14 +1,17 @@
 # Génère la voix off avec ElevenLabs (voix et réglages ci-dessous) et écrit les temps de chaque mot pour le montage.
 # Les temps viennent de l'alignement lettre par lettre renvoyé par ElevenLabs : pas besoin de Whisper.
 # La clé n'est jamais écrite ici : le proxy de la session l'ajoute aux requêtes vers api.elevenlabs.io.
-# usage : python3 voix_elevenlabs.py texte.txt sortie_sans_extension [--essai N]   (--essai : N premières phrases seulement)
+# usage : python3 voix_elevenlabs.py texte.txt sortie_sans_extension [--essai N] [--voix ID]
+#   --essai N : seulement les N premières phrases ; --voix : autre voix que celle par défaut
+# Le compte ElevenLabs gratuit n'accepte que les voix de base (pas celles de la bibliothèque, ni les voix créées).
 import json, re, sys, base64, subprocess, tempfile, os
 
-VOICE = "3Tp5mYhT9wrfnry9pzvV"  # Hugo – Punchy French Creator (fr, jeune, accent standard)
+VOICE = "bIHbv24MWmeRgasZH58o"  # Will – Relaxed Optimist (voix de base, jeune homme, français standard vérifié)
 MODEL = "eleven_v4"
 SETTINGS = {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True, "speed": 1.0}
 
 txt_path, out = sys.argv[1], sys.argv[2]
+if "--voix" in sys.argv: VOICE = sys.argv[sys.argv.index("--voix") + 1]
 text = open(txt_path, encoding="utf-8").read().replace(" ", " ").strip()
 if "--essai" in sys.argv:
     n = int(sys.argv[sys.argv.index("--essai") + 1])
@@ -20,7 +23,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="ut
     json.dump(body, f, ensure_ascii=False); bp = f.name
 r = subprocess.run(["curl", "-sS", "-A", "ShortVideoResearch/1.0", "-H", "xi-api-key: dummy", "-H", "Content-Type: application/json",
                     "--data-binary", "@" + bp,
-                    f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_192"],
+                    f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128"],
                    capture_output=True, text=True)
 os.unlink(bp)
 try:
