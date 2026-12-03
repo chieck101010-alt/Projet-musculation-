@@ -1,0 +1,6 @@
+# extraits de voix ElevenLabs : écoute seulement, pas dans le dépôt
+voice/previews/
+voice/extraits_voix_*.mp3
+# dossiers de travail du rendu HyperFrames
+renders/work-*/
+renders/.*.hf-transaction-*/
