@@ -2,7 +2,17 @@
 
 Validé par l'utilisateur : la promesse, les idées de nom et les 4 rubriques sur le compte
 (Sport, Histoire, Géographie, Personnalités) ; les sujets de la rubrique Personnalités lui plaisent particulièrement.
-À décider : le nom définitif, le style visuel signature, le premier sujet.
+À décider : le nom définitif.
+
+## Organisation (décision de l'utilisateur, 3 décembre 2026)
+
+- **Un compte TikTok par sujet.** Ce compte-ci publie la rubrique ⭐ **Personnalités**. D'autres comptes suivront
+  pour les autres sujets (Sport, Histoire, Géographie…).
+- **Phrase d'accroche obligatoire sur le compte Personnalités** : chaque vidéo commence par **« Tu savais, toi, … »**
+  (ex. « Tu savais, toi, que Lamborghini existe à cause d'une insulte de Ferrari ? »).
+- **Style visuel de la série** : cartoon en 3D, comme la vidéo du planeur de Gimli (skill `shorts-anime`) :
+  personnages dessinés dans un monde en 3D coloré, sous-titres mot à mot, narrateur, bruitages sur les mots d'action.
+- Premier sujet en production : **Lamborghini contre Ferrari** (`short-lamborghini-ferrari/`).
 
 ## La promesse
 

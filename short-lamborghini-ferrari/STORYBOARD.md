@@ -1,94 +1,70 @@
-# Short « Lamborghini vs Ferrari » — concept et storyboard (à valider)
+# Storyboard « Lamborghini contre Ferrari » (environ 43 s, 1080×1920, 30 i/s)
 
-Série « histoires vraies » · rubrique ⭐ Personnalités · TikTok d'abord (puis Shorts / Reels).
-Format : vertical 9:16, 1080 × 1920, 30 i/s, environ 50 s. Montage HyperFrames. Voix Will (ElevenLabs).
+Statut : **à valider**. Style cartoon 3D de la série (comme le planeur de Gimli, skill `shorts-anime`) :
+personnages dessinés à tête de haricot dans un monde en 3D coloré à contours noirs, caméra qui glisse, sous-titres mot à mot.
+Les chiffres de montage, de caméra, de contours, de sous-titres et de son suivent `BIBLE_STYLE.md`. Texte et faits : `SCRIPT.md`.
 
-## 1. L'idée
+**Légende**
+- **PS** : plan-séquence, la caméra vole sans coupe.
+- **CUT** : coupe franche.
+- **FONDU** : fondu enchaîné de 5 à 7 i.
+- **FLASH** : flash blanc de 6 i de montée et 9 i de descente.
+- **Bruitages** : « L » signale un bruitage long. Le plus fort est le climax.
 
-**Accroche : « Lamborghini existe… à cause d'une insulte de Ferrari. »**
-Un riche fabricant de tracteurs se plaint de sa Ferrari à Enzo Ferrari, se fait traiter de « conducteur de tracteur »,
-et crée par vexation la marque qui va défier Ferrari. Une histoire de revanche, très facile à raconter à un pote,
-avec une fin qui fait réagir : « Team Ferrari ou team Lamborghini ? ».
+## Personnages et décor
 
-## 2. Faits vérifiés (et comment on les dit)
-
-| Affirmation dans la vidéo | Vérification | Formulation |
-|---|---|---|
-| Ferruccio Lamborghini fabrique des tracteurs depuis 1948 (Cento, Italie) | Wikipedia (Lamborghini Trattori), motor1 | sûr |
-| Il roule en Ferrari, l'embrayage lui pose des problèmes | Car and Driver / Yahoo Autos, Jalopnik, Discovery UK | sûr |
-| Même pièce que dans ses tracteurs : 10 lires contre 1 000 lires chez Ferrari | Récit de Valentino Balboni, pilote d'essai de Lamborghini, qui le tient de Ferruccio (Car and Driver) | « selon lui » |
-| Réponse d'Enzo : « Tu es un conducteur de tracteur, un paysan. Ne te plains pas de mes voitures : ce sont les meilleures du monde. » | Même récit de Balboni ; les mots exacts varient selon les versions | « d'après son pilote d'essai » |
-| 1963 : il fonde Automobili Lamborghini à Sant'Agata Bolognese | Wikipedia, site officiel Lamborghini | sûr |
-| Le taureau du logo = son signe astrologique (Taureau) | Site officiel Lamborghini (page des logos / histoire) | sûr |
-| 1966 : la Miura, présentée au Salon de Genève, souvent appelée « la première supercar » | Site officiel Lamborghini (milestones + article Miura) | « souvent considérée comme » |
-
-Écarté faute de source solide : le lieu exact de la dispute, les mots « Retourne à tes tracteurs ».
-
-## 3. Texte de la voix off (brouillon, environ 140 mots, environ 50 s)
-
-> Lamborghini existe… à cause d'une insulte de Ferrari.
-> Ferruccio Lamborghini est riche : il fabrique des tracteurs. Et il roule en Ferrari.
-> Sauf que l'embrayage de sa Ferrari lâche tout le temps. Ses mécaniciens l'ouvrent… et découvrent la même pièce que dans ses tracteurs. Sauf que chez Ferrari, selon lui, elle coûte cent fois plus cher.
-> Furieux, il va voir Enzo Ferrari. Et d'après son pilote d'essai, Enzo lui répond : « Tu es un conducteur de tracteur. Ne te plains pas de mes voitures, ce sont les meilleures du monde. »
-> Mauvaise idée. En 1963, Ferruccio crée sa propre marque. Pour le logo : un taureau, son signe astrologique.
-> Et en 1966, il sort la Miura, souvent considérée comme la première supercar de l'histoire.
-> Un fabricant de tracteurs vexé venait de lancer la plus grande rivalité de l'automobile.
-> Et toi, team Ferrari ou team Lamborghini ?
-
-Noms à faire vérifier à l'oreille sur un court essai : « Ferruccio », « Lamborghini », « Enzo Ferrari », « Miura ».
-
-## 4. Identité visuelle (signature de la série)
-
-| Élément | Choix |
+| Élément | Dessin |
 |---|---|
-| Univers | Le « carnet d'archives » de la vidéo Buffett, pour que la série soit reconnaissable : papier ligné, photos scotchées, tampons, petits personnages dessinés |
-| Couleurs | Papier crème, encre bleu nuit, **rouge Ferrari** contre **or Lamborghini**, vert tracteur pour le début |
-| Typos | Playfair Display (titres), Montserrat (textes et sous-titres) : les mêmes que Buffett |
-| Personnages dessinés | Ferruccio (moustache, costume des années 60) et Enzo Ferrari (cheveux blancs, lunettes noires), même style que le Buffett dessiné |
-| Marques | Pas de logo Ferrari ni Lamborghini dessiné : taureau générique et symbole ♉ dessinés à la main. Les vraies voitures n'apparaissent que sur des photos d'archives libres (usage éditorial) |
-| Signature de série | Tampon « VÉRIFIÉ » à la fin + étiquette « HISTOIRE VRAIE #3 » |
-| Mouvements | Zooms lents sur les photos, coups de zoom sur les chiffres, poussée de cadre entre les scènes, lignes de vitesse pour la Miura |
+| Ferruccio Lamborghini | Tête de haricot, cheveux noirs plaqués, costume beige des années 60, sourcils très expressifs (de fier à furieux) |
+| Enzo Ferrari | Tête de haricot, cheveux blancs coiffés en arrière, **lunettes noires**, costume sombre, air hautain |
+| Les mécanos | Combinaisons bleues, une clé à molette |
+| Monde | Campagne italienne d'Émilie-Romagne : champs dorés, cyprès, routes blanches, usine de tracteurs, bureau rouge sombre, nouvelle usine en briques |
+| Voitures | GT rouge générique des années 60 et supercar orange basse générique, **sans aucun logo** ; tracteurs verts génériques |
+| Lumière | Jour pour le début, intérieur rouge pour la dispute, **lumière dorée du soir** à partir de 1963 |
 
-## 5. Storyboard (temps indicatifs, calés ensuite mot à mot sur la voix)
+## Plans
 
-| Temps | Image | Texte à l'écran | Voix off | Son |
-|---|---|---|---|---|
-| 0-3 s | **Accroche** : à gauche une GT rouge, à droite un tracteur vert ; un taureau tamponné au milieu | « UNE INSULTE A CRÉÉ LAMBORGHINI » | « Lamborghini existe… à cause d'une insulte de Ferrari. » | Tampon + rugissement de moteur |
-| 3-9 s | Ferruccio dessiné devant une rangée de tracteurs (photo d'archive), compteur « tracteurs vendus » | « FABRICANT DE TRACTEURS · 1948 » | « Ferruccio Lamborghini est riche… et il roule en Ferrari. » | Moteur de tracteur, caisse enregistreuse |
-| 9-14 s | GT rouge dessinée qui cale, nuage de fumée, Ferruccio les mains sur la tête | « EMBRAYAGE : HS » | « Sauf que l'embrayage… lâche tout le temps. » | Craquement mécanique, souffle |
-| 14-21 s | Vue éclatée façon plan technique : la même pièce, deux étiquettes de prix, tampon « ×100 » | « TRACTEUR : 10 LIRES · FERRARI : 1 000 LIRES » | « …la même pièce… cent fois plus cher. » | Caisse enregistreuse, tampon |
-| 21-29 s | **Le face-à-face** : Enzo dessiné (lunettes noires) contre Ferruccio, bulle avec la réplique ; photo d'archive d'Enzo Ferrari | La réplique en bulle | « Furieux, il va voir Enzo Ferrari… les meilleures du monde. » | Musique coupée sur la réplique, petit silence |
-| 29-36 s | « 1963 » ; photo d'archive de Ferruccio en 1963 à côté de sa première voiture ; un taureau se dessine à l'encre avec le symbole ♉ | « 1963 · SA PROPRE MARQUE » | « Mauvaise idée. En 1963… son signe astrologique. » | Feutre, carillon |
-| 36-44 s | « 1966 · MIURA » : photo d'archive détourée de la Miura qui traverse le cadre avec des lignes de vitesse | « LA PREMIÈRE SUPERCAR » | « Et en 1966, il sort la Miura… » | Passage de V12 |
-| 44-50 s | **Fin** : deux cartes rouge et or face à face, tampon « VÉRIFIÉ », question en grand | « TEAM FERRARI OU TEAM LAMBORGHINI ? » | « Un fabricant de tracteurs vexé… team Lamborghini ? » | Dernier accord de la musique |
+| Plan | ≈ temps | Voix | Image | Caméra | Bruitages |
+|---|---|---|---|---|---|
+| 1 | 0,0-1,2 | « Tu savais, toi… » | Gros plan sur Enzo, lunettes noires : il pointe le doigt vers la caméra, l'air méprisant. | poussée avant rapide | « tssk » de mépris |
+| 2 · CUT | 1,2-3,4 | « …que Lamborghini existe à cause d'une insulte de Ferrari ? » | Une grange pleine de foin : les portes s'ouvrent d'un coup et la supercar orange en jaillit dans un nuage de paille. | contre-plongée, roulis de 4° | portes qui claquent (« Lamborghini »), rugissement de moteur (« insulte ») |
+| 3 · FONDU, PS ≈ 7 s | 3,4-10,4 | « Tu vois, Ferruccio… tracteurs. Et il roule en Ferrari. Sauf que l'embrayage… lâche. Encore. Et encore. » | Vol au-dessus de la campagne jusqu'à une usine d'où sortent des tracteurs verts en file. Ferruccio, fier, salue puis monte dans sa GT rouge. La caméra suit la voiture sur la route entre les cyprès : trois hoquets, trois bouffées de fumée. | vol continu, 4 mouvements ease-in-out de 28 à 32 i | moteurs de tracteurs (L), portière (« roule »), craquement mécanique ×3 (« lâche », « Encore », « encore ») |
+| 4 · CUT | 10,4-13,6 | « Ses mécanos l'ouvrent… et trouvent la même pièce que dans ses tracteurs. » | Garage : deux mécanos ouvrent le carter. Gros plan sur la pièce, puis un tracteur à côté avec **exactement la même pièce** : un trait pointillé « = » relie les deux. | poussée avant sur la pièce | clé à molette, « ding » (« même ») |
+| 5 · FONDU | 13,6-19,8 | « Furieux, il va voir Enzo Ferrari, qui lui répond : "T'es qu'un conducteur de tracteur. Mes voitures sont les meilleures du monde." » | Bureau rouge sombre. Ferruccio entre en claquant la porte. Enzo, derrière son bureau, ne retire même pas ses lunettes. Sa réplique s'affiche dans une bulle, avec un petit tampon « RÉCIT DE SON PILOTE D'ESSAI ». | champ-contrechamp, secousse sur « tracteur » | porte claquée (« Furieux »), « tssk » |
+| 6 · CUT | 19,8-22,4 | « Mais pourquoi une petite pièce le met dans cet état ? » | Gros plan sur Ferruccio : il devient rouge, de la vapeur lui sort des oreilles. | poussée avant de 0,6 %/i, roulis de 4° | sifflet de bouilloire |
+| 7 · CUT, PS ≈ 6 s | 22,4-28,4 | « Eh bien, chez Ferrari, selon lui, elle coûtait cent fois plus cher. C'est comme payer cent euros une ampoule qui en vaut un. » | Deux étiquettes de prix se balancent : « TRACTEUR 10 LIRES » et « FERRARI 1 000 LIRES ». La caméra glisse vers un comptoir de quincaillerie : l'étiquette d'une ampoule passe de 1 € à 100 €, et les yeux du client sortent de leur orbite. | glissé latéral puis poussée avant | caisse enregistreuse (« cent »), « ting » (« ampoule »), « gloups » |
+| 8 · FONDU, lumière dorée | 28,4-32,6 | « Alors en 1963, il crée sa propre marque. Son logo : un taureau, son signe astrologique. » | Une nouvelle usine en briques au milieu des champs, au coucher du soleil. Un peintre sur une échelle peint un taureau doré sur la façade. Dans le ciel, les étoiles dessinent la constellation du Taureau. | montée lente le long de la façade jusqu'au ciel | pinceau (« logo »), souffle de taureau (« taureau »), carillon (« astrologique ») |
+| 9 · CUT puis FLASH | 32,6-36,2 | « Trois ans plus tard, sa Miura est souvent appelée la première supercar de l'histoire. » | La porte du garage se lève : la supercar orange, basse, phares allumés. Flash blanc sur « supercar ». | contre-plongée au ras du sol, secousse de 7 i | **CLIMAX** : rugissement de V12 (0 dB par rapport à la voix) |
+| 10 · rafale de 3 plans | 36,2-39,8 | « Le conducteur de tracteur venait de créer le pire cauchemar de Ferrari. » | 1) Ferruccio, souriant, au volant d'un tracteur. 2) La supercar orange double la GT rouge sur la route. 3) Les lunettes d'Enzo glissent sur son nez. | coupes de 0,8 à 1,4 s | passage en trombe (« cauchemar »), « gloups » d'Enzo |
+| 11 · CUT | 39,8-42,9 | « Et toi, team Ferrari ou team Lamborghini ? » | Les deux voitures face à face sur la route au coucher du soleil, rouge contre orange. Texte en grand : « TEAM FERRARI OU TEAM LAMBORGHINI ? » Fin 0,3 s après la dernière syllabe. | recul lent | moteurs qui grondent face à face |
 
-Version TikTok dès le départ : sous-titres placés hors de la zone des boutons de droite, fin de 2 s au plus après la voix.
+**Rythme**
+- 10 transitions. La bible en vise environ 7 : on fusionnera au montage les plans 1-2 et 5-6.
+- Première coupe à 1,2 s, puis un changement visuel environ toutes les 1,3 s.
 
-## 6. Son
+**Sous-titres (bible § 7)**
+- Un mot à la fois, en Montserrat ExtraBold 74 px, blanc avec un contour noir.
+- Centrés à y = 1350, hors des boutons de droite de TikTok.
 
-- **Voix** : Will (ElevenLabs, voix de base, modèle v4, voix déjà retenue pour la série), ton « je te raconte un truc ».
-- **Musique** : « Hustle », Kevin MacLeod (CC BY), groove orgue-basse-batterie à 120 BPM, ambiance années 60 ;
-  baissée d'environ 16 dB sous la voix, coupée net sur la réplique d'Enzo.
-- **Bruitages** : les 9 bruitages de la vidéo Buffett (papier, tampon, caisse, feutre…) + 2 nouveaux sons de moteur (tracteur, V12) à générer.
-- **Niveau final** : -14 LUFS, crête vraie sous -1 dBTP.
+## Son
 
-## 7. Images d'archives repérées (Wikimedia Commons, licences libres)
+- **Voix** : Will (ElevenLabs, voix de base de la série).
+  - Elle sera accélérée pour tenir environ 3,5 mots/s, comme pour Gimli.
+  - Un court essai d'abord sur les noms « Ferruccio », « Lamborghini », « Enzo Ferrari » et « Miura ».
+- **Musique** : « Sneaky Snitch » de Kevin MacLeod (CC BY), un « mystère comique » à 87 BPM avec hautbois, cordes et caisse claire.
+  - C'est ce que demande la bible : musique continue de 90-100 BPM, notes pincées, à -19 dB sous la voix.
+  - Morceau gratuit, déjà accessible.
+- **Bruitages** : environ 6 par 10 s, calés à ±100 ms du mot d'action.
+  - On réutilise les bruitages de Gimli et de Buffett : portes, « ding », caisse, carillon, « gloups », « tssk »…
+  - On génère seulement 2 nouveaux sons avec ElevenLabs : moteur de tracteur et rugissement de V12.
+- **Mix final** : -14 LUFS.
 
-- Ferruccio Lamborghini : photo de 1963 avec la 350 GTV (domaine public), portraits des années 70 (domaine public), signature (domaine public).
-- Enzo Ferrari : photos des années 60-80 (domaine public), signature (domaine public).
-- Lamborghini 350 GT : nombreuses photos, dont plusieurs en CC0.
-- Tracteurs Lamborghini, Miura, Ferrari 250 GT : catégories à relire (l'API a limité certaines requêtes).
+## Coût
 
-⚠️ Les téléchargements depuis Wikimedia sont bloqués en ce moment (erreur 429, limite partagée). Si ça dure, les scènes concernées passent en dessin.
+| Poste | Coût |
+|---|---|
+| Voix + essai de noms + 2 bruitages ElevenLabs | environ 1 250 des 1 620 caractères gratuits restants (remise à zéro le 16/12) : 0 € |
+| Musique, montage et rendu (Remotion + three.js, comme Gimli) | 0 € |
+| **Total** | **0 €** |
 
-## Sources
-
-- Car and Driver via Yahoo Autos (récit de Valentino Balboni) : https://autos.yahoo.com/lamborghini-supercars-exist-because-10-191200049.html
-- Jalopnik : https://www.jalopnik.com/ferruccio-lamborghini-fixed-his-hated-ferrari-with-a-cl-1759677501/
-- Discovery UK : https://www.discoveryuk.com/motoring/ferrari-vs-lamborghini/
-- Grunge (part de légende) : https://grunge.com/405788/the-truth-behind-the-rivalry-between-ferrari-and-lamborghini
-- Lamborghini, logos : https://www.lamborghini.com/en-en/history/logos
-- Lamborghini, dates clés : https://www.lamborghini.com/en-en/history/milestones
-- Lamborghini, Miura : https://www.lamborghini.com/en-en/news/lamborghini-miura-first-supercar-history
-- Lamborghini Trattori : https://en.wikipedia.org/wiki/Lamborghini_Trattori
-- Ferruccio Lamborghini : https://en.wikipedia.org/wiki/Ferruccio_Lamborghini
+S'il fallait refaire la voix plusieurs fois, le crédit gratuit ne suffirait plus. Il faudrait alors soit attendre le 16/12, soit passer à l'offre ElevenLabs Starter à environ 5 $/mois ; je vous le demanderais avant.
