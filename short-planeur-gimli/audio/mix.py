@@ -84,7 +84,7 @@ if music_path:
     k = min(len(mdb), len(vd)); speak = vd[:k] > -45
     gain = (np.median(vd[:k][speak]) - 19) - np.median(mdb[:k][speak])
     m = m * 10 ** (gain / 20)
-    fade = int(0.8 * SR); m[-fade:] *= np.linspace(1, 0, fade)
+    fade = int(0.25 * SR); m[-fade:] *= np.linspace(1, 0, fade)
     bus = bus + m
 
 pre = os.path.join(HERE, "mix_pre.wav")
