@@ -42,7 +42,7 @@ S = {  # scènes : (début, fin) absolus
     "s6": (C["lui"] - 0.06, C["mort"] - 0.06),
     "s7": (C["mort"] - 0.06, LAST_END + 0.45),
 }
-S["s8"] = (S["s7"][1], S["s7"][1] + 3.7)
+S["s8"] = (S["s7"][1], S["s7"][1] + 4.4)  # carton final : laisse sonner le dernier accord de la musique
 END = round(S["s8"][1], 3)
 
 # bruitages calés sur les actions à l'écran (temps absolus), mixés par build/mix.py
@@ -526,7 +526,7 @@ def s8():
 <div id="s8-name" class="abs center serif" style="top:966px;font-size:92px;color:{CREAM};line-height:1">Warren Buffett</div>
 <div id="s8-dates" class="abs center" style="top:1082px;font:600 50px Montserrat;color:{CREAM};letter-spacing:6px">1930 – 2026</div>
 <div id="s8-cred" class="abs center" data-layout-ignore style="top:1700px;padding:0 60px;font:600 22px Montserrat;color:rgba(243,235,221,.6);line-height:1.5">
-Archives : Wikimedia Commons · Photos A. Quintano (CC BY 4.0), M. Haas Kuhlmann (CC BY 2.0) · domaine public : Maison-Blanche, US International Trade Administration, Lewis Hine / Library of Congress · canettes : A. Frodesiak (CC0)</div>"""
+Archives : Wikimedia Commons · Photos A. Quintano (CC BY 4.0), M. Haas Kuhlmann (CC BY 2.0) · domaine public : Maison-Blanche, US International Trade Administration, Lewis Hine / Library of Congress · canettes : A. Frodesiak (CC0) · Musique : « Look Busy », Kevin MacLeod (incompetech.com), CC BY 4.0</div>"""
     tl.ft("#s8-por", {"opacity": 0, "scale": 1.04}, {"opacity": 1, "scale": 1}, 0, 0.6, "power2.out")
     tl.ft("#s8-por-img", {"scale": 1.0}, {"scale": 1.06}, 0, dur, "none")
     tl.set("#s8-sig", {"clipPath": "inset(0% 100% 0% 0%)"})

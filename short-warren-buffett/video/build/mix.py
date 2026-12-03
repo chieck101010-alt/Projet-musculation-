@@ -1,8 +1,9 @@
 # Mixage du short : voix + musique (baissée automatiquement sous la voix) + bruitages calés sur l'image.
 # Écrit les pistes du projet HyperFrames (assets/audio/voice.wav, music.wav, sfx.wav) et un master limité
 # (build/master.wav, -14 LUFS, crête vraie <= -1 dBTP) qu'on remet sur le MP4 rendu.
-# usage (depuis video/) : python3 build/mix.py musique.mp3 [--debut S] [--fin_morceau S]
+# usage (depuis video/) : python3 build/mix.py musique.mp3 [--debut S] [--fin_morceau S] [--fondu S]
 #   --debut : seconde du morceau où commencer ; --fin_morceau : seconde où commence la fin naturelle du morceau
+#   --fondu : durée du fondu de sortie (2,5 s par défaut ; court quand le morceau finit tout seul pile à la fin)
 import json, os, subprocess, sys
 import numpy as np
 
@@ -63,7 +64,7 @@ if music_src:
     if tail_at is None:
         body = m[start:start + N]
         music[:len(body)] = body
-        f = int(2.5 * SR); music[N - f:] *= np.linspace(1, 0, f)[:, None]
+        f = int(arg("--fondu", 2.5) * SR); music[N - f:] *= np.linspace(1, 0, f)[:, None]
     else:
         tail = m[int(tail_at * SR):]
         tail = tail[:N]
@@ -82,7 +83,7 @@ if music_src:
     for i in range(N):  # suiveur d'enveloppe simple (déterministe)
         k = a_up if active[i] > cur else a_dn
         cur = k * cur + (1 - k) * active[i]; g[i] = cur
-    duck = db(-9.0)  # 9 dB de moins sous la voix
+    duck = db(-7.0)  # 7 dB de moins sous la voix (musique ~15 dB sous la voix)
     music *= (db(-17) * (1 - g * (1 - duck)))[:, None]
     f = int(0.4 * SR); music[:f] *= np.linspace(0.3, 1, f)[:, None]
 
@@ -96,10 +97,10 @@ os.makedirs(os.path.join(ROOT, "assets", "audio"), exist_ok=True)
 write(os.path.join(ROOT, "assets", "audio", "voice.wav"), voice[int(OFF * SR):int((OFF + len(v) / SR) * SR) + 1])
 write(os.path.join(ROOT, "assets", "audio", "music.wav"), music)
 write(os.path.join(ROOT, "assets", "audio", "sfx.wav"), sfx)
-# master : même somme, avec un limiteur de sécurité à -1,5 dBFS
+# master : même somme, avec un limiteur de sécurité à -2 dBFS (la crête vraie reste sous -1 dBTP après l'AAC)
 master = os.path.join(ROOT, "build", "master.wav")
 write(tmp, voice + music + sfx)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "alimiter=limit=0.84:attack=2:release=60:level=disabled",
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "alimiter=limit=0.79:attack=2:release=60:level=disabled",
                 "-c:a", "pcm_s16le", master], check=True)
 os.remove(tmp)
 I2, TP2 = loudness(master)

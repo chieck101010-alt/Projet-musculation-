@@ -59,9 +59,13 @@ Personnage dessiné : 4 attitudes déjà testées (sourire, il explique, patient
 ## 5. Son
 
 - **Voix** : jeune homme, français de France, accent neutre, débit de conversation (environ 170 mots/min), vraies respirations. Essai sur les deux premières phrases avant la voix complète.
+  → Retenue : **Will** (ElevenLabs, voix de base, modèle v4, 34 s, 169 mots/min). Montage calé mot à mot sur ses temps (`voice/words_will.json`).
 - **Musique** : jazz léger feutré (contrebasse en pizzicato, piano, balais), environ 95 BPM, 14 à 18 dB sous la voix.
+  → Retenue : **« Look Busy », Kevin MacLeod** (CC BY 4.0), petit jazz rétro piano, contrebasse et cuivres à 100 BPM. Départ sur un temps fort (64,15 s du morceau) pour que son accord final tombe sur le carton de fin. Baissée de 7 dB sous la voix, soit environ 16 dB plus bas que la voix. Source et licence : `audio_src/music/CREDITS.md`.
 - **Bruitages** : papier, tampon, caisse enregistreuse, feutre, canette, horloge, synchronisés à l'image près.
-- **Niveau final** : -14 LUFS (norme YouTube / TikTok).
+  → 9 sons générés avec ElevenLabs (compte gratuit), 38 placements calés sur les animations (`audio_src/sfx/`).
+- **Niveau final** : -14 LUFS (norme YouTube / TikTok), crête vraie sous -1 dBTP.
+- **Durée finale** : 38,9 s (le carton de fin dure 4,4 s pour laisser sonner le dernier accord).
 
 ## 6. Faits vérifiés (sources)
 
