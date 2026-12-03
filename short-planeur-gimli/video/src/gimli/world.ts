@@ -32,7 +32,7 @@ export class World {
     cam.lookAt(c.l[0], c.l[1], c.l[2]);
     cam.rotateZ((c.roll * Math.PI) / 180 + k * 0.01);
     if (cam.fov !== c.fov) { cam.fov = c.fov; }
-    cam.near = 0.05; cam.far = 4000;
+    cam.near = Math.max(0.05, Math.abs(c.p[1]) * 0.006); cam.far = 4000;
     cam.updateProjectionMatrix();
     cam.layers.enable(NOINK);
     scene.fog = this.set.fog ?? null;

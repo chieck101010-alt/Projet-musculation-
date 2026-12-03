@@ -64,7 +64,7 @@ export const airportSet = (): SetObj => {
   const skyM = makeSky(SKY.day); root.add(skyM);
   makeLights(root, { sun: sunVec(130, 38), sunCol: "#fff0d8", sunI: 2.4, skyCol: "#8fb0e0", gndCol: "#5f6068", hemiI: 0.8, amb: 0.1 });
   root.add(mesh(new THREE.PlaneGeometry(1600, 1600), toon("#ffffff", { map: asphalt() }), [0, 0, 0], [-Math.PI / 2, 0, 0]));
-  const gr = mesh(new THREE.PlaneGeometry(6000, 6000), toon("#ffffff", { map: grass("day", "#6f8a46", "#86a052") }), [0, -0.05, 0], [-Math.PI / 2, 0, 0]); root.add(gr);
+  const gr = mesh(new THREE.PlaneGeometry(6000, 6000), toon("#ffffff", { map: grass("day", "#6f8a46", "#86a052") }), [0, -0.25, 0], [-Math.PI / 2, 0, 0]); root.add(gr);
   // lignes jaunes de roulage
   for (let i = 0; i < 30; i++) root.add(box(4, 0.02, 0.35, toon("#f2c230"), [-60 + i * 6, 0.02, 9]));
   // aérogare + tour + drapeau
@@ -156,7 +156,7 @@ export const tankSet = (): SetObj => {
       need.visible = f >= fKg - 2; need.scale.setScalar(need.visible ? Math.min(1, 0.6 + 0.4 * clamp01((f - fKg + 2) / 4)) : 1);
       const fill = smooth((f - fMis) / (fLiv - fMis)) * 0.5 * NEED + 0.25;
       liquid.scale.y = fill; liquid.position.y = fill / 2;
-      lb.visible = f >= fMis + 6; lb.position.y = fill + 0.45;
+      lb.visible = f >= fLiv - 3; lb.position.y = fill + 0.45; lb.scale.setScalar(1 + 0.25 * Math.max(0, 1 - (f - fLiv + 3) / 6));
       stream.visible = f >= fMis - 4 && f < fLiv + 1;
       const top = TH, h = top - fill; stream.scale.y = h; stream.position.y = fill + h / 2;
       const d = (f - fLiv) / 12; drop.visible = d >= 0 && d < 1; drop.position.y = top - (top - fill) * d * d;
@@ -192,7 +192,7 @@ export const marketSet = (): SetObj => {
   const dial = mesh(new THREE.CircleGeometry(0.17, 32), flat("#ffffff", { map: dialT }), [0, 0.13, 0.205]); scale.add(dial);
   const sneedle = new THREE.Group(); sneedle.position.set(0, 0.13, 0.21); scale.add(sneedle);
   sneedle.add(box(0.008, 0.13, 0.004, flat("#d6403a"), [0, 0.06, 0]));
-  const readout = plane(0.36, 0.11, flat("#ffffff", { map: signTex("500g", "500 g", { w: 512, h: 160, bg: "#0e1a12", fg: "#7dff9a", size: 0.62, border: "#c9ced6" }) }), [0, 0.42, 0.05]);
+  const readout = plane(0.36, 0.11, flat("#ffffff", { map: signTex("500g", "500 g", { w: 512, h: 160, bg: "#0e1a12", fg: "#7dff9a", size: 0.62, border: "#c9ced6" }) }), [0, 0.57, 0.0]);
   scale.add(readout);
   const bag = new THREE.Group(); scale.add(bag);
   const bagT = ctx("bag", 256, 256, (g) => { g.fillStyle = "#e8d2a8"; g.fillRect(0, 0, 256, 256); g.strokeStyle = "#8a6a3a"; g.lineWidth = 6; g.strokeRect(10, 10, 236, 236); g.fillStyle = "#c0182a"; g.beginPath(); g.arc(128, 140, 34, 0, 7); g.fill(); g.strokeStyle = "#3a6a2a"; g.lineWidth = 8; g.beginPath(); g.moveTo(128, 106); g.quadraticCurveTo(140, 70, 170, 60); g.stroke(); });

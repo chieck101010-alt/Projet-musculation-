@@ -127,7 +127,7 @@ export const cockpitSet = (v: CockpitVariant): SetObj => {
   root.add(box(0.12, 0.62, 0.1, trim, [1.25, 1.72, 1.5]), box(0.12, 0.62, 0.1, trim, [1.25, 1.72, -1.5]));
   // voyants d'alarme sur l'auvent
   const alarmMat = new THREE.MeshBasicMaterial({ color: "#5a1010" });
-  for (const s of [-1, 1]) root.add(mesh(new THREE.BoxGeometry(0.04, 0.09, 0.3), alarmMat, [0.92, 1.38, 0.5 * s]));
+  if (v === "flight") for (const s of [-1, 1]) root.add(mesh(new THREE.BoxGeometry(0.04, 0.09, 0.3), alarmMat, [0.92, 1.38, 0.5 * s]));
   // jauge de carburant : cadran + aiguille + voyant
   const gauge = new THREE.Group(); gauge.position.set(1.22, 0.86, 0); gauge.rotation.z = -0.2; root.add(gauge);
   const gtex = ctx("fuelgauge", 512, 512, (g) => {
