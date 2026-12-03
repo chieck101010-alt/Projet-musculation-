@@ -1,0 +1,1 @@
+{"detail":{"type":"authorization_error","code":"feature_not_available","message":"Creating a voice through the API is only available on a paid plan.","status":"feature_unavailable","request_id":"fe313c791242dc97de30017f15b210ba"}}
