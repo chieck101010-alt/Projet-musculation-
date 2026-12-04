@@ -214,7 +214,7 @@ export const toiseSet = (): SetObj => {
         const swing = f >= fFaute - 4 && f < fAng + 2;
         pose(gent, GENT, { expr: f >= fAng + 2 ? "laugh" : swing ? "sneer" : "smile", blink: blinkAt(f, 9), seed: 9, facing: 1, look: 1,
           item: ["chalk", swing ? 0.25 + 0.5 * clamp01((f - fFaute + 4) / 14) : 0.15], wave: undefined }, cam);
-      } else if (f < fEt) {
+      } else if (f < fEt - 1) { // le plan du dictionnaire commence une image avant « Et »
         gent.mesh.position.set(-1.75, 0, 0.7);
         pose(gent, GENT, { expr: f >= FLASH_AT ? (f < FLASH_AT + 10 ? "shock" : "nervous") : "smile", blink: blinkAt(f, 9), seed: 9, facing: 1, look: 1, pop: f >= FLASH_AT && f < FLASH_AT + 10 ? 0.8 : 0, sweat: f >= fMoy ? ((f - fMoy) % 30) / 30 : -1 }, cam);
       } else if (f < fParle) {
