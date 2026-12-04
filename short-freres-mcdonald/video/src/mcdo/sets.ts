@@ -249,7 +249,7 @@ export const standSet = (mode: StandMode): SetObj => {
   stand.add(box(2.4, 0.5, 1.0, inox, [1.4, 2.85, -2.75]));
   const counterF = box(3.1, 0.05, 0.55, inox, [0, 1.02, AP - 0.55]); stand.add(counterF);
   stand.add(box(3.1, 1.0, 0.5, inoxD, [0, 0.5, AP - 0.55]));
-  const mixers = Array.from({ length: 8 }, (_, i) => { const m = mixer(); m.g.position.set(-1.33 + i * 0.38, 1.045, AP - 0.62); stand.add(m.g); return m; });
+  const mixers = Array.from({ length: 8 }, (_, i) => { const m = mixer(); m.g.position.set(1.33 - i * 0.38, 1.045, AP - 0.62); stand.add(m.g); return m; });
   const nums = mixers.map((m, i) => { const p = plane(0.17, 0.17, flat("#ffffff", { map: numTex(i + 1), transparent: true, alphaTest: 0.1, depthWrite: false }), [m.g.position.x, 1.7, AP - 0.62]); p.layers.set(NOINK); p.renderOrder = 4; stand.add(p); return p; });
   // burgers qui glissent le long de la chaîne
   const NB = 12, burgers = Array.from({ length: NB }, () => { const b = burger(); b.scale.setScalar(0.95); stand.add(b); const w = wrapped(); w.scale.setScalar(0.95); stand.add(w); return { b, w }; });
@@ -297,7 +297,7 @@ export const standSet = (mode: StandMode): SetObj => {
   const shopCols = ["#f2d7a6", "#a8d8e0", "#f4c4b0", "#e8e0c8"];
   for (let i = 0; i < 8; i++) { const x = -70 + i * 18; if (x > -10 && x < 14) continue; const h = 4 + (i % 3); shops.add(box(14, h, 8, toon(shopCols[i % 4]), [x, h / 2, 33])); shops.add(box(14.2, 0.4, 8.2, toon(i % 2 ? KETCHUP : "#2f7a8a"), [x, h + 0.2, 33])); }
   shops.add(cyl(0.1, 0.12, 6, toon("#d9dde3"), [-24, 3, 27.5]));
-  shops.add(plane(3.2, 1.2, toon("#ffffff", { map: textTex("motel", ["MOTEL"], { w: 512, h: 192, bg: "#2f9a8a", fg: CREAM, border: LOGO_INK, size: 0.55 }), side: THREE.DoubleSide }), [-24, 6.4, 27.5]));
+  shops.add(plane(3.2, 1.2, toon("#ffffff", { map: textTex("motel", ["MOTEL"], { w: 512, h: 192, bg: "#2f9a8a", fg: CREAM, border: LOGO_INK, size: 0.55 }), side: THREE.DoubleSide }), [-24, 6.4, 27.5], [0, Math.PI, 0]));
   // le McDonald's de Kroc, en face (1961)
   const kroc = krocStand(dusk || night); kroc.position.set(1.5, 0, 31); kroc.rotation.y = Math.PI; root.add(kroc);
   const krocLit = krocStand(true); krocLit.position.copy(kroc.position); krocLit.rotation.y = Math.PI; root.add(krocLit);
@@ -426,7 +426,7 @@ export const standSet = (mode: StandMode): SetObj => {
       if (krocC.mesh.visible) {
         const walk = smooth((f - (fDeb - 6)) / 26), atWin = f >= fIls - 1;
         const p0: V3 = [-3.6, 0, 8.4], p1: V3 = [-0.3, 0, 5.2];
-        if (atWin) krocC.mesh.position.set(-0.75, 0, AP + 0.95); else krocC.mesh.position.set(lerp(p0[0], p1[0], walk), 0, lerp(p0[2], p1[2], walk));
+        if (atWin) krocC.mesh.position.set(-1.14, 0, AP + 0.95); else krocC.mesh.position.set(lerp(p0[0], p1[0], walk), 0, lerp(p0[2], p1[2], walk));
         const popE = clamp01((f - (fHuit - 3)) / 4);
         pose(krocC, KROC, { expr: atWin ? (f >= fHuit - 3 ? "shock" : "grin") : f >= fDeb - 2 ? "grin" : "smile", blink: blinkAt(f, 13), seed: 13, box: !atWin && f < fIls,
           mode: walk > 0 && walk < 1 && !atWin ? "stroll" : "stand", phase: (f % 16) / 16, pop: atWin ? popE : 0, look: atWin ? -1 : 0 }, cam);

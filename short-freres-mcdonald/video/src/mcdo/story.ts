@@ -74,10 +74,10 @@ export const SEGS: Seg[] = [
     { f: B.s4b, p: [1.8, 1.65, 9.8], l: [-0.6, 1.45, 5.6], fov: 46, roll: 3 } ] },
   // 4b. dans la cuisine : travelling le long des huit Multimixer (1 à 8) jusqu'au visage de Kroc derrière la vitre
   { a: B.s4b, b: B.s5, set: "stand", grade: "day", keys: [
-    { f: B.s4b, p: [1.9, 1.75, 2.2], l: [0.9, 1.35, 3.3], fov: 46, roll: -2 },
-    { f: 600, p: [0.25, 1.9, 2.25], l: [-0.55, 1.45, 3.4], roll: 2 },
-    { f: W("huit") - 2, p: [-0.6, 2.05, 2.35], l: [-0.75, 1.6, 4.83], fov: 42, roll: 3 },
-    { f: B.s5, p: [-0.62, 2.04, 2.55], l: [-0.75, 1.62, 4.83], fov: 40, roll: 4, e: L } ] },
+    { f: B.s4b, p: [1.6, 2.2, 1.6], l: [1.5, 1.1, 4.83], fov: 44, roll: -2 },
+    { f: 600, p: [0.15, 2.28, 1.75], l: [0.05, 1.1, 4.83], roll: 1, e: L },
+    { f: W("huit") - 2, p: [-1.14, 2.3, 1.8], l: [-1.14, 1.1, 4.83], fov: 42, roll: 3, e: L },
+    { f: B.s5, p: [-1.14, 2.28, 2.0], l: [-1.14, 1.12, 4.83], fov: 40, roll: 4, e: L } ] },
   // 5. le bureau de Kroc : il devient leur agent ; les arches poussent sur la carte d'ouest en est
   { a: B.s5, b: B.s6, set: "office", grade: "office", keys: [
     { f: B.s5, p: [0.1, 1.75, 3.3], l: [-0.8, 1.25, -0.3], fov: 46, roll: -2 },
