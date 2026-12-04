@@ -1,7 +1,7 @@
 # Génère la voix off avec ElevenLabs (voix et réglages ci-dessous) et écrit les temps de chaque mot pour le montage.
 # Les temps viennent de l'alignement lettre par lettre renvoyé par ElevenLabs : pas besoin de Whisper.
 # La clé n'est jamais écrite ici : le proxy de la session l'ajoute aux requêtes vers api.elevenlabs.io.
-# usage : python3 voix_elevenlabs.py texte.txt sortie_sans_extension [--essai N] [--voix ID] [--vitesse V]
+# usage : python3 voix_elevenlabs.py texte.txt sortie_sans_extension [--essai N] [--voix ID] [--vitesse V] [--seed N]
 #   --essai N : seulement les N premières phrases ; --voix : autre voix que celle par défaut
 # Abonnement Starter : les voix de la bibliothèque (françaises natives) sont utilisables.
 import json, re, sys, base64, subprocess, tempfile, os
@@ -19,7 +19,8 @@ if "--essai" in sys.argv:
     text = " ".join(re.split(r"(?<=[.!?»])\s+", text)[:n])
 print(len(text), "caractères envoyés")
 
-body = {"text": text, "model_id": MODEL, "language_code": "fr", "voice_settings": SETTINGS, "seed": 1930}
+SEED = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 1930
+body = {"text": text, "model_id": MODEL, "language_code": "fr", "voice_settings": SETTINGS, "seed": SEED}
 with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
     json.dump(body, f, ensure_ascii=False); bp = f.name
 r = subprocess.run(["curl", "-sS", "-A", "ShortVideoResearch/1.0", "-H", "xi-api-key: dummy", "-H", "Content-Type: application/json",
