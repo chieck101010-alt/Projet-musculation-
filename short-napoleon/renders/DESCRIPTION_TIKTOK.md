@@ -1,8 +1,8 @@
 # Publication TikTok — « Napoléon n'était pas petit » (compte « Personnalités »)
 
-**Compte** : @loftsuscheek (rubrique « Personnalités »).
+**Compte** : @loftuscheek08 (rubrique « Personnalités »).
 
-**Couverture** : `cover_tiktok.png` (1080×1920), avec @loftsuscheek en bas. Texte : « Tu savais ? Napoléon n'était PAS PETIT ! ». Le texte est placé dans la zone visible de la grille du profil.
+**Couverture** : `cover_tiktok.png` (1080×1920), avec @loftuscheek08 en bas. Texte : « Tu savais ? Napoléon n'était PAS PETIT ! ». Le texte est placé dans la zone visible de la grille du profil.
 
 **Description** :
 Tu savais, toi, que Napoléon n'était pas petit ? 📏 Tout vient d'une histoire de pouces… et des Anglais 🇬🇧

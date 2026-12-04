@@ -1,8 +1,8 @@
 # Publication TikTok — « Les frères McDonald »
 
-**Compte** : @loftsuscheek (rubrique « Personnalités »).
+**Compte** : @loftuscheek08 (rubrique « Personnalités »).
 
-**Couverture** : `cover_tiktok.png` (1080×1920), avec @loftsuscheek en bas. Texte : « Ils ont perdu le droit d’utiliser leur propre nom ». Le texte est placé dans la zone visible de la grille du profil.
+**Couverture** : `cover_tiktok.png` (1080×1920), avec @loftuscheek08 en bas. Texte : « Ils ont perdu le droit d’utiliser leur propre nom ». Le texte est placé dans la zone visible de la grille du profil.
 
 **Description** :
 Tu savais, toi, que les frères McDonald n'avaient plus le droit d'utiliser leur propre nom ? 🍔

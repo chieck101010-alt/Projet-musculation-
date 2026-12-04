@@ -60,6 +60,6 @@ scores et de fausses infos ; être le compte qui vérifie tout est un vrai point
 
 ## Compte
 
-- Nom du compte TikTok : **@loftsuscheek** (rubrique ⭐ Personnalités).
+- Nom du compte TikTok : **@loftuscheek08** (rubrique ⭐ Personnalités).
 - Photo de profil choisie : `photo-profil/profil_C_point.jpg` (le « ? » jaune sur fond rouge).
 - Le @ figure en bas de chaque couverture de vidéo (zone visible de la grille du profil).
