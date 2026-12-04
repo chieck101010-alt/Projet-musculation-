@@ -1,10 +1,13 @@
 # Publication TikTok — « Les frères McDonald »
 
-**Couverture** : `cover_tiktok.png` (1080×1920). Texte : « Ils ont perdu le droit d’utiliser leur propre nom ». Le texte est placé dans la zone visible de la grille du profil.
+**Compte** : @loftsuscheek (rubrique « Personnalités »).
+
+**Couverture** : `cover_tiktok.png` (1080×1920), avec @loftsuscheek en bas. Texte : « Ils ont perdu le droit d’utiliser leur propre nom ». Le texte est placé dans la zone visible de la grille du profil.
 
 **Description** :
 Tu savais, toi, que les frères McDonald n'avaient plus le droit d'utiliser leur propre nom ? 🍔
 Et toi, tu aurais signé ? Dis-le en commentaire 👇
+Abonne-toi pour d'autres « Tu savais, toi ? » 🔔
 (Le lien avec le Big M de chez nous, c'est une supposition 😉)
 
 #mcdonalds #histoirevraie #tusavais #bigm #rayKroc #anecdote #culturegenerale #fastfood

@@ -57,3 +57,9 @@ scores et de fausses infos ; être le compte qui vérifie tout est un vrai point
 - Storytelling populaire sur TikTok : https://lesmakers.fr/?p=5348 · https://metricool.com/fr/comptes-tiktok/
 - Vidéos d'histoire sans visage, avance de production : https://fluxnote.io/guides/how-to-make-faceless-history-videos-tiktok
 - Faux scores foot sur TikTok : https://www.ladn.eu/media-mutants/football-pourquoi-tiktok-propage-de-faux-scores-viraux/
+
+## Compte
+
+- Nom du compte TikTok : **@loftsuscheek** (rubrique ⭐ Personnalités).
+- Photo de profil choisie : `photo-profil/profil_C_point.jpg` (le « ? » jaune sur fond rouge).
+- Le @ figure en bas de chaque couverture de vidéo (zone visible de la grille du profil).
