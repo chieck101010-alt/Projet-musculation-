@@ -250,7 +250,7 @@ export const standSet = (mode: StandMode): SetObj => {
   const counterF = box(3.1, 0.05, 0.55, inox, [0, 1.02, AP - 0.55]); stand.add(counterF);
   stand.add(box(3.1, 1.0, 0.5, inoxD, [0, 0.5, AP - 0.55]));
   const mixers = Array.from({ length: 8 }, (_, i) => { const m = mixer(); m.g.position.set(-1.33 + i * 0.38, 1.045, AP - 0.62); stand.add(m.g); return m; });
-  const nums = mixers.map((m, i) => { const p = plane(0.2, 0.2, flat("#ffffff", { map: numTex(i + 1), transparent: true, alphaTest: 0.1, depthWrite: false }), [m.g.position.x, 1.85, AP - 0.62]); p.layers.set(NOINK); p.renderOrder = 4; stand.add(p); return p; });
+  const nums = mixers.map((m, i) => { const p = plane(0.17, 0.17, flat("#ffffff", { map: numTex(i + 1), transparent: true, alphaTest: 0.1, depthWrite: false }), [m.g.position.x, 1.7, AP - 0.62]); p.layers.set(NOINK); p.renderOrder = 4; stand.add(p); return p; });
   // burgers qui glissent le long de la chaîne
   const NB = 12, burgers = Array.from({ length: NB }, () => { const b = burger(); b.scale.setScalar(0.95); stand.add(b); const w = wrapped(); w.scale.setScalar(0.95); stand.add(w); return { b, w }; });
   const hero = burger(); hero.scale.setScalar(1.15); hero.position.set(-2.05, 0.995, -0.42); stand.add(hero);

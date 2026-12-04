@@ -69,14 +69,15 @@ export const SEGS: Seg[] = [
   { a: B.s4, b: B.s4b, set: "stand", grade: "day", fadeIn: 6, keys: [
     { f: B.s4 - 6, p: [8, 1.2, 14.5], l: [-6, 1.0, 9.6], fov: 46, roll: 2 },
     { f: 490, p: [6.5, 1.15, 14.0], l: [-5, 1.0, 9.6], roll: 2.5, e: L },
-    { f: 520, p: [-1.0, 1.5, 12.3], l: [-3.5, 1.3, 8.4], fov: 42, roll: -2 },
-    { f: 552, p: [-1.2, 1.52, 11.8], l: [-3.4, 1.35, 8.4], roll: -2.5, e: L },
+    { f: 520, p: [0.9, 1.45, 6.1], l: [-3.4, 1.25, 8.7], fov: 44, roll: -2 },
+    { f: 552, p: [0.75, 1.47, 6.35], l: [-3.2, 1.28, 8.6], roll: -2.5, e: L },
     { f: B.s4b, p: [1.8, 1.65, 9.8], l: [-0.6, 1.45, 5.6], fov: 46, roll: 3 } ] },
   // 4b. dans la cuisine : travelling le long des huit Multimixer (1 à 8) jusqu'au visage de Kroc derrière la vitre
   { a: B.s4b, b: B.s5, set: "stand", grade: "day", keys: [
-    { f: B.s4b, p: [1.55, 1.5, 2.45], l: [0.7, 1.25, 3.5], fov: 50, roll: -2 },
-    { f: 612, p: [-0.3, 1.6, 2.55], l: [-0.75, 1.6, 4.8], fov: 46, roll: 3 },
-    { f: B.s5, p: [-0.32, 1.61, 2.75], l: [-0.75, 1.62, 4.8], fov: 44, roll: 4, e: L } ] },
+    { f: B.s4b, p: [1.9, 1.75, 2.2], l: [0.9, 1.35, 3.3], fov: 46, roll: -2 },
+    { f: 600, p: [0.25, 1.9, 2.25], l: [-0.55, 1.45, 3.4], roll: 2 },
+    { f: W("huit") - 2, p: [-0.6, 2.05, 2.35], l: [-0.75, 1.6, 4.83], fov: 42, roll: 3 },
+    { f: B.s5, p: [-0.62, 2.04, 2.55], l: [-0.75, 1.62, 4.83], fov: 40, roll: 4, e: L } ] },
   // 5. le bureau de Kroc : il devient leur agent ; les arches poussent sur la carte d'ouest en est
   { a: B.s5, b: B.s6, set: "office", grade: "office", keys: [
     { f: B.s5, p: [0.1, 1.75, 3.3], l: [-0.8, 1.25, -0.3], fov: 46, roll: -2 },
