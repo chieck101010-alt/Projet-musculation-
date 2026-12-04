@@ -7,7 +7,7 @@ export const ENZO: Outfit = { jacket: "#2e3242", pants: "#2a2d3a", boots: "#1515
   buttons: "#20222c", skin: SKINS[0], brows: 1.1 };
 /** Ferruccio Lamborghini : trapu, cheveux noirs plaqués, sourcils épais, costume beige des années 60, cravate brune */
 export const FERRUCCIO: Outfit = { jacket: "#d8c095", pants: "#a08a62", boots: "#3a2a20", hat: "slick", hair: "#221b1b", tie: "#7a3a26", shirt: "#f6f3ea",
-  buttons: "#8a7048", build: "stout", skin: SKINS[1], brows: 1.55 };
+  buttons: "#8a7048", build: "stout", skin: SKINS[1], brows: 1.2 };
 export const MECHANIC: Outfit = { jacket: "#2f62ad", pants: "#2a5698", boots: "#2a2220", hat: "cap", cap: "#23467e", buttons: "#d9dde3", skin: SKINS[2] };
 export const MECHANIC2: Outfit = { jacket: "#2f62ad", pants: "#2a5698", boots: "#2a2220", hat: "hair", hair: "#5a3b2a", buttons: "#d9dde3", skin: SKINS[3], build: "stout", moustache: "#4a3020" };
 export const PAINTER: Outfit = { jacket: "#f2efe6", pants: "#e8e4d8", boots: "#5a4a3a", hat: "cap", cap: "#d63a2e", buttons: "#c9c4b6", skin: SKINS[0] };

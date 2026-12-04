@@ -386,8 +386,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     }
   } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "slick") {
     const slick = o.hat === "slick";
-    const cut = crown + (o.hat === "cap" ? 0.3 : slick ? 0.3 : 0.42) * HH;
-    const keep = (x: number, y: number) => y < cut + (slick ? Math.abs(x - cx) * 0.55 : 0) || (side && (o.hat === "hair" || slick) && x < cx - 6 * u && y < hc + 0.42 * H.b);
+    const cut = crown + (o.hat === "cap" ? 0.3 : slick ? 0.15 : 0.42) * HH; // cheveux plaqués : la ligne reste au-dessus des sourcils
+    const keep = (x: number, y: number) => y < cut + (slick ? Math.abs(x - cx) * 0.3 : 0) || (side && (o.hat === "hair" || slick) && x < cx - 6 * u && y < hc + 0.42 * H.b);
     // start the arc at the first kept point after a dropped one, so the kept run is contiguous and the cut closes it
     const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
     const arc = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(([x, y]) => keep(x, y))
@@ -406,7 +406,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
     p.poly(arc, null, ow);
     if (slick) { // coups de peigne vers l'arrière
-      for (const k of [-0.55, -0.2, 0.2, 0.55]) p.stroke([[cx + k * 30 * u, cut - 2 * u], [cx + k * 36 * u, cut - 0.16 * HH], [cx + k * 30 * u, crown + 3 * u]], 1.4 * u, lum(col) > 0.5 ? mix(col, INK, 0.4) : mix(col, "#ffffff", 0.3));
+      for (const k of [-0.55, -0.2, 0.2, 0.55]) p.stroke([[cx + k * 30 * u, cut - 2 * u], [cx + k * 36 * u, cut - 0.07 * HH], [cx + k * 30 * u, crown + 3 * u]], 1.4 * u, lum(col) > 0.5 ? mix(col, INK, 0.4) : mix(col, "#ffffff", 0.3));
     }
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;

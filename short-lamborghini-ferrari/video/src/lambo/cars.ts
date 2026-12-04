@@ -93,14 +93,18 @@ export const buildGT = (): Car => {
   const prof = profile(0.27, [[-1.25, 0.4], [1.2, 0.4]],
     [[2.12, 0.3], [2.22, 0.46], [2.15, 0.64], [1.7, 0.75], [0.9, 0.82], [0.2, 0.86], [-0.8, 0.88], [-1.5, 0.86], [-1.95, 0.8], [-2.14, 0.66], [-2.17, 0.42]]);
   body.add(extrude(prof, W, 0.12, paint));
-  // habitacle
-  const cab = outline([[0.62, 0.84], [0.05, 1.24], [-0.82, 1.27], [-1.55, 0.86]]);
-  body.add(extrude(cab, 1.34, 0.07, paint));
-  // vitres latérales + pare-brise + lunette (aplats foncés posés sur l'habitacle)
-  const side = new THREE.ShapeGeometry(outline([[0.48, 0.92], [0.06, 1.18], [-0.78, 1.2], [-1.32, 0.92]]));
-  for (const s of [-1, 1]) { const m = mesh(side, glass(), [0, 0, s * 0.675]); if (s < 0) m.rotation.y = Math.PI, m.scale.x = -1; body.add(m); }
-  seg([0.56, 0.88], [0.1, 1.2], 1.1, body, -1);
-  seg([-0.86, 1.23], [-1.45, 0.9], 1.0, body, -1);
+  // cabriolet : habitacle ouvert (on voit Ferruccio au volant), sièges en cuir fauve, volant en bois, petit pare-brise
+  body.add(box(1.55, 0.04, 1.18, toon("#241612"), [-0.52, 0.975, 0]));
+  body.add(box(1.62, 0.05, 0.06, chrome(), [-0.52, 0.99, 0.62]), box(1.62, 0.05, 0.06, chrome(), [-0.52, 0.99, -0.62]));
+  for (const s of [-1, 1]) { // dossiers arrondis en cuir
+    const back = mesh(new THREE.CapsuleGeometry(0.2, 0.08, 4, 14), toon("#8a5232"), [-1.0, 1.0, s * 0.3], [0, 0, 0.2]); back.scale.set(0.32, 1, 1); body.add(back);
+  }
+  const sw = mesh(new THREE.TorusGeometry(0.16, 0.022, 8, 24), toon("#6a4026"), [0.02, 1.13, -0.3], [0, Math.PI / 2, 0]); sw.rotateX(0.5); body.add(sw);
+  body.add(cyl(0.02, 0.02, 0.3, toon("#2a2a2e"), [0.14, 1.06, -0.3], [0, 0, 1.0]));
+  const ws = mesh(new THREE.PlaneGeometry(1.3, 0.34), flat("#cfe6ff", { transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide }), [0.36, 1.12, 0], [0, 0, -0.6]);
+  ws.rotation.set(0, Math.PI / 2, 0); ws.rotateX(-0.95); body.add(ws);
+  for (const s of [-1, 1]) body.add(cyl(0.018, 0.018, 0.36, chrome(), [0.36, 1.12, s * 0.65], [0, 0, 0.95]));
+  body.add(cyl(0.018, 0.018, 1.32, chrome(), [0.22, 1.22, 0], [Math.PI / 2, 0, 0]));
   // calandre ovale, phares ronds, pare-chocs, feux
   const grille = mesh(new THREE.SphereGeometry(0.3, 24, 12), toon("#16161b"), [2.17, 0.47, 0]); grille.scale.set(0.25, 0.42, 1.25); body.add(grille);
   const ring = mesh(new THREE.TorusGeometry(0.3, 0.025, 8, 28), chrome(), [2.2, 0.47, 0], [0, Math.PI / 2, 0]); ring.scale.set(1.25, 0.42, 1); body.add(ring);
@@ -119,7 +123,7 @@ export const buildGT = (): Car => {
   const wheels: THREE.Object3D[] = [];
   for (const x of [-1.25, 1.2]) for (const s of [-1, 1]) { const w = wheel(0.33, 0.22, wireTex(), 0.25); w.position.set(x, 0.33, s * 0.72); root.add(w); wheels.push(w); }
   return {
-    root, body, wheels, seat: new THREE.Vector3(-0.45, 0.45, -0.32), exhaust: new THREE.Vector3(-2.25, 0.3, -0.45),
+    root, body, wheels, seat: new THREE.Vector3(-0.5, 0.85, -0.3), exhaust: new THREE.Vector3(-2.25, 0.3, -0.45),
     spin: (a) => wheels.forEach((w) => (w.rotation.z = -a)),
     lights: (k) => heads.forEach((h) => (h.material as THREE.MeshBasicMaterial).color.set(new THREE.Color("#fff3d0").multiplyScalar(0.8 + 2.2 * k))),
   };
@@ -153,6 +157,12 @@ export const buildMiura = (): Car => {
     body.add(box(0.03, 0.06, 0.32, flat("#ff3a2a"), [-2.19, 0.62, s * 0.48]));
   }
   body.add(box(0.04, 0.07, 1.0, dark, [2.21, 0.36, 0])); // calandre fente
+  // bas de caisse noir, lignes de porte et filet de ceinture : la silhouette se lit même à contre-jour
+  for (const s of [-1, 1]) {
+    body.add(box(1.62, 0.1, 0.03, dark, [-0.05, 0.33, s * 0.895]));
+    body.add(box(3.9, 0.025, 0.02, toon("#b84a0a"), [0, 0.6, s * 0.9]));
+    for (const x of [0.5, -0.72]) body.add(box(0.02, 0.36, 0.02, toon("#a8420a"), [x, 0.6, s * 0.9]));
+  }
   const nb = mesh(new THREE.PlaneGeometry(0.13, 0.16), lamboBadge(), [2.12, 0.58, 0], [0, Math.PI / 2, 0]); nb.rotateX(-0.9); body.add(nb);
   const wheels: THREE.Object3D[] = [];
   for (const [x, r] of [[-1.3, 0.34], [1.2, 0.33]] as const) for (const s of [-1, 1]) { const w = wheel(r, 0.26, magTex(), r * 0.72); w.position.set(x, r, s * 0.74); root.add(w); wheels.push(w); }

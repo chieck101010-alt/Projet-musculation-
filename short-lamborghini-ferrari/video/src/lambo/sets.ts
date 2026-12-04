@@ -6,7 +6,7 @@ import { makeSky, makeLights, SKY, sunVec, cloudSprite, CLOUD_DAYP, CLOUD_GOLDP,
 import { drawChar, ENZO, FERRUCCIO, MECHANIC, MECHANIC2, PAINTER, SHOPKEEPER, CLIENT, puff, straw, Pose } from "./cast";
 import { buildGT, buildMiura, buildTractor, clutchDisc, Car, ferrariBadge } from "./cars";
 import { ferrariShield, lamboShield, bull, L_GOLD, LOGO_INK } from "./logos";
-import { W } from "./story";
+import { W, gtAt, gtDist, GT_JOLTS, GT_PARK, goldGtX, goldMiuraX } from "./story";
 import { rng, brick, planksHD, rep } from "./paint";
 
 export type SetObj = { root: THREE.Group; fog?: THREE.Fog; update: (f: number, cam: THREE.PerspectiveCamera) => void };
@@ -75,20 +75,6 @@ const hills = (root: THREE.Object3D, col: string) => {
   }
 };
 
-// ---------- mouvement des voitures sur la route ----------
-/** table de distance parcourue par image, à partir d'une suite de (image, vitesse m/s) interpolée linéairement */
-const distTable = (keys: [number, number][], n = 1400) => {
-  const d = new Float32Array(n); let acc = 0;
-  for (let f = 0; f < n; f++) {
-    let v = 0;
-    if (f <= keys[0][0]) v = keys[0][1];
-    else if (f >= keys[keys.length - 1][0]) v = keys[keys.length - 1][1];
-    else for (let i = 0; i < keys.length - 1; i++) if (f >= keys[i][0] && f < keys[i + 1][0]) { const u = (f - keys[i][0]) / (keys[i + 1][0] - keys[i][0]); v = lerp(keys[i][1], keys[i + 1][1], u); }
-    acc += v / 30; d[f] = acc;
-  }
-  return (f: number) => d[Math.max(0, Math.min(n - 1, Math.floor(f)))] + (d[Math.min(n - 1, Math.floor(f) + 1)] - d[Math.max(0, Math.floor(f))]) * (f - Math.floor(f));
-};
-
 // =====================================================================================================
 // 1. Campagne d'Émilie-Romagne : usine de tracteurs, route blanche, cyprès, grange (jour / soir doré)
 // =====================================================================================================
@@ -118,7 +104,7 @@ export const countrySet = (gold: boolean): SetObj => {
   root.add(mesh(new THREE.PlaneGeometry(900, 6), toon("#ffffff", { map: roadTex() }), [100, 0.01, 0], [-Math.PI / 2, 0, 0]));
   hills(root, gold ? "#8a6a6a" : "#6f8a5a");
   clouds(root, 18, gold, 41, 130, 500);
-  for (let x = -60; x < 420; x += 11) { if (x > -34 && x < -6) continue; cypress(root, x, -5.8, 11 + (x % 3), gold ? "#3a5030" : "#2f5a34"); cypress(root, x + 5, 5.8, 10 + (x % 2), gold ? "#3a5030" : "#2f5a34"); }
+  for (let x = -60; x < 420; x += 11) { if (x > -34 && x < 12) continue; if (gold && x > 5 && x < 60) continue; cypress(root, x, -5.8, 11 + (x % 3), gold ? "#3a5030" : "#2f5a34"); cypress(root, x + 5, 5.8, 10 + (x % 2), gold ? "#3a5030" : "#2f5a34"); }
   for (let i = 0; i < 16; i++) tree(root, -120 + i * 36, -90 - (i % 3) * 25, 9 + (i % 4) * 2, gold ? "#6a7a34" : "#5f8a3a");
   // usine de tracteurs (façade vers +Z)
   const fac = new THREE.Group(); fac.position.set(-20, 0, -34); root.add(fac);
@@ -146,27 +132,28 @@ export const countrySet = (gold: boolean): SetObj => {
   }
   for (let i = 0; i < 5; i++) barn.add(box(1.4, 0.9, 1.0, toon("#e0c060"), [-4.5 + (i % 3) * 1.5, 0.45 + Math.floor(i / 3) * 0.9, -4 + (i % 2)]));
   // personnages, véhicules
-  const ferr = card(root, 1.12, 1.82, [-11.5, 0, -9.6]);
+  const ferr = card(root, 1.12, 1.82, [-14, 0, -11]);
   const gt = buildGT(); root.add(gt.root);
   const miura = buildMiura(); root.add(miura.root);
   const tractors: Car[] = []; for (let i = 0; i < 5; i++) { const t = buildTractor(); t.root.rotation.y = -Math.PI / 2; root.add(t.root); tractors.push(t); }
   const myTractor = buildTractor(); root.add(myTractor.root);
   const ferrSeat = new Card(1.02, 1.68); ferrSeat.mesh.visible = false; root.add(ferrSeat.mesh);
+  const enzoSeat = new Card(1.02, 1.72); enzoSeat.mesh.visible = false; root.add(enzoSeat.mesh); // le soir doré : Enzo au volant de la GT
   const smokes = [fxCard(root, 2.4), fxCard(root, 2.4), fxCard(root, 2.4)];
   const exhaustP = [fxCard(root, 1.2), fxCard(root, 1.2)];
   const strawC = [fxCard(root, 7), fxCard(root, 6)];
   const dust = fxCard(root, 5);
   const fog = gold ? new THREE.Fog("#e4a07a", 160, 1500) : new THREE.Fog("#b9cfe6", 140, 1500);
   // temps
-  const fRiche = W("riche"), fRoule = W("roule"), fSauf = W("sauf"), jolts = [W("lâche"), W("encore", 0), W("encore", 1)];
-  // la GT de Ferruccio : garée dans la cour, puis la route ; trois à-coups, puis arrêt
-  const gtDist = distTable([[0, 0], [fSauf - 4, 0], [fSauf + 16, 9], [jolts[0], 9], [jolts[0] + 3, 5], [jolts[1], 5.5], [jolts[1] + 3, 3], [jolts[2], 3], [jolts[2] + 6, 0], [2000, 0]]);
-  const gtAt = (f: number) => {
-    const d = gtDist(f), x = -6 + d, v = clamp01((x + 6) / 16), u = smooth(v), z = lerp(-8, -1.6, u);
-    return { x, z, yaw: -Math.atan(((-1.6 + 8) * 6 * v * (1 - v)) / 16) };
-  };
+  const fRiche = W("riche"), fRoule = W("roule"), fSauf = W("sauf"), jolts = GT_JOLTS;
+  // la GT de Ferruccio (trajectoire dans story.ts) : garée dans la cour, puis la route ; trois à-coups, puis arrêt
   // le doré : dépassement sur la route, puis face à face
   const fOv = W("venait"), fCau = W("cauchemar"), fTeam = W("et", 3);
+  const seatEnzo = (expr: Pose["expr"], f: number, cam: THREE.Camera) => {
+    const sp = gt.seat.clone().applyEuler(gt.root.rotation).add(gt.root.position);
+    enzoSeat.mesh.visible = gt.root.visible; enzoSeat.mesh.position.set(sp.x, sp.y - 0.12, sp.z);
+    pose(enzoSeat, ENZO, { mode: "sit", expr, blink: blinkAt(f, 9), seed: 9, shades: 0, nose: true }, cam);
+  };
   return {
     root, fog,
     update: (f, cam) => {
@@ -184,9 +171,9 @@ export const countrySet = (gold: boolean): SetObj => {
       const inCar = f >= fRoule - 4;
       ferr.mesh.visible = !gold && !inCar;
       if (ferr.mesh.visible) {
-        const walk = clamp01((f - (fRoule - 18)) / 14);
-        ferr.mesh.position.set(lerp(-11.5, -7.2, walk), 0, lerp(-9.6, -9.4, walk));
-        pose(ferr, FERRUCCIO, { expr: f >= fRiche - 2 ? "proud" : "smile", blink: blinkAt(f, 4), seed: 4, thumb: f >= fRiche - 2 && f < fRoule - 18, wave: f >= fRiche - 2 && f < fRoule - 18 ? 0.5 : undefined,
+        const walk = clamp01((f - (fRoule - 26)) / 22);
+        ferr.mesh.position.set(lerp(-14, GT_PARK[0] - 0.45, walk), 0, lerp(-11, GT_PARK[2] - 1.0, walk));
+        pose(ferr, FERRUCCIO, { expr: f >= fRiche - 2 ? "proud" : "smile", blink: blinkAt(f, 4), seed: 4, thumb: f >= fRiche - 2 && f < fRoule - 26, wave: f >= fRiche - 2 && f < fRoule - 26 ? 0.5 : undefined,
           mode: walk > 0 && walk < 1 ? "stroll" : "stand", phase: (f % 16) / 16 }, cam);
       }
       // GT
@@ -209,16 +196,16 @@ export const countrySet = (gold: boolean): SetObj => {
       } else gt.root.visible = ferrSeat.mesh.visible = false;
       // supercar : sortie de grange (jour) / dépassement et face à face (doré)
       if (!gold) {
-        const t = f - 36, z = t < 0 ? -26 : -26 + 0.4 * t + 0.012 * t * t;
+        const t = f - 40, z = t < 0 ? -26 : -26 + 0.15 * t + 0.0044 * t * t;
         miura.root.visible = f < 110; miura.root.position.set(140, 0, z); miura.root.rotation.y = -Math.PI / 2; miura.spin(Math.max(0, z + 26) / 0.34);
-        miura.lights(1); miura.body.rotation.z = t > 0 && t < 10 ? 0.05 * Math.sin((t / 10) * Math.PI) : 0;
+        miura.lights(1); miura.body.rotation.z = t > 0 && t < 14 ? 0.05 * Math.sin((t / 14) * Math.PI) : 0;
         strawC.forEach((c, i) => { const u = (f - fBurst - i * 3) / 22; c.mesh.visible = u >= 0 && u < 1; if (c.mesh.visible) { c.draw("s" + i + Math.round(u * 22), (pp) => straw(pp, u, i + 3)); c.mesh.position.set(140 + (i ? 2 : -2), 1.5 + u * 2, -16 + u * 3); c.face(cam); } });
         dust.mesh.visible = false;
         myTractor.root.visible = false;
       } else {
         strawC.forEach((c) => (c.mesh.visible = false));
         // tracteur de Ferruccio (plan 9) dans le champ, Ferruccio souriant au volant
-        myTractor.root.visible = f < fOv; myTractor.root.position.set(62 + (f - 1176) * 0.05, 0, -14); myTractor.root.rotation.y = 0.5; myTractor.spin(f * 0.02);
+        myTractor.root.visible = f < fOv; myTractor.root.position.set(62 + (f - 1176) * 0.05, 0, -14); myTractor.root.rotation.y = 0; myTractor.spin(f * 0.02);
         ferrSeat.mesh.visible = myTractor.root.visible;
         if (ferrSeat.mesh.visible) {
           const sp = myTractor.seat.clone().applyEuler(myTractor.root.rotation).add(myTractor.root.position);
@@ -227,20 +214,23 @@ export const countrySet = (gold: boolean): SetObj => {
         }
         if (f < fTeam - 2) { // dépassement
           const tt = (f - fOv) / 30;
-          gt.root.visible = true; gt.root.rotation.y = 0; gt.root.position.set(20 + 13 * tt, 0, -1.5); gt.spin((13 * tt) / 0.33); gt.lights(1);
-          const mx = lerp(-4, 20 + 13 * 1.6, smooth((f - (fCau - 22)) / 34)) + 26 * Math.max(0, (f - (fCau + 12)) / 30);
+          gt.root.visible = true; gt.root.rotation.y = 0; gt.root.position.set(goldGtX(f), 0, -1.5); gt.spin((13 * tt) / 0.33); gt.lights(1);
+          const mx = goldMiuraX(f);
           miura.root.visible = true; miura.root.rotation.y = 0; miura.root.position.set(mx, 0, 1.5); miura.spin(mx / 0.34); miura.lights(1);
           miura.body.rotation.z = 0.02;
           showPuff(dust, (f - fCau + 4) / 18, [miura.root.position.x - 2.6, 0.5, 1.6], "#e8d2b0", cam, [-3, 1, 0]);
+          seatEnzo(f >= fCau - 4 ? "shock" : "sneer", f, cam);
         } else { // face à face au coucher du soleil, phares allumés, moteurs qui grondent
           gt.root.visible = miura.root.visible = true;
           const rumble = 0.008 * Math.sin(f * 2.1);
-          gt.root.position.set(36, 0, 0); gt.root.rotation.y = 0; gt.body.position.y = rumble; gt.lights(1); gt.spin(0);
-          miura.root.position.set(44.6, 0, 0); miura.root.rotation.y = Math.PI; miura.body.position.y = -rumble; miura.lights(1); miura.spin(0);
-          exhaustP.forEach((c, i) => showPuff(c, ((f + i * 9) % 18) / 18, i ? [47, 0.35, 0] : [33.6, 0.3, 0.45], "#c9bcc8", cam, [i ? 1.5 : -1.5, 0.6, 0]));
+          gt.root.position.set(38.3, 0, 0); gt.root.rotation.y = 0; gt.body.position.y = rumble; gt.lights(1); gt.spin(0);
+          miura.root.position.set(44.4, 0, 0); miura.root.rotation.y = Math.PI; miura.body.position.y = -rumble; miura.lights(1); miura.spin(0);
+          exhaustP.forEach((c, i) => showPuff(c, ((f + i * 9) % 18) / 18, i ? [46.8, 0.35, 0] : [36.0, 0.3, 0.45], "#c9bcc8", cam, [i ? 1.5 : -1.5, 0.6, 0]));
           dust.mesh.visible = false;
+          seatEnzo(f >= W("team", 1) ? "nervous" : "stern", f, cam);
         }
       }
+      if (!gold) enzoSeat.mesh.visible = false;
     },
   };
 };
@@ -276,14 +266,14 @@ export const officeSet = (): SetObj => {
   root.add(box(0.15, 3.3, 6.2, wall, [-3.05, 1.65, 0]), box(0.18, 1.0, 6.2, wain, [-2.98, 0.5, 0]));
   root.add(box(0.15, 3.3, 6.2, wall, [3.05, 1.65, 0]), box(0.18, 1.0, 6.2, wain, [2.98, 0.5, 0]));
   // fenêtre à stores (contre-jour chaud)
-  root.add(plane(1.5, 1.6, flat("#ffffff", { map: blindsTex() }), [-1.35, 1.85, -2.96]));
+  root.add(plane(1.5, 1.6, flat("#ffffff", { map: blindsTex() }), [-2.96, 1.85, -0.5], [0, Math.PI / 2, 0]));
   // grand écusson encadré au mur
-  root.add(plane(1.05, 1.27, toon("#ffffff", { map: frameTex("frameF", (g) => ferrariShield(g, 106, 90, 300)) }), [1.15, 1.95, -2.96]));
-  // étagère de trophées (mur gauche)
-  root.add(box(0.35, 0.05, 2.2, wood, [-2.8, 1.5, -0.6]), box(0.35, 0.05, 2.2, wood, [-2.8, 2.15, -0.6]));
-  for (let i = 0; i < 4; i++) { trophy(root, -2.8, 1.525, -1.4 + i * 0.55, 1 + (i % 2) * 0.3); trophy(root, -2.8, 2.175, -1.2 + i * 0.5, 0.9 + ((i + 1) % 2) * 0.35); }
+  root.add(plane(1.05, 1.27, toon("#ffffff", { map: frameTex("frameF", (g) => ferrariShield(g, 106, 90, 300)) }), [0.95, 1.95, -2.96]));
+  // étagère de trophées (mur du fond, à gauche d'Enzo)
+  root.add(box(1.7, 0.05, 0.35, wood, [-1.25, 1.5, -2.8]), box(1.7, 0.05, 0.35, wood, [-1.25, 2.15, -2.8]));
+  for (let i = 0; i < 3; i++) { trophy(root, -1.85 + i * 0.6, 1.525, -2.8, 1 + (i % 2) * 0.3); trophy(root, -1.65 + i * 0.5, 2.175, -2.8, 0.9 + ((i + 1) % 2) * 0.35); }
   // photo d'une GT rouge encadrée (mur gauche)
-  root.add(plane(0.9, 0.7, toon("#ffffff", { map: ctx("photoGT", 512, 400, (g) => { g.fillStyle = "#3a2216"; g.fillRect(0, 0, 512, 400); g.fillStyle = "#e8e0cc"; g.fillRect(24, 24, 464, 352); g.fillStyle = "#c9221f"; g.beginPath(); g.ellipse(256, 250, 170, 50, 0, Math.PI, 0); g.fill(); g.fillRect(86, 240, 340, 50); g.fillStyle = "#22232a"; for (const x of [150, 362]) { g.beginPath(); g.arc(x, 292, 34, 0, 7); g.fill(); } g.fillStyle = "#1f2a44"; g.font = "900 44px Montserrat"; g.textAlign = "center"; g.fillText("1° POSTO", 256, 110); }) }), [-2.96, 2.6, 0.9], [0, Math.PI / 2, 0]));
+  root.add(plane(0.9, 0.7, toon("#ffffff", { map: ctx("photoGT", 512, 400, (g) => { g.fillStyle = "#3a2216"; g.fillRect(0, 0, 512, 400); g.fillStyle = "#e8e0cc"; g.fillRect(24, 24, 464, 352); g.fillStyle = "#c9221f"; g.beginPath(); g.ellipse(256, 250, 170, 50, 0, Math.PI, 0); g.fill(); g.fillRect(86, 240, 340, 50); g.fillStyle = "#22232a"; for (const x of [150, 362]) { g.beginPath(); g.arc(x, 292, 34, 0, 7); g.fill(); } g.fillStyle = "#1f2a44"; g.font = "900 44px Montserrat"; g.textAlign = "center"; g.fillText("1° POSTO", 256, 110); }) }), [-2.96, 2.0, 1.3], [0, Math.PI / 2, 0]));
   // bureau
   root.add(box(2.2, 0.08, 1.0, wood, [0, 0.8, -1.15]), box(2.1, 0.76, 0.06, toon("#4a2a18"), [0, 0.38, -0.7]));
   for (const s of [-1, 1]) root.add(box(0.5, 0.76, 0.9, toon("#4a2a18"), [s * 0.8, 0.38, -1.15]));
@@ -327,7 +317,7 @@ export const officeSet = (): SetObj => {
       ferr.mesh.visible = f >= fFur - 1 && f < 1000;
       if (ferr.mesh.visible) {
         const w = smooth((f - fFur) / 22);
-        ferr.mesh.position.set(lerp(2.2, 1.05, w), 0, lerp(0.9, 0.05, w));
+        ferr.mesh.position.set(lerp(2.2, 0.95, w), 0, lerp(0.9, -0.35, w));
         const fume = clamp01((f - (fMais - 6)) / 10);
         const fp: Pose = { expr: f < fFur + 24 ? "furious" : f < fT ? "stern" : f < fMais - 6 ? "shock" : "furious", blink: blinkAt(f, 4), seed: 4,
           mode: w > 0 && w < 1 ? "stroll" : "stand", phase: (f % 14) / 14, fume: f >= fMais - 6 ? fume : 0, t: f, look: -1, facing: -1 };
@@ -351,12 +341,10 @@ const pegTex = () => ctx("peg", 1024, 512, (g) => {
   g.fillStyle = "#d63a2e"; g.fillRect(60, 380, 260, 70); g.fillStyle = "#2f62ad"; g.fillRect(380, 380, 300, 70); g.fillStyle = "#f2c230"; g.fillRect(740, 380, 220, 70);
   g.strokeStyle = "#141414"; g.lineWidth = 8; g.strokeRect(60, 380, 260, 70); g.strokeRect(380, 380, 300, 70); g.strokeRect(740, 380, 220, 70);
 });
-const equalTex = () => ctx("equal", 1024, 256, (g) => {
-  g.clearRect(0, 0, 1024, 256);
-  g.strokeStyle = "#ffffff"; g.lineWidth = 16; g.setLineDash([34, 26]); g.lineCap = "round";
-  g.beginPath(); g.moveTo(40, 128); g.lineTo(380, 128); g.moveTo(644, 128); g.lineTo(984, 128); g.stroke(); g.setLineDash([]);
-  g.fillStyle = "#ffd21f"; g.strokeStyle = "#141414"; g.lineWidth = 14; g.beginPath(); g.arc(512, 128, 110, 0, 7); g.fill(); g.stroke();
-  g.fillStyle = "#141414"; g.fillRect(450, 88, 124, 26); g.fillRect(450, 142, 124, 26);
+const equalTex = () => ctx("equal", 256, 256, (g) => {
+  g.clearRect(0, 0, 256, 256);
+  g.fillStyle = "#ffd21f"; g.strokeStyle = "#141414"; g.lineWidth = 14; g.beginPath(); g.arc(128, 128, 110, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = "#141414"; g.fillRect(66, 88, 124, 26); g.fillRect(66, 142, 124, 26);
 });
 
 export const garageSet = (): SetObj => {
@@ -376,16 +364,20 @@ export const garageSet = (): SetObj => {
   const tr = buildTractor(); tr.root.position.set(3.1, 0, -1.1); tr.root.rotation.y = Math.PI + 0.45; root.add(tr.root); tr.lights(0);
   const m1 = card(root, 1.1, 1.82, [-1.25, 0, 0.15]), m2 = card(root, 1.15, 1.8, [1.3, 0, 0.05]);
   const d1 = clutchDisc(), d2 = clutchDisc(); d1.scale.setScalar(1.6); d2.scale.setScalar(1.6); root.add(d1, d2);
-  const eq = plane(1.9, 0.48, flat("#ffffff", { map: equalTex(), transparent: true, depthWrite: false }), [0, 1.24, 0.25]); eq.layers.set(NOINK); eq.renderOrder = 5; root.add(eq);
+  const eq = plane(0.36, 0.36, flat("#ffffff", { map: equalTex(), transparent: true, depthWrite: false }), [0, 1.25, 0.45]); eq.layers.set(NOINK); eq.renderOrder = 5; root.add(eq);
   const fog = new THREE.Fog("#cfc6b6", 30, 90);
   const fOuv = W("l'ouvrent"), fTrouv = W("trouvent"), fMeme = W("même"), fTr = W("tracteurs", 1);
   return {
     root, fog,
     update: (f, cam) => {
       // les disques sortent des machines et montent dans les mains des mécanos
-      const up1 = smooth((f - (fOuv - 2)) / 14), up2 = smooth((f - (fMeme - 10)) / 12);
-      d1.position.set(lerp(-1.9, -0.78, up1), lerp(0.35, 1.25, up1), lerp(-0.3, 0.3, up1)); d1.rotation.set(0, lerp(1.2, 0.15, up1), lerp(0, 0.1, up1));
-      d2.position.set(lerp(2.1, 0.78, up2), lerp(0.8, 1.25, up2), lerp(-0.6, 0.3, up2)); d2.rotation.set(0, lerp(-1.2, -0.15, up2), lerp(0, -0.1, up2));
+      // 1) chaque mécano sort un disque de sa machine ; 2) sur « même », ils les rapprochent côte à côte au centre
+      const up1 = smooth((f - (fOuv - 2)) / 14), up2 = smooth((f - (fTrouv - 2)) / 12), mid = smooth((f - (fMeme - 10)) / 12);
+      d1.position.set(lerp(lerp(-1.9, -1.45, up1), -0.42, mid), lerp(lerp(0.35, 1.3, up1), 1.25, mid), lerp(lerp(-0.3, 0.2, up1), 0.3, mid));
+      d1.rotation.set(0, lerp(lerp(1.2, 0.4, up1), 0.12, mid), 0.1 * up1);
+      d2.position.set(lerp(lerp(2.1, 1.55, up2), 0.42, mid), lerp(lerp(0.8, 1.3, up2), 1.25, mid), lerp(lerp(-0.6, 0.15, up2), 0.3, mid));
+      d2.rotation.set(0, lerp(lerp(-1.2, -0.4, up2), -0.12, mid), -0.1 * up2);
+      m1.mesh.position.set(lerp(-1.25, -0.88, mid), 0, lerp(0.15, 0.05, mid)); m2.mesh.position.set(lerp(1.3, 0.9, mid), 0, 0.05);
       const eqk = clamp01((f - (fMeme - 2)) / 5);
       eq.visible = eqk > 0; eq.scale.set(eqk, eqk > 0 ? 0.7 + 0.3 * eqk + 0.15 * Math.sin(Math.min(1, eqk) * Math.PI) : 1, 1);
       pose(m1, MECHANIC, { expr: f >= fMeme ? "shock" : f >= fTrouv ? "whistle" : "neutral", blink: blinkAt(f, 21), seed: 21, wave: up1 > 0.1 ? 0.2 : undefined, look: 1 }, cam);
@@ -402,8 +394,8 @@ const tagTex = (key: string, l1: string, l2: string, bg: string, fg: string) => 
   g.strokeStyle = "#141414"; g.lineWidth = 12; g.stroke();
   g.fillStyle = "#f4efe2"; g.beginPath(); g.arc(70, 170, 18, 0, 7); g.fill(); g.stroke();
   g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle";
-  g.font = "900 64px Montserrat, sans-serif"; g.fillText(l1, 290, 110);
-  g.font = "900 96px Montserrat, sans-serif"; g.fillText(l2, 290, 225);
+  const fit = (t: string, px: number, y: number) => { g.font = `900 ${px}px Montserrat, sans-serif`; const w = g.measureText(t).width; if (w > 390) g.font = `900 ${Math.floor((px * 390) / w)}px Montserrat, sans-serif`; g.fillText(t, 290, y); };
+  fit(l1, 64, 110); fit(l2, 96, 225);
 });
 const shelfTex = () => ctx("shelves", 1024, 1024, (g) => {
   const r = rng(17); g.fillStyle = "#c49a6a"; g.fillRect(0, 0, 1024, 1024);
@@ -425,14 +417,14 @@ export const shopSet = (): SetObj => {
   root.add(plane(5.5, 3.2, toon("#ffffff", { map: shelfTex() }), [1.6, 1.85, -2.48]));
   root.add(box(14, 0.12, 8, toon("#efe6d2"), [0, 4, 0]));
   // rail des disques avec étiquettes
-  root.add(cyl(0.03, 0.03, 3.2, toon("#5d6472"), [-2.4, 2.75, 0], [0, 0, Math.PI / 2]));
+  root.add(cyl(0.03, 0.03, 2.6, toon("#5d6472"), [-2.25, 2.75, 0], [0, 0, Math.PI / 2]));
   const discs = [clutchDisc(), clutchDisc()], tags: THREE.Mesh[] = [], strings: THREE.Mesh[] = [];
   const tagMats = [toon("#ffffff", { map: tagTex("tr", "TRACTEUR", "10 LIRES", "#f4efe2", "#2f6a3a"), side: THREE.DoubleSide }),
     toon("#ffffff", { map: tagTex("fe", "FERRARI", "1 000 LIRES", "#ffd21f", "#b01a18"), side: THREE.DoubleSide })];
   discs.forEach((d, i) => {
     d.scale.setScalar(2.4); root.add(d);
     const s = cyl(0.008, 0.008, 1, toon("#2a2a2a"), [0, 0, 0]); root.add(s); strings.push(s);
-    const t = plane(1.1, 0.73, tagMats[i], [0, 0, 0]); root.add(t); tags.push(t);
+    const t = plane(0.9, 0.6, tagMats[i], [0, 0, 0]); root.add(t); tags.push(t);
   });
   const badgeF = plane(0.22, 0.29, ferrariBadge(), [0, 0, 0]); root.add(badgeF);
   // comptoir, ampoule, quincaillier, client
@@ -445,20 +437,20 @@ export const shopSet = (): SetObj => {
     plane(0.36, 0.24, toon("#ffffff", { map: tagTex("b100", "AMPOULE", "100 €", "#ff4a3a", "#ffffff"), side: THREE.DoubleSide }), [1.36, 1.25, -0.28])];
   btag.forEach((t) => root.add(t));
   const keeper = card(root, 1.15, 1.8, [1.95, 0, -1.4]);
-  const client = card(root, 1.1, 1.78, [0.15, 0, 0.35]);
+  const client = card(root, 1.1, 1.78, [0.35, 0, 0.25]);
   const fog = new THREE.Fog("#e8dcc0", 30, 90);
   const fChez = W("chez"), fCent = W("cent", 0), fPay = W("payer"), fCent2 = W("cent", 1), fAmp = W("ampoule"), fVaut = W("vaut");
   return {
     root, fog,
     update: (f, cam) => {
       discs.forEach((d, i) => {
-        const x = -3.15 + i * 1.5, sw = 0.12 * Math.sin((f - (i ? fChez : 700)) / 7) * Math.exp(-Math.max(0, f - (i ? fChez : 700)) / 40) * (f > (i ? fChez : 700) ? 1 : 0);
+        const x = -2.75 + i * 1.0, sw = 0.12 * Math.sin((f - (i ? fChez : 700)) / 7) * Math.exp(-Math.max(0, f - (i ? fChez : 700)) / 40) * (f > (i ? fChez : 700) ? 1 : 0);
         const big = i === 1 ? 1 + 0.35 * smooth((f - (fCent - 3)) / 5) : 1;
         const hang = 2.75, len = 0.55;
         const px = x + Math.sin(sw) * len, py = hang - Math.cos(sw) * len;
         strings[i].position.set((x + px) / 2, (hang + py) / 2, 0); strings[i].scale.set(1, len, 1); strings[i].rotation.z = sw;
         d.position.set(px, py - 0.34, 0); d.rotation.set(0, 0.25 - i * 0.5, sw);
-        tags[i].position.set(px + 0.05, py - 1.08 - 0.15 * (big - 1), 0.05); tags[i].scale.setScalar(big); tags[i].rotation.set(0, 0.1 - i * 0.2, sw * 1.5);
+        tags[i].position.set(px + 0.05, py - 1.0 - 0.3 * (big - 1), 0.05 + 0.1 * i); tags[i].scale.setScalar(big); tags[i].rotation.set(0, 0.1 - i * 0.2, sw * 1.5);
         if (i === 1) { badgeF.position.set(px + 0.42 * big, py - 0.22, 0.08); badgeF.rotation.set(0, -0.1, sw); }
       });
       const flip = f >= fCent2 - 1;
@@ -507,15 +499,16 @@ export const factorySet = (): SetObj => {
   root.add(box(DX - DW / 2 + 15, H, 1, bm, [(-15 + DX - DW / 2) / 2, H / 2, -0.5]));
   root.add(box(15 - DX - DW / 2, H, 1, bmS, [(15 + DX + DW / 2) / 2, H / 2, -0.5]));
   root.add(box(DW, H - DH, 1, bmS, [DX, DH + (H - DH) / 2, -0.5]));
-  root.add(box(30, H, 20, toon("#a8543e"), [0, H / 2, -11]));
+  const vol = toon("#a8543e"), xl = DX - DW / 2, xr = DX + DW / 2;
+  root.add(box(xl + 15, H, 20, vol, [(-15 + xl) / 2, H / 2, -11]), box(15 - xr, H, 20, vol, [(15 + xr) / 2, H / 2, -11]), box(DW, H, 13.8, vol, [DX, H / 2, -14.1]));
   root.add(box(30.6, 0.5, 1.4, toon("#e8dcc4"), [0, H + 0.25, -0.5]));
-  root.add(plane(17, 1.5, toon("#ffffff", { map: textTex("autolambo", ["AUTOMOBILI LAMBORGHINI"], { w: 2048, h: 180, bg: "#16131a", fg: L_GOLD, border: L_GOLD, size: 0.56 }) }), [-1, 7.5, 0.03]));
-  root.add(plane(1.6, 0.8, toon("#ffffff", { map: textTex("1963", ["1963"], { w: 512, h: 256, bg: "#f4efe2", fg: "#16131a", border: "#16131a", size: 0.6 }) }), [DX - 3.6, 2.4, 0.03]));
+  root.add(plane(9, 2.64, toon("#ffffff", { map: textTex("autolambo2", ["AUTOMOBILI", "LAMBORGHINI"], { w: 1024, h: 300, bg: "#16131a", fg: L_GOLD, border: L_GOLD, size: 0.34 }) }), [0.6, 7.15, 0.03]));
+  root.add(plane(1.6, 0.8, toon("#ffffff", { map: textTex("1963", ["1963"], { w: 512, h: 256, bg: "#f4efe2", fg: "#16131a", border: "#16131a", size: 0.6 }) }), [DX - 3.4, 2.0, 0.03]));
   for (let i = 0; i < 4; i++) root.add(plane(1.6, 1.4, toon("#2a3550"), [-13 + i * 2.3, 2.4, 0.02]));
   // intérieur sombre du garage + la supercar
-  root.add(box(DW, 0.05, 7, toon("#3a3640"), [DX, 0.02, -3.5]));
-  root.add(box(0.2, DH, 7, toon("#2a2630"), [DX - DW / 2 + 0.1, DH / 2, -3.5]), box(0.2, DH, 7, toon("#2a2630"), [DX + DW / 2 - 0.1, DH / 2, -3.5]));
-  root.add(box(DW, 0.2, 7, toon("#2a2630"), [DX, DH, -3.5]), box(DW, DH, 0.2, toon("#211e26"), [DX, DH / 2, -7]));
+  root.add(box(DW, 0.05, 7, flat("#2a2630"), [DX, 0.02, -3.5]));
+  root.add(box(0.2, DH, 7, flat("#1c1a22"), [DX - DW / 2 + 0.1, DH / 2, -3.5]), box(0.2, DH, 7, flat("#1c1a22"), [DX + DW / 2 - 0.1, DH / 2, -3.5]));
+  root.add(box(DW, 0.2, 7, flat("#18161d"), [DX, DH, -3.5]), box(DW, DH, 0.2, flat("#141219"), [DX, DH / 2, -7]));
   const door = plane(DW, DH, toon("#ffffff", { map: rep(slatsTex(), 1, 3) }), [DX, DH / 2, 0.02]); root.add(door);
   const miura = buildMiura(); miura.root.position.set(DX, 0, -3.2); miura.root.rotation.y = -Math.PI / 2; root.add(miura.root);
   // la peinture du taureau + échafaudage + peintre
@@ -525,8 +518,8 @@ export const factorySet = (): SetObj => {
   root.add(box(4.5, 0.12, 1.0, toon("#c98a4a"), [PX + 1.2, 2.3, 0.7]));
   for (const sx of [-1, 1]) for (const sz of [0.3, 1.1]) root.add(cyl(0.05, 0.05, 2.3, toon("#7d848e"), [PX + 1.2 + sx * 2.1, 1.15, sz]));
   root.add(cyl(0.03, 0.03, 4.4, toon("#7d848e"), [PX + 1.2, 2.9, 1.15], [0, 0, Math.PI / 2]));
-  const painter = card(root, 1.1, 1.8, [PX + 2.25, 2.36, 0.7]);
-  root.add(cyl(0.16, 0.14, 0.3, toon("#e2b23c"), [PX + 3.0, 2.51, 0.5]));
+  const painter = card(root, 1.1, 1.8, [PX + 1.45, 2.36, 0.75]);
+  root.add(cyl(0.16, 0.14, 0.3, toon("#e2b23c"), [PX + 2.3, 2.51, 0.5]));
   // ciel : étoiles + constellation du Taureau (vers le zénith, côté façade)
   const stars = plane(900, 900, new THREE.MeshBasicMaterial({ map: starsTex(), transparent: true, depthWrite: false, fog: false }), [0, 500, -300], [Math.PI / 2.6, 0, 0]);
   const taurus = plane(260, 260, new THREE.MeshBasicMaterial({ map: taurusTex(), transparent: true, depthWrite: false, fog: false, color: new THREE.Color("#ffffff").multiplyScalar(1.6) }), [-6, 420, -150], [Math.PI / 2.4, 0, 0]);

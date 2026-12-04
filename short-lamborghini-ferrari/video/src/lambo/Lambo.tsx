@@ -112,8 +112,8 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
   const a = W("team", 0), b = W("team", 1);
   if (f < a - 2) return null;
   const pop = (s: number) => { const t = Math.max(0, Math.min(1, (f - s + 2) / 6)); return t <= 0 ? 0 : 1 + 0.25 * Math.sin(t * Math.PI) * (1 - t) + 0 * t; };
-  const lab = (txt: string, col: string) => (
-    <div style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 46, color: col, textAlign: "center", lineHeight: 1.0, marginTop: 8,
+  const lab = (txt: string, col: string, size = 46) => (
+    <div style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: size, color: col, textAlign: "center", lineHeight: 1.0, marginTop: 8,
       textShadow: "0 0 0 #000, 3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 0 6px 0 #000" }}>{txt}</div>
   );
   const pa = pop(a), pb = pop(b);
@@ -125,7 +125,7 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
       <div style={{ alignSelf: "center", marginTop: -120, opacity: pb > 0 ? 1 : 0, fontFamily: "Montserrat", fontWeight: 900, fontSize: 58, color: "#fff",
         textShadow: "3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 0 6px 0 #000" }}>OU</div>
       <div style={{ transform: `scale(${pb})`, opacity: pb > 0 ? 1 : 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <Shield kind="L" w={250} />{lab("TEAM", "#ffffff")}{lab("LAMBORGHINI", "#e2b23c")}
+        <Shield kind="L" w={250} />{lab("TEAM", "#ffffff")}{lab("LAMBORGHINI", "#e2b23c", 38)}
       </div>
     </AbsoluteFill>
   );

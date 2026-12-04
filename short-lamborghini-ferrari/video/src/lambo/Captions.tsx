@@ -12,6 +12,8 @@ export const CAPS: Cap[] = (() => {
     const w = WD[i];
     let t = w.w, j = i;
     if (SHORT(w.w) && i + 1 < WD.length && (w.w + " " + WD[i + 1].w).length <= 13 && WD[i + 1].s - w.e < 0.25) { t = w.w + " " + WD[i + 1].w; j = i + 1; }
+    // espace insécable fine avant ? ! : ; » (le signe ne passe jamais seul à la ligne)
+    t = t.replace(/ ([?!:;»])/g, "\u202F$1").replace(/« /g, "«\u202F");
     out.push({ t, a: Math.max(0, Math.round(w.s * FPS) - 1), b: 0 });
     i = j;
   }
@@ -32,7 +34,7 @@ export const Captions: React.FC = () => {
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1350 * k, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>
         <div style={{ maxWidth: 560 * k, textAlign: "center", fontFamily: "Montserrat", fontWeight: 800, fontSize: 74 * k, lineHeight: 1.05,
-          color: "#ffffff", textShadow: sh.join(","), letterSpacing: 0 }}>{c.t}</div>
+          color: "#ffffff", textShadow: sh.join(","), letterSpacing: 0, whiteSpace: "nowrap" }}>{c.t}</div>
       </div>
     </AbsoluteFill>
   );
