@@ -7,3 +7,5 @@ video/public/*.wav
 audio/stems/
 audio/*.wav
 renders/*_rendu.mp4
+voice/essais_voix/
+voice/essais_naturels/
