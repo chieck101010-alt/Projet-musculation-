@@ -280,6 +280,7 @@ export const standSet = (mode: StandMode): SetObj => {
   const bigM = plane(4.4, 2.2, toon("#ffffff", { map: imgTex("bigm_sign", () => signBoard("bigm0", (c) => bigMSign(c, 0), 1024, 512)), transparent: true }), [0, 0, 0]);
   (bigM.material as THREE.MeshToonMaterial).alphaTest = 0.3;
   const bigMG = new THREE.Group(); bigMG.add(bigM); bigM.position.y = 1.1; stand.add(bigMG);
+  for (const x of [-1.5, 1.5]) bigMG.add(cyl(0.05, 0.05, 0.55, toon("#3a3f4a"), [x, -0.2, -0.03]));
   const ropes = [cyl(0.015, 0.015, 1, toon("#c9a46a"), [0, 0, 0]), cyl(0.015, 0.015, 1, toon("#c9a46a"), [0, 0, 0])]; ropes.forEach((r) => stand.add(r));
   const closed = plane(0.7, 0.42, toon("#ffffff", { map: textTex("ferme", ["FERMÉ"], { w: 512, h: 300, bg: CREAM, fg: KETCHUP, border: LOGO_INK, size: 0.5 }), side: THREE.DoubleSide }), [0, 0, 0]);
   const open = plane(0.7, 0.42, toon("#ffffff", { map: textTex("ouvert", ["OUVERT"], { w: 512, h: 300, bg: "#2f9a6a", fg: CREAM, border: LOGO_INK, size: 0.42 }), side: THREE.DoubleSide }), [0, 0, 0]);
@@ -341,7 +342,7 @@ export const standSet = (mode: StandMode): SetObj => {
       const hoist = smooth((f - (fLeur3 + 4)) / (fM - fLeur3 - 4));
       bigMG.visible = era61;
       const settle = f >= fM ? 0.04 * Math.sin(((f - fM) / 8) * Math.PI) * Math.max(0, 1 - (f - fM) / 16) : 0;
-      bigMG.position.set(0, lerp(0.15, 3.62, hoist) - settle, AP - 0.62 + lerp(1.9, 0, hoist));
+      bigMG.position.set(0, lerp(0.15, 4.05, hoist) - settle, AP - 0.62 + lerp(1.9, 0, hoist));
       bigMG.rotation.set(lerp(-0.35, 0, hoist), 0, 0.05 * Math.sin(f * 0.25) * (1 - hoist));
       const roofOn = era61 && f < fM + 30 && f < fBref;
       roofW.forEach((c, i) => {
@@ -407,7 +408,7 @@ export const standSet = (mode: StandMode): SetObj => {
         const shocked = f >= FLASH_AT - 1;
         dp = { ...dp, expr: shocked ? (f >= fFerm - 2 ? "sad" : "shock") : "smile", facing: 1 }; mp = { ...mp, expr: shocked ? (f >= fFerm - 2 ? "pained" : "shock") : "smile", facing: -1 };
       } else { // la nuit : assis sur la marche, puis face caméra
-        dPos = [-0.6, 0, 4.7]; mPos = [0.6, 0, 4.75];
+        dPos = [-0.4, 0, 4.7]; mPos = [0.42, 0, 4.75];
         const face = f >= fEtToi - 1;
         dp = { ...dp, mode: face ? "stand" : "sit", expr: face ? (f >= fSigne - 2 ? "wink" : "neutral") : "sad", pen: face ? 0 : undefined };
         mp = { ...mp, mode: face ? "stand" : "sit", expr: face ? "sad" : "sad", look: face ? 0 : 1 };
@@ -771,12 +772,12 @@ export const bigmSet = (): SetObj => {
 // =====================================================================================================
 export const citySet = (): SetObj => {
   const root = new THREE.Group();
-  const skyM = sky(root, { top: "#02040c", mid: "#0a1230", hor: "#2a2a58", low: "#0a0c18", glow: "#2a3a7a", sun: [200, -30], sunCol: "#000000", sunSize: 0.9999 });
-  makeLights(root, { sun: sunVec(60, 40), sunCol: "#7a8aff", sunI: 0.7, skyCol: "#2a3a7a", gndCol: "#0a0a14", hemiI: 0.6, amb: 0.1 });
-  root.add(mesh(new THREE.PlaneGeometry(3000, 3000), toon("#1a1d28"), [0, -0.02, 0], [-Math.PI / 2, 0, 0]));
+  const skyM = sky(root, { top: "#0a1236", mid: "#1c2a66", hor: "#5a4c8e", low: "#141a30", glow: "#4a5aa8", sun: [200, -30], sunCol: "#000000", sunSize: 0.9999 });
+  makeLights(root, { sun: sunVec(60, 40), sunCol: "#8a9aff", sunI: 1.1, skyCol: "#4a5aa8", gndCol: "#1a1a2a", hemiI: 1.0, amb: 0.25 });
+  root.add(mesh(new THREE.PlaneGeometry(3000, 3000), toon("#2a3042"), [0, -0.02, 0], [-Math.PI / 2, 0, 0]));
   const r = rng(77), BL = 26, N = 8;
-  const winT = ctx("citywin", 256, 512, (g) => { g.fillStyle = "#20263a"; g.fillRect(0, 0, 256, 512); const rr2 = rng(4); for (let y = 16; y < 512; y += 40) for (let x = 16; x < 256; x += 40) { g.fillStyle = rr2() < 0.45 ? "#ffd890" : "#141a2a"; g.fillRect(x, y, 22, 24); } });
-  const roadM = toon("#2a2e3a");
+  const winT = ctx("citywin", 256, 512, (g) => { g.fillStyle = "#3a4468"; g.fillRect(0, 0, 256, 512); const rr2 = rng(4); for (let y = 16; y < 512; y += 40) for (let x = 16; x < 256; x += 40) { g.fillStyle = rr2() < 0.55 ? "#ffd890" : "#1e2640"; g.fillRect(x, y, 22, 24); } });
+  const roadM = toon("#3a3f52");
   for (let i = -N; i <= N; i++) { root.add(mesh(new THREE.PlaneGeometry(2 * N * BL + BL, 6), roadM, [0, 0, i * BL + BL / 2], [-Math.PI / 2, 0, 0])); root.add(mesh(new THREE.PlaneGeometry(6, 2 * N * BL + BL), roadM, [i * BL + BL / 2, 0.001, 0], [-Math.PI / 2, 0, 0])); }
   const bldM = [toon("#ffffff", { map: rep(winT, 2, 2) }), toon("#ffffff", { map: rep(winT, 3, 3) })];
   const bldG: THREE.BufferGeometry[][] = [[], []];
@@ -797,7 +798,7 @@ export const citySet = (): SetObj => {
     }
   }
   bldG.forEach((gs, i) => root.add(new THREE.Mesh(mergeGeometries(gs), bldM[i])));
-  const fog = new THREE.Fog("#0a1030", 120, 900);
+  const fog = new THREE.Fog("#2a3266", 150, 900);
   const fWave = W("aujourd'hui") + 6, fEnd = W("45") + 8;
   const maxD = Math.max(...signs.map((s) => s.d));
   return {

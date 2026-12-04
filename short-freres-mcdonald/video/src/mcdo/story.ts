@@ -96,8 +96,8 @@ export const SEGS: Seg[] = [
     { f: B.s7, p: [1.42, 1.52, 1.3], l: [1.42, 1.28, -1.2], roll: 3, e: L } ] },
   // 7. « Mais pourquoi ils perdent leur nom ? » : points d'interrogation
   { a: B.s7, b: B.s7b, set: "office", grade: "office", keys: [
-    { f: B.s7, p: [1.45, 1.72, 0.5], l: [1.42, 1.72, -1.7], fov: 44, roll: -3 },
-    { f: B.s7b, p: [1.45, 1.72, 0.3], l: [1.42, 1.74, -1.7], roll: -4, e: L } ] },
+    { f: B.s7, p: [1.45, 1.62, 1.5], l: [1.42, 1.5, -1.7], fov: 44, roll: -3 },
+    { f: B.s7b, p: [1.45, 1.62, 1.15], l: [1.42, 1.52, -1.7], roll: -4, e: L } ] },
   // 7b. le contrat : la ligne « NOM : McDONALD'S » s'allume et glisse vers Kroc, qui sourit
   { a: B.s7b, b: B.s8, set: "office", grade: "office", keys: [
     { f: B.s7b, p: [0.62, 1.5, -0.05], l: [0.5, 0.84, -0.64], fov: 40, roll: 2 },
@@ -146,8 +146,8 @@ export const SEGS: Seg[] = [
     { f: B.s13, p: [0.9, 1.55, 9.0], l: [0.0, 2.3, 4.0], roll: -2.5, e: L } ] },
   // 13. face caméra : « Et toi, tu aurais signé ? » Dick tend le stylo ; tampon VÉRIFIÉ
   { a: B.s13, b: TOTAL, set: "standNight", grade: "night", keys: [
-    { f: B.s13, p: [0.05, 1.48, 7.5], l: [0.0, 1.5, 4.6], fov: 42, roll: 0 },
-    { f: TOTAL, p: [0.05, 1.5, 7.0], l: [0.0, 1.52, 4.6], fov: 41, roll: 0, e: L } ] },
+    { f: B.s13, p: [0.05, 1.45, 8.1], l: [0.0, 1.45, 4.6], fov: 42, roll: 0 },
+    { f: TOTAL, p: [0.05, 1.47, 7.6], l: [0.0, 1.47, 4.6], fov: 41, roll: 0, e: L } ] },
 ];
 
 export const segAt = (f: number) => SEGS.find((s) => f >= s.a && f < s.b) ?? SEGS[SEGS.length - 1];
