@@ -1,4 +1,4 @@
-// Re-rend seulement des plages d'images et les remonte dans out/lambo_video.mp4 (un seul bundle).
+// Re-rend seulement des plages d'images et les remonte dans out/mcdo_video.mp4 (un seul bundle).
 // usage : node scripts/patch.mjs '[[330,349],[405,421]]'
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
@@ -9,7 +9,7 @@ const ranges = JSON.parse(process.argv[2]);
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const chromiumOptions = { gl: "swangle" };
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "Lambo", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: "McDo", browserExecutable, chromiumOptions });
 fs.mkdirSync("out/patch", { recursive: true });
 const pieces = [];
 for (const [a, b] of ranges) {
@@ -20,7 +20,7 @@ for (const [a, b] of ranges) {
   console.log("plage", a, b, "ok");
 }
 // montage : original découpé + morceaux re-rendus, dans l'ordre
-const inputs = ["-i", "out/lambo_video_base.mp4"], parts = [];
+const inputs = ["-i", "out/mcdo_video_base.mp4"], parts = [];
 let cur = 0, fc = "";
 pieces.forEach(([a, b, out], i) => {
   inputs.push("-i", out);
@@ -30,6 +30,6 @@ pieces.forEach(([a, b, out], i) => {
 });
 fc += `[0:v]trim=start_frame=${cur},setpts=PTS-STARTPTS[tail];`; parts.push("[tail]");
 fc += `${parts.join("")}concat=n=${parts.length}:v=1:a=0[v]`;
-if (!fs.existsSync("out/lambo_video_base.mp4")) fs.renameSync("out/lambo_video.mp4", "out/lambo_video_base.mp4");
-execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", fc, "-map", "[v]", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuvj420p", "out/lambo_video.mp4"], { stdio: "inherit" });
+if (!fs.existsSync("out/mcdo_video_base.mp4")) fs.renameSync("out/mcdo_video.mp4", "out/mcdo_video_base.mp4");
+execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", fc, "-map", "[v]", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuvj420p", "out/mcdo_video.mp4"], { stdio: "inherit" });
 console.log("montage ok");

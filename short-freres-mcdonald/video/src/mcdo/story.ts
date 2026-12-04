@@ -126,9 +126,9 @@ export const SEGS: Seg[] = [
   { a: B.s11, b: B.s12, set: "standDusk", grade: "golden", fadeIn: 6, keys: [
     { f: B.s11 - 6, p: [0.4, 1.35, 8.4], l: [1.5, 3.4, 31], fov: 48, roll: 2 },
     { f: 1372, p: [0.45, 1.4, 8.8], l: [1.5, 3.6, 31], roll: 2.5, e: L },
-    { f: 1402, p: [7.6, 1.7, 7.8], l: [-0.6, 1.7, 5.8], fov: 46, roll: -2 },
-    { f: 1424, p: [7.2, 1.7, 7.9], l: [-0.6, 1.7, 5.8], roll: -2.5, e: L },
-    { f: 1446, p: [2.6, 1.5, 9.8], l: [0.3, 1.7, 4.4], fov: 46, roll: 3 },
+    { f: 1402, p: [1.0, 5.0, 4.6], l: [0.5, 0.6, 16], fov: 50, roll: -2 },
+    { f: W("fermer") - 4, p: [0.95, 4.85, 5.1], l: [0.5, 0.6, 16], roll: -2.5, e: L },
+    { f: W("fermer") - 3, p: [2.7, 1.5, 10.0], l: [0.3, 1.7, 4.4], fov: 46, roll: 3 },
     { f: B.s12, p: [2.5, 1.5, 9.4], l: [0.3, 1.75, 4.4], roll: 3.5, e: L } ] },
   // 12. rafale de nuit : la ville s'allume d'arches en vague
   { a: B.s12, b: B.s12b, set: "city", grade: "night", keys: [

@@ -438,8 +438,9 @@ export const standSet = (mode: StandMode): SetObj => {
         const base = qSpot(i);
         let pos: V3 = base, mode: Pose["mode"] = "stand", vis = f >= 140 && !(night) && !(f >= 449 && f < fIls + 60 && false);
         if (f >= fBref && dusk) {
-          const leave = fOuvre + 26 + i * 6, k = clamp01((f - leave) / 46);
-          pos = [lerp(base[0], 0.6 + (i - 4) * 0.7, k), 0, lerp(base[2], 26 + (i % 3), k)];
+          // dès que le McDonald's d'en face s'allume, chaque client part vers lui en s'écartant de l'axe central (les caméras y sont)
+          const leave = FLASH_AT + 2 + Math.round(i * 2.5), k = clamp01((f - leave) / 50), side = i % 2 ? 1 : -1;
+          pos = [lerp(base[0], side * (1.8 + Math.floor(i / 2) * 0.7), k), 0, lerp(base[2], 26 + (i % 3), k)];
           mode = k > 0 && k < 1 ? "stroll" : "stand";
           vis = k < 1;
         }
