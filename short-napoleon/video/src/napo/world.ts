@@ -1,18 +1,19 @@
 // Fabrique des décors par identifiant de segment.
 import * as THREE from "three";
 import { SetId, Seg, camOf, kickAt } from "./story";
-import { standSet, officeSet, phoneSet, bigmSet, citySet, SetObj } from "./sets";
+import { toiseSet, helenaSet, channelSet, londonSet, bivouacSet, gardeSet, regleSet, tempSet, SetObj } from "./sets";
 import { NOINK } from "./ink";
 
 const make = (id: SetId): SetObj => {
   switch (id) {
-    case "stand": return standSet("day");
-    case "standDusk": return standSet("dusk");
-    case "standNight": return standSet("night");
-    case "office": return officeSet();
-    case "phone": return phoneSet();
-    case "bigm": return bigmSet();
-    case "city": return citySet();
+    case "toise": return toiseSet();
+    case "helena": return helenaSet();
+    case "channel": return channelSet();
+    case "london": return londonSet();
+    case "bivouac": return bivouacSet();
+    case "garde": return gardeSet();
+    case "regle": return regleSet();
+    case "temp": return tempSet();
   }
 };
 

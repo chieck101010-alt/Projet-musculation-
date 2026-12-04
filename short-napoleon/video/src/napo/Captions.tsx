@@ -5,9 +5,23 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { WD, FPS } from "./story";
 
 type Cap = { t: string; a: number; b: number };
-const SHORT = (w: string) => w.replace(/[^\p{L}\d']/gu, "").length <= 3 && !/[.,:;?!]$/.test(w);
+const SHORT = (w: string) => w.replace(/[^\p{L}\d']/gu, "").length <= 3 && !/[.,:;?!]$/.test(w) && !/\d,\d/.test(w);
+/** nombres dits en toutes lettres -> affichés en chiffres (la voix les lit, l'écran les montre) */
+const MERGE: [string[], string][] = [[["deux", "virgule", "sept"], "2,7"], [["deux", "virgule", "cinquante-quatre."], "2,54."],
+  [["un", "mètre", "cinquante-sept !"], "1,57 m !"], [["un", "mètre", "soixante-neuf."], "1,69 m."], [["comme « trente"], "comme « 30"]];
+const ONE: Record<string, string> = { "cinq": "5", "deux": "2", "pieds,": "pieds,", "1821,": "1821," };
+const WDX = (() => {
+  const out: { w: string; s: number; e: number }[] = [];
+  for (let i = 0; i < WD.length; i++) {
+    const m = MERGE.find(([seq]) => seq.every((x, k) => WD[i + k]?.w.toLowerCase() === x));
+    if (m) { out.push({ w: m[1], s: WD[i].s, e: WD[i + m[0].length - 1].e }); i += m[0].length - 1; continue; }
+    out.push({ ...WD[i], w: ONE[WD[i].w.toLowerCase()] ?? WD[i].w });
+  }
+  return out;
+})();
 export const CAPS: Cap[] = (() => {
   const out: Cap[] = [];
+  const WD = WDX;
   for (let i = 0; i < WD.length; i++) {
     const w = WD[i];
     let t = w.w, j = i;
@@ -17,7 +31,7 @@ export const CAPS: Cap[] = (() => {
     out.push({ t, a: Math.max(0, Math.round(w.s * FPS) - 1), b: 0 });
     i = j;
   }
-  for (let k = 0; k < out.length; k++) out[k].b = k + 1 < out.length ? out[k + 1].a : Math.round(WD[WD.length - 1].e * FPS) + 6;
+  for (let k = 0; k < out.length; k++) out[k].b = k + 1 < out.length ? out[k + 1].a : Math.round(WDX[WDX.length - 1].e * FPS) + 6;
   return out;
 })();
 

@@ -25,10 +25,10 @@ const chalkText = (g: G, t: string, x: number, y: number, px: number, align: Can
   g.restore();
 };
 
-/** toise en ardoise (1,3 m x 2,3 m, 400 px/m), graduée de 1,00 à 2,20 m, cadre en bois */
-export const TOISE = { w: 1.3, h: 2.3, px: 400 };
+/** toise en ardoise (1,6 m x 2,3 m, 400 px/m), graduée de 1,00 à 2,20 m, cadre en bois */
+export const TOISE = { w: 1.6, h: 2.3, px: 400 };
 export const toiseBoard = (g: G) => {
-  const W = 520, H = 920, y = (m: number) => H - m * TOISE.px;
+  const W = TOISE.w * TOISE.px, H = TOISE.h * TOISE.px, y = (m: number) => H - m * TOISE.px;
   g.fillStyle = "#26302c"; g.fillRect(0, 0, W, H);
   const r = R(5);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(255,255,255,${0.02 + 0.04 * r()})`; g.fillRect(r() * W, r() * H, 2 + 30 * r(), 1 + 3 * r()); } // traces d'effacement
@@ -41,14 +41,18 @@ export const toiseBoard = (g: G) => {
   g.lineWidth = 22; g.strokeStyle = "#7a4e2c"; g.strokeRect(11, 11, W - 22, H - 22);
   g.lineWidth = 5; g.strokeStyle = INK2; g.strokeRect(2.5, 2.5, W - 5, H - 5); g.strokeRect(22, 22, W - 44, H - 44);
 };
-/** trait de craie + étiquette (1024 x 128) : la ligne occupe [0, 0.78] de la largeur, le texte le reste */
-export const chalkMark = (g: G, label: string, col = CHALK) => {
-  g.clearRect(0, 0, 1024, 128);
-  const r = R(label.length * 13);
+/** trait de craie sur toute la largeur de la toise + étiquette alignée à droite, au-dessus (ou au-dessous) du trait.
+ *  Canevas 1024 x 256 = 1,6 m x 0,4 m ; le trait est à y = MARK_Y */
+export const MARK_Y = 200;
+export const chalkMark = (g: G, label: string, col = CHALK, below = false) => {
+  g.clearRect(0, 0, 1024, 256);
+  const y0 = below ? 56 : MARK_Y, r = R(label.length * 13 + (below ? 5 : 0));
   g.strokeStyle = col; g.lineCap = "round";
-  for (let k = 0; k < 3; k++) { g.lineWidth = 9 - k * 2; g.globalAlpha = 0.55 + 0.15 * k; g.beginPath(); g.moveTo(8, 64 + (r() - 0.5) * 4); for (let x = 8; x < 790; x += 40) g.lineTo(x, 64 + (r() - 0.5) * 5); g.stroke(); }
-  g.globalAlpha = 1; g.font = "900 76px Montserrat, sans-serif"; g.textAlign = "left"; g.textBaseline = "middle";
-  g.lineWidth = 10; g.strokeStyle = "rgba(20,24,22,0.9)"; g.strokeText(label, 812, 66); g.fillStyle = col; g.fillText(label, 812, 66);
+  for (let k = 0; k < 3; k++) { g.lineWidth = 10 - k * 2.5; g.globalAlpha = 0.55 + 0.15 * k; g.beginPath(); g.moveTo(10, y0 + (r() - 0.5) * 4); for (let x = 10; x < 1016; x += 36) g.lineTo(x, y0 + (r() - 0.5) * 5); g.stroke(); }
+  g.globalAlpha = 1; if (!label) return;
+  g.font = "900 104px Montserrat, sans-serif"; g.textAlign = "right"; g.textBaseline = "middle";
+  const ty = below ? y0 + 78 : y0 - 72;
+  g.lineWidth = 14; g.strokeStyle = "rgba(20,24,22,0.95)"; g.lineJoin = "round"; g.strokeText(label, 1004, ty); g.fillStyle = col; g.fillText(label, 1004, ty);
 };
 
 /** papier peint Empire : vert profond, treillis doré, abeilles (motif répété) */
@@ -71,7 +75,7 @@ export const registerPage = (g: G) => {
   g.strokeStyle = "rgba(120,90,60,0.35)"; g.lineWidth = 2; for (let y = 150; y < 580; y += 46) { g.beginPath(); g.moveTo(40, y); g.lineTo(800, y); g.stroke(); }
   g.strokeStyle = "rgba(180,60,50,0.5)"; g.beginPath(); g.moveTo(90, 0); g.lineTo(90, 600); g.stroke();
   g.fillStyle = "#3a2618"; g.textAlign = "left"; g.textBaseline = "alphabetic";
-  g.font = "italic 700 40px Georgia, 'DejaVu Serif', serif"; g.fillText("Longwood, Sainte-Hélène — 1821", 110, 80);
+  g.font = "italic 700 40px Georgia, 'DejaVu Serif', serif"; g.fillText("Sainte-Hélène, mai 1821", 110, 80);
   g.font = "italic 400 30px Georgia, 'DejaVu Serif', serif";
   g.fillText("Procès-verbal. L'Empereur Napoléon.", 110, 186);
   g.fillText("Taille :", 110, 278);
@@ -79,10 +83,10 @@ export const registerPage = (g: G) => {
   for (const [y, w] of [[324, 600], [370, 520], [416, 640], [462, 380]]) { g.beginPath(); g.moveTo(110, y); for (let x = 110; x < 110 + w; x += 18) g.lineTo(x, y + Math.sin(x * 0.3) * 3); g.stroke(); }
   g.lineWidth = 10; g.strokeStyle = "rgba(90,60,30,0.35)"; g.strokeRect(5, 5, 830, 590);
 };
-/** écriture à la plume (texte seul, fond transparent), 640 x 120 */
+/** écriture à la plume (texte seul, fond transparent), 1024 x 128 */
 export const quillText = (g: G, t: string) => {
-  g.clearRect(0, 0, 640, 120);
-  g.fillStyle = "#24160e"; g.font = "italic 700 76px Georgia, 'DejaVu Serif', serif"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(t, 6, 64);
+  g.clearRect(0, 0, 1024, 128);
+  g.fillStyle = "#24160e"; g.font = "italic 700 80px Georgia, 'DejaVu Serif', serif"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(t, 8, 66);
 };
 
 /** estampe de 1803 dans notre style : un roi géant tient un Napoléon minuscule dans sa paume et l'observe à la longue-vue.
@@ -92,27 +96,38 @@ export const print1803 = (g: G) => {
   g.fillStyle = "#efe2c2"; g.fillRect(0, 0, W, H);
   const r = R(33);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(140,100,50,${0.02 + 0.05 * r()})`; g.fillRect(r() * W, r() * H, 1 + 3 * r(), 1 + 3 * r()); }
-  g.strokeStyle = "rgba(90,70,40,0.5)"; g.lineWidth = 4; g.strokeRect(60, 60, W - 120, H - 230); // cuvette
+  g.strokeStyle = "rgba(90,70,40,0.5)"; g.lineWidth = 4; g.strokeRect(60, 60, W - 120, H - 250); // cuvette
   // fond : rideau et salle du trône, hachures
-  g.save(); g.beginPath(); g.rect(64, 64, W - 128, H - 238); g.clip();
-  g.fillStyle = "#d8c49a"; g.fillRect(64, 64, W - 128, H - 238);
+  g.save(); g.beginPath(); g.rect(64, 64, W - 128, H - 258); g.clip();
+  g.fillStyle = "#d8c49a"; g.fillRect(64, 64, W - 128, H - 258);
   g.strokeStyle = "rgba(90,60,30,0.28)"; g.lineWidth = 2; for (let x = -H; x < W; x += 14) { g.beginPath(); g.moveTo(x, 64); g.lineTo(x + H, H); g.stroke(); }
   g.fillStyle = "#a83a3a"; g.beginPath(); g.moveTo(64, 64); g.lineTo(330, 64); g.quadraticCurveTo(250, 500, 64, 760); g.closePath(); g.fill();
   g.strokeStyle = "rgba(40,10,10,0.4)"; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(90 + i * 40, 64); g.quadraticCurveTo(70 + i * 30, 380, 64, 600 - i * 50); g.stroke(); }
-  // le roi géant (buste, dessiné au Pen à grande échelle)
-  g.save(); g.translate(150, 140); g.scale(1.55, 1.55);
-  drawChar(new Pen(g), KING, { expr: "grin", seed: 9, item: ["spyglass", 0.05], look: 1 });
+  // le roi géant (buste), tourné vers la droite
+  g.save(); g.translate(-60, 150); g.scale(1.65, 1.65);
+  drawChar(new Pen(g), KING, { expr: "grin", seed: 9, look: 1, facing: 1 });
   g.restore();
-  // la paume ouverte et Napoléon minuscule dessus
+  // son bras droit (manche rouge, parement doré) jusqu'à la paume ouverte, à droite
+  g.lineCap = "round"; g.strokeStyle = INK; g.lineWidth = 92; g.beginPath(); g.moveTo(560, 860); g.quadraticCurveTo(650, 940, 740, 918); g.stroke();
+  g.strokeStyle = "#c8282e"; g.lineWidth = 76; g.stroke();
+  g.strokeStyle = INK; g.lineWidth = 58; g.beginPath(); g.moveTo(712, 922); g.lineTo(742, 916); g.stroke(); g.strokeStyle = "#e8c45a"; g.lineWidth = 44; g.stroke();
   g.fillStyle = "#fbefe0"; g.strokeStyle = INK; g.lineWidth = 9;
-  g.beginPath(); g.ellipse(520, 1015, 150, 46, -0.05, 0, Math.PI * 2); g.fill(); g.stroke();
-  for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(420 + i * 62, 980 - Math.abs(i - 1.5) * 8, 26, 50, -0.2 + i * 0.1, 0, Math.PI * 2); g.fill(); g.stroke(); }
-  g.save(); g.translate(470, 828); g.scale(0.19, 0.19); drawChar(new Pen(g), NAPO, { expr: "furious", seed: 4, tuck: true }); g.restore();
+  g.beginPath(); g.ellipse(835, 905, 120, 40, -0.06, 0, Math.PI * 2); g.fill(); g.stroke();
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(918 - i * 8, 872 + i * 16, 42, 15, -0.5 + i * 0.12, 0, Math.PI * 2); g.fill(); g.stroke(); }
+  g.beginPath(); g.ellipse(760, 862, 18, 42, 0.5, 0, Math.PI * 2); g.fill(); g.stroke();
+  // Napoléon minuscule, debout dans la paume, furieux
+  g.save(); g.translate(845 - 0.3 * 300, 896 - 0.3 * 975); g.scale(0.3, 0.3); drawChar(new Pen(g), NAPO, { expr: "furious", seed: 4, tuck: true, fume: 0.8, t: 7 }); g.restore();
+  // la longue-vue du roi, de l'œil vers Napoléon
+  const tube = (x0: number, y0: number, x1: number, y1: number, w: number, col: string) => {
+    g.strokeStyle = INK; g.lineWidth = w + 12; g.lineCap = "butt"; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
+  tube(500, 512, 600, 576, 46, "#c9a24a"); tube(596, 573, 690, 634, 34, "#e0bf6a"); tube(686, 631, 744, 669, 24, "#c9a24a");
+  g.fillStyle = "#fff6d0"; g.beginPath(); g.ellipse(747, 671, 10, 14, -0.6, 0, Math.PI * 2); g.fill();
   g.restore();
   // titre gravé
   g.fillStyle = "#2a1c10"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.font = "italic 700 44px Georgia, 'DejaVu Serif', serif"; g.fillText("The KING of BROBDINGNAG, and GULLIVER.", W / 2, H - 120);
-  g.font = "italic 400 28px Georgia, 'DejaVu Serif', serif"; g.fillText("London — 1803", W / 2, H - 72);
+  g.font = "italic 700 40px Georgia, 'DejaVu Serif', serif"; g.fillText("The KING of BROBDINGNAG,", W / 2, H - 132); g.fillText("and GULLIVER.", W / 2, H - 84);
+  g.font = "italic 400 28px Georgia, 'DejaVu Serif', serif"; g.fillText("London — 1803", W / 2, H - 40);
 };
 
 /** portrait de Napoléon (tableau) : fond brun, buste en redingote, 600 x 800 */
@@ -172,7 +187,7 @@ export const dicoPage = (g: G) => {
 export const shopSign = (g: G) => {
   g.fillStyle = "#1f3a2a"; g.fillRect(0, 0, 1024, 256);
   g.lineWidth = 14; g.strokeStyle = GOLD; g.strokeRect(14, 14, 996, 228);
-  g.fillStyle = GOLD; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "italic 700 92px Georgia, 'DejaVu Serif', serif"; g.fillText("Prints & Caricatures", 512, 132);
+  g.fillStyle = GOLD; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "italic 700 78px Georgia, 'DejaVu Serif', serif"; g.fillText("Prints & Caricatures", 512, 132);
 };
 /** petite estampe d'étalage (caricature quelconque, sans texte lisible), 300 x 380 */
 export const smallPrint = (g: G, seed: number) => {
