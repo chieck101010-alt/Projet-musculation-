@@ -1,6 +1,6 @@
 # Publication TikTok — « Les frères McDonald »
 
-**Texte d'accroche sur la vidéo (couverture)** : Ils ont perdu le droit d'utiliser leur propre nom 😳
+**Couverture** : `cover_tiktok.png` (1080×1920). Texte : « Ils ont perdu le droit d’utiliser leur propre nom ». Le texte est placé dans la zone visible de la grille du profil.
 
 **Description** :
 Tu savais, toi, que les frères McDonald n'avaient plus le droit d'utiliser leur propre nom ? 🍔
