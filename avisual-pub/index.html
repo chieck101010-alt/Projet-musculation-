@@ -22,18 +22,17 @@
       <div id="signature" data-composition-id="signature" data-composition-src="compositions/signature.html" data-start="21" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="28" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
 
-      <!-- voix off V2 : Seed TTS 3.0 (Scenario), voix française « Nicolas », version dynamique, 11 phrases calées sur les actions -->
-      <audio id="voix-accroche" class="clip" src="assets/audio/voix/v2-dynamique/accroche.wav" data-start="0.2" data-duration="1.82" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-repond" class="clip" src="assets/audio/voix/v2-dynamique/repond.wav" data-start="2.96" data-duration="2.38" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-publie" class="clip" src="assets/audio/voix/v2-dynamique/publie.wav" data-start="6.41" data-duration="1.36" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-decu" class="clip" src="assets/audio/voix/v2-dynamique/decu.wav" data-start="9.46" data-duration="0.89" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-prepare" class="clip" src="assets/audio/voix/v2-dynamique/prepare.wav" data-start="11.06" data-duration="1.4" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-envoie" class="clip" src="assets/audio/voix/v2-dynamique/envoie.wav" data-start="12.51" data-duration="1.96" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-choix" class="clip" src="assets/audio/voix/v2-dynamique/choix.wav" data-start="15.11" data-duration="1.89" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-regle" class="clip" src="assets/audio/voix/v2-dynamique/regle.wav" data-start="17.26" data-duration="2.42" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-quartiers" class="clip" src="assets/audio/voix/v2-dynamique/quartiers.wav" data-start="21.01" data-duration="1.74" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-avisual" class="clip" src="assets/audio/voix/v2-dynamique/avisual.wav" data-start="23.01" data-duration="0.64" data-track-index="3" data-volume="1"></audio>
-      <audio id="voix-cta" class="clip" src="assets/audio/voix/v2-dynamique/cta.wav" data-start="23.71" data-duration="2.85" data-track-index="3" data-volume="1"></audio>
+      <!-- voix off V2 : ElevenLabs v4, voix « Nolan - Dynamic advertising » (stabilité 0,5, similarité 0,75), 10 phrases calées sur les actions -->
+      <audio id="voix-accroche" class="clip" src="assets/audio/voix/v2-nolan/accroche.wav" data-start="0.2" data-duration="2.36" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-repond" class="clip" src="assets/audio/voix/v2-nolan/repond.wav" data-start="2.93" data-duration="2.67" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-publie" class="clip" src="assets/audio/voix/v2-nolan/publie.wav" data-start="6.38" data-duration="1.42" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-decu" class="clip" src="assets/audio/voix/v2-nolan/decu.wav" data-start="9.44" data-duration="0.88" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-envoie" class="clip" src="assets/audio/voix/v2-nolan/envoie.wav" data-start="11.04" data-duration="3.27" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-choix" class="clip" src="assets/audio/voix/v2-nolan/choix.wav" data-start="14.83" data-duration="2.4" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-regle" class="clip" src="assets/audio/voix/v2-nolan/regle.wav" data-start="17.63" data-duration="2.77" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-quartiers" class="clip" src="assets/audio/voix/v2-nolan/quartiers.wav" data-start="20.98" data-duration="2.08" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-avisual" class="clip" src="assets/audio/voix/v2-nolan/avisual.wav" data-start="22.98" data-duration="0.72" data-track-index="3" data-volume="1"></audio>
+      <audio id="voix-cta" class="clip" src="assets/audio/voix/v2-nolan/cta.wav" data-start="23.63" data-duration="2.88" data-track-index="3" data-volume="1"></audio>
 
       <!-- musique : ElevenLabs Music v2.5 (Scenario), pop acoustique 118 BPM, une mesure répétée (12,2–14,3 s) pour que la fin tombe à 28 s ; gardée basse sous la voix -->
       <audio id="musique" class="clip" src="assets/audio/musique/musique-pub-allongee.wav" data-start="0" data-duration="28" data-track-index="7" data-volume="0.2" data-fade-out="0.4"></audio>
@@ -51,10 +50,10 @@
       <audio id="sfx-carte2" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="10.06" data-duration="0.575" data-track-index="5" data-volume="0.35"></audio>
       <audio id="sfx-sms" class="clip" src="assets/audio/sfx/notification.mp3" data-start="12.78" data-duration="2.456" data-track-index="4" data-volume="0.45"></audio>
       <audio id="sfx-attente" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="13.7" data-duration="0.366" data-track-index="5" data-volume="0.9"></audio>
-      <audio id="sfx-publier" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.3" data-duration="0.72" data-track-index="5" data-volume="0.4"></audio>
-      <audio id="sfx-moi" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="16.08" data-duration="0.366" data-track-index="5" data-volume="0.8"></audio>
-      <audio id="sfx-message" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="16.85" data-duration="0.575" data-track-index="4" data-volume="0.3"></audio>
-      <audio id="sfx-validez" class="clip" src="assets/audio/sfx/pop.mp3" data-start="18.42" data-duration="0.72" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-publier" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.17" data-duration="0.72" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-moi" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="16.38" data-duration="0.366" data-track-index="5" data-volume="0.8"></audio>
+      <audio id="sfx-message" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="17.2" data-duration="0.575" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-validez" class="clip" src="assets/audio/sfx/pop.mp3" data-start="18.72" data-duration="0.72" data-track-index="5" data-volume="0.45"></audio>
       <audio id="sfx-fouet2" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="20.62" data-duration="0.575" data-track-index="4" data-volume="0.4"></audio>
       <audio id="sfx-fouet3" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="21.58" data-duration="0.575" data-track-index="5" data-volume="0.3"></audio>
       <audio id="sfx-fouet4" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="22.28" data-duration="0.575" data-track-index="4" data-volume="0.25"></audio>

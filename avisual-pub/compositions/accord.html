@@ -177,7 +177,7 @@
     </div>
 
     <!-- SMS d'Avisual : le brouillon arrive, deux options -->
-    <div id="acc-sms-stage" class="stage clip" data-start="3.3" data-duration="4.95">
+    <div id="acc-sms-stage" class="stage clip" data-start="3.3" data-duration="5.05">
       <div id="acc-sms-cam">
         <div id="acc-sms">
           <div class="sms-head" id="acc-sms-head">
@@ -195,7 +195,7 @@
     </div>
 
     <!-- Message principal : avis de 1 à 3 étoiles • vous validez la réponse -->
-    <div id="acc-msg-stage" class="stage clip" data-start="7.85" data-duration="3.85">
+    <div id="acc-msg-stage" class="stage clip" data-start="8.2" data-duration="3.5">
       <div id="acc-msg">
         <div id="acc-msg-stars"><svg viewBox="0 0 24 24"><use href="#acc-star" /></svg><svg viewBox="0 0 24 24"><use href="#acc-star" /></svg><svg viewBox="0 0 24 24"><use href="#acc-star" /></svg></div>
         <p id="acc-msg-l1"><span class="w">Avis</span> <span class="w">de</span> <span class="w">1</span> <span class="w">à</span> <span class="w">3</span> <span class="w">étoiles</span></p>
@@ -212,8 +212,11 @@
     // calé sur la voix (Seed TTS « Nicolas ») : « Un client est déçu ? » 9,5 s ; « Avisual prépare une réponse » 10,95 s ;
     // « et vous l'envoie par SMS » 12,5–15,1 s ; « Vous la publiez » 15,4 s ; « ou vous répondez vous-même » 16,1 s ;
     // « De une à trois étoiles, c'est toujours vous qui validez » 17,35–19,9 s
+    // calé sur la voix de Nolan (ElevenLabs v4) : « Un client est déçu ? » 9,46 s ; « Avisual prépare une réponse » 11,1 s ;
+    // « et vous l'envoie par SMS » 12,7–14,3 s ; « Vous la publiez » 15,25 s ; « ou vous répondez vous-même » 16,45 s ;
+    // « De une à trois étoiles, c'est toujours vous qui validez ! » 17,7–20,3 s
     const T = { whip: 0.0, decu: 0.12, in2: 0.85, text2: 1.15, decuOut: 1.62, up2: 1.68, open: 2.15, carry: 3.3, sms: 3.55, status: 4.45,
-                pub: 6.08, moi: 6.85, msg: 7.95, exit: 11.4 };
+                pub: 5.95, moi: 7.15, msg: 8.3, exit: 11.4 };
 
     function build() {
       // --- mesures (police chargée) ---
