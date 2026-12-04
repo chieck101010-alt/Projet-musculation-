@@ -19,7 +19,8 @@ Les chiffres de montage, de caméra, de contours, de sous-titres et de son suive
 | Enzo Ferrari | Tête de haricot, cheveux blancs coiffés en arrière, **lunettes noires**, costume sombre, air hautain |
 | Les mécanos | Combinaisons bleues, une clé à molette |
 | Monde | Campagne italienne d'Émilie-Romagne : champs dorés, cyprès, routes blanches, usine de tracteurs, bureau rouge sombre, nouvelle usine en briques |
-| Voitures | GT rouge générique des années 60 et supercar orange basse générique, **sans aucun logo** ; tracteurs verts génériques |
+| Voitures | GT rouge des années 60 (cabriolet) et supercar orange basse ; tracteurs verts. **Logos redessinés en cartoon** (écusson jaune au cheval cabré, écusson noir et or au taureau), à la demande de l'utilisateur : dessins originaux, pas des copies |
+| Personnages réels | Caricatures d'**Enzo Ferrari** (grand, cheveux blancs plaqués, lunettes noires, grand nez, costume sombre) et de **Ferruccio Lamborghini** (trapu, cheveux noirs plaqués, sourcils épais, costume beige), à la demande de l'utilisateur |
 | Lumière | Jour pour le début, intérieur rouge pour la dispute, **lumière dorée du soir** à partir de 1963 |
 
 ## Plans
@@ -48,10 +49,10 @@ Les chiffres de montage, de caméra, de contours, de sous-titres et de son suive
 
 ## Son
 
-- **Voix** : Will (ElevenLabs, voix de base de la série).
+- **Voix** : Will (ElevenLabs, voix de base de la série), **sans accent italien** à la demande de l'utilisateur : les phrases avec des noms ont été refaites avec les noms écrits « à la française » (Férari, Lamborguini, Férroutchio, Mioura) puis raccordées à la prise d'origine (`voice/raccorder.py`). Les sous-titres gardent l'orthographe correcte.
   - Elle sera accélérée pour tenir environ 3,5 mots/s, comme pour Gimli.
   - Un court essai d'abord sur les noms « Ferruccio », « Lamborghini », « Enzo Ferrari » et « Miura ».
-- **Musique** : « Sneaky Snitch » de Kevin MacLeod (CC BY), un « mystère comique » à 87 BPM avec hautbois, cordes et caisse claire.
+- **Musique** : « Sneaky Snitch » de Kevin MacLeod (CC BY, à créditer dans la description : « Sneaky Snitch » Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution), un « mystère comique » à 87 BPM avec hautbois, cordes et caisse claire.
   - C'est ce que demande la bible : musique continue de 90-100 BPM, notes pincées, à -19 dB sous la voix.
   - Morceau gratuit, déjà accessible.
 - **Bruitages** : environ 6 par 10 s, calés à ±100 ms du mot d'action.

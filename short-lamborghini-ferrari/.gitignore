@@ -1,4 +1,4 @@
-# régénérable : python3 voice/resserrer.py voice/will/will_v4_complet.mp3 voice/will/will_v4_complet_words.json voice/voice.wav voice/words.json --duree_cible 45
+# régénérable (depuis voice/) : python3 raccorder.py && python3 resserrer.py will_fr/voix_raccordee.wav will_fr/voix_raccordee_words.json voice.wav words.json --duree_cible 45
 voice/voice.wav
 video/node_modules
 video/out/

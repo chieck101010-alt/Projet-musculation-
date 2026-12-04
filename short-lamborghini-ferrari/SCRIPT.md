@@ -19,7 +19,7 @@ Style : skill `shorts-anime` (cartoon 3D, comme le planeur de Gimli), chiffres d
 
 Écarté faute de source solide : le lieu exact de la dispute, la phrase « Retourne à tes tracteurs ».
 
-**Prudence** : aucun logo Ferrari ni Lamborghini. Les voitures sont des modèles génériques : une GT rouge des années 60
+**Mise à jour** : à la demande de l'utilisateur, les logos sont finalement montrés, **redessinés en cartoon** (dessins originaux, usage informatif dans une histoire vraie), et Enzo Ferrari / Ferruccio Lamborghini apparaissent en caricatures. Ancienne règle : aucun logo Ferrari ni Lamborghini. Les voitures sont des modèles génériques : une GT rouge des années 60
 et une supercar orange basse, sans écusson. Le taureau est un taureau dessiné, pas l'emblème de la marque.
 
 Sources :
