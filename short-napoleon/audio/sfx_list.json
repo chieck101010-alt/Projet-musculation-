@@ -1,0 +1,18 @@
+[
+{"id": "chalk", "d": 1.0, "p": 0.6, "t": "piece of chalk quickly drawing a straight line on a blackboard, short squeak"},
+{"id": "steam", "d": 1.2, "p": 0.6, "t": "cartoon steam whistle puffing out of an angry character's ears"},
+{"id": "quill", "d": 2.0, "p": 0.6, "t": "quill pen scratching on old parchment paper, someone writing by candlelight"},
+{"id": "sea", "d": 4.0, "p": 0.5, "t": "gentle ocean waves at dusk with distant seagulls calling"},
+{"id": "flutter", "d": 1.5, "p": 0.6, "t": "a single sheet of paper fluttering and flapping in the sea wind"},
+{"id": "crowd_laugh", "d": 2.0, "p": 0.5, "t": "small crowd of 18th century gentlemen laughing heartily in a shop, cartoon"},
+{"id": "campfire", "d": 4.0, "p": 0.5, "t": "crackling campfire at night with crickets, soldiers camp"},
+{"id": "cheer", "d": 1.5, "p": 0.6, "t": "a few soldiers cheering hurrah together warmly, cartoon"},
+{"id": "stomp", "d": 0.8, "p": 0.7, "t": "row of soldiers stamping their boots together on gravel, standing to attention"},
+{"id": "boing", "d": 0.6, "p": 0.7, "t": "cartoon spring boing, comedic bounce"},
+{"id": "ruler_drop", "d": 0.8, "p": 0.7, "t": "long wooden ruler dropping and clattering on a wooden floor"},
+{"id": "beach", "d": 3.0, "p": 0.5, "t": "sunny summer beach ambience, small waves, people relaxing"},
+{"id": "freeze", "d": 1.2, "p": 0.6, "t": "cartoon ice freezing crackle, character instantly turning into an ice block"},
+{"id": "teeth", "d": 1.2, "p": 0.7, "t": "teeth chattering from the cold, shivering cartoon character"},
+{"id": "book", "d": 1.2, "p": 0.6, "t": "heavy old dictionary opening, pages flipping"},
+{"id": "laugh", "d": 1.6, "p": 0.6, "t": "posh english gentleman laughing mockingly, cartoon"}
+]
