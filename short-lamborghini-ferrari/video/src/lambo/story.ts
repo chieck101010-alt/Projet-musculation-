@@ -24,7 +24,7 @@ export type Seg = { a: number; b: number; set: SetId; grade: GradeId; keys: Key[
 
 // ---------- temps clés ----------
 export const FLASH_AT = W("supercar");
-const B = { s2: 29, s3: W("tu", 1) - 1, s3b: W("et", 0) - 1, s4: W("ses") - 1, s5: W("furieux") - 1, s5b: W("enzo") - 1, s6: W("eh") - 1, s7: W("alors") - 1, s8: W("trois") - 1,
+const B = { s2: 29, s3: W("tu", 1) - 1, s3b: W("et", 0) - 1, s4: W("ses") - 1, s5: W("furieux") - 1, s5b: Math.min(W("enzo") - 1, W("furieux") + 31), /* avant que Ferruccio n'arrive dans l'objectif */ s6: W("eh") - 1, s7: W("alors") - 1, s8: W("trois") - 1,
   s9: W("le", 2) - 1, s10: W("venait") + 2, s11: W("cauchemar") + 10, s12: W("et", 3) - 1 };
 export const BOUNDS = B;
 

@@ -205,7 +205,7 @@ export const countrySet = (gold: boolean): SetObj => {
       } else {
         strawC.forEach((c) => (c.mesh.visible = false));
         // tracteur de Ferruccio (plan 9) dans le champ, Ferruccio souriant au volant
-        myTractor.root.visible = f < fOv; myTractor.root.position.set(62 + (f - 1176) * 0.05, 0, -14); myTractor.root.rotation.y = 0; myTractor.spin(f * 0.02);
+        myTractor.root.visible = f < fOv + 2; /* jusqu'à la fin du plan 9 (B.s10 = venait + 2) */ myTractor.root.position.set(62 + (f - 1176) * 0.05, 0, -14); myTractor.root.rotation.y = 0; myTractor.spin(f * 0.02);
         ferrSeat.mesh.visible = myTractor.root.visible;
         if (ferrSeat.mesh.visible) {
           const sp = myTractor.seat.clone().applyEuler(myTractor.root.rotation).add(myTractor.root.position);
