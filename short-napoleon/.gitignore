@@ -1,0 +1,9 @@
+# essais des voix de la bibliothèque non retenues (seule la voix Paul K est gardée)
+voice/essais/[1-7]_*
+voice/voice.wav
+video/node_modules
+video/out/
+video/.remotion/
+video/public/*.wav
+audio/stems/
+audio/*.wav
