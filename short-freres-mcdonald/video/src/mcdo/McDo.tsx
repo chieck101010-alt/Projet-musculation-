@@ -137,7 +137,7 @@ export const McDo: React.FC = () => {
   const f = useCurrentFrame();
   const ok = useFonts();
   const imgs = useImages();
-  const audio = (getInputProps() as { audio?: boolean }).audio;
+  const { audio, clean } = getInputProps() as { audio?: boolean; clean?: boolean };
   if (!ok || !imgs) return null;
   const d = f - FLASH_AT;
   const flash = d >= 0 && d < 15 ? (d < 6 ? (d + 1) / 6 : 1 - (d - 5) / 10) : 0;
@@ -145,11 +145,13 @@ export const McDo: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#0b1233" }}>
       {layersAt(f).map((l) => <SegView key={l.seg.a} seg={l.seg} alpha={l.alpha} />)}
-      <YearTag f={f} />
-      <Counter f={f} />
-      <Verified f={f} />
-      {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: Math.min(1, flash) }} />}
-      <Captions />
+      {clean ? null : <>
+        <YearTag f={f} />
+        <Counter f={f} />
+        <Verified f={f} />
+        {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: Math.min(1, flash) }} />}
+        <Captions />
+      </>}
       {audio ? <Audio src={staticFile("mix.wav")} /> : null}
     </AbsoluteFill>
   );

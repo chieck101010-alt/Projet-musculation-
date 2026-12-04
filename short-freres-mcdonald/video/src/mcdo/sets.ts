@@ -326,6 +326,7 @@ export const standSet = (mode: StandMode): SetObj => {
       const era61 = f >= fLeur3 - 4; // le Big M (1961) : plus de lettres, le panneau
       const hook = f < 140;
       // ---- lettres (tombent une à une dans l'accroche) ----
+      rack.visible = !era61; // le châssis des lettres disparaît avec elles (sinon il barre le panneau)
       letters.forEach((L, i) => {
         L.g.visible = !era61;
         const t = f - letterFall(i);
@@ -490,7 +491,7 @@ const CITIES: [number, number][] = [[-117.3, 34.1], [-118.2, 34.05], [-122.4, 37
   [-87.6, 41.9], [-87.9, 42.05], [-88.0, 43.0], [-86.2, 39.8], [-84.5, 39.1], [-83.0, 40.0], [-83.0, 42.3], [-81.7, 41.5], [-80.0, 40.4], [-90.0, 35.1], [-86.8, 36.2],
   [-86.8, 33.5], [-84.4, 33.7], [-90.1, 29.95], [-81.4, 28.5], [-80.2, 25.8], [-80.8, 35.2], [-77.4, 37.5], [-77.0, 38.9], [-76.6, 39.3], [-75.2, 39.95], [-74.0, 40.7],
   [-73.2, 41.2], [-71.1, 42.35], [-71.4, 41.8], [-73.8, 42.65], [-78.9, 42.9], [-82.5, 27.9]];
-const usMap = () => ctx("usmap", MAPW, MAPH, (g) => {
+export const usMap = () => ctx("usmap", MAPW, MAPH, (g) => {
   g.fillStyle = "#efe2c0"; g.fillRect(0, 0, MAPW, MAPH);
   const r = rng(3); for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(140,110,60,${0.05 + 0.06 * r()})`; g.fillRect(r() * MAPW, r() * MAPH, 3 + 6 * r(), 3 + 6 * r()); }
   g.fillStyle = "#a8d8e8"; g.fillRect(0, 0, MAPW, MAPH);
@@ -565,8 +566,8 @@ export const officeSet = (): SetObj => {
   root.add(box(0.15, 3.3, 7.2, up, [-3.05, 1.65, 0]), box(0.18, 1.2, 7.2, pan, [-2.98, 0.6, 0]));
   root.add(box(0.15, 3.3, 7.2, up, [3.05, 1.65, 0]), box(0.18, 1.2, 7.2, pan, [2.98, 0.6, 0]));
   root.add(plane(1.5, 1.85, flat("#ffffff", { map: windowView() }), [-0.4, 2.05, -2.96]));
-  photoFrame(root, "photo_freres", () => textTex("phf", ["FRÈRES"], { bg: "#d8c8a8", fg: "#5a4a3a" }), 0.95, 0.72, [-2.95, 2.1, -1.2], [0, Math.PI / 2, 0]);
-  photoFrame(root, "photo_kroc", () => textTex("phk", ["KROC"], { bg: "#d8c8a8", fg: "#5a4a3a" }), 0.6, 0.78, [2.95, 2.05, -1.7], [0, -Math.PI / 2, 0]);
+  photoFrame(root, "photo_freres", () => textTex("phf", ["FRÈRES"], { bg: "#d8c8a8", fg: "#5a4a3a" }), 0.95, 0.72, [1.95, 2.32, -2.95], [0, 0, 0]); // au mur du fond, derrière les frères (1961)
+  photoFrame(root, "photo_kroc", () => textTex("phk", ["KROC"], { bg: "#d8c8a8", fg: "#5a4a3a" }), 0.6, 0.78, [-1.8, 2.15, -2.95], [0, 0, 0]); // au mur du fond, à côté de la fenêtre, derrière Kroc
   const cal = plane(0.5, 0.65, toon("#ffffff", { map: calTex("1955") }), [2.95, 2.0, 0.2], [0, -Math.PI / 2, 0]); root.add(cal);
   const cal61 = calTex("1961");
   // table de la carte
