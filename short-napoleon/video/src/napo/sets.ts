@@ -241,7 +241,7 @@ export const toiseSet = (): SetObj => {
 // =====================================================================================================
 const PAGE_W = 0.42, PAGE_H = 0.3;
 /** la page du registre avec « 5 pieds 2 pouces » déjà écrit (pour la feuille qui vole) */
-const registerFull = () => ctx("regFull", 840, 600, (g) => { A.registerPage(g); g.drawImage(ctx("quill", 1024, 128, (q) => A.quillText(q, "5 pieds 2 pouces")).image as HTMLCanvasElement, 222, 266 - 64); });
+const registerFull = () => ctx("regFull", 840, 600, (g) => { g.drawImage(imgTex("register", () => ctx("register", 840, 600, A.registerPage)).image as CanvasImageSource, 0, 0, 840, 600); g.drawImage(ctx("quill", 1024, 128, (q) => A.quillText(q, "5 pieds 2 pouces")).image as HTMLCanvasElement, 222, 266 - 64); });
 export const helenaSet = (): SetObj => {
   const root = new THREE.Group();
   const skyM = sky(root, { top: "#161c4c", mid: "#4a3f86", hor: "#f09a6a", low: "#2a2a5a", glow: "#ffa060", sun: [262, 4], sunCol: "#ffd8a8", sunSize: 0.9992 });
