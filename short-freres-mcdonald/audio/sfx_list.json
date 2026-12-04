@@ -1,0 +1,20 @@
+[
+ {"id": "creak",     "d": 1.0, "p": 0.6, "t": "old metal rooftop sign creaking and groaning as it starts to tip over"},
+ {"id": "letters",   "d": 1.6, "p": 0.6, "t": "big metal sign letters falling off a roof one after another, clanging and crashing on pavement, cartoon"},
+ {"id": "sizzle",    "d": 2.0, "p": 0.6, "t": "burger patties sizzling on a hot flat grill in a diner kitchen"},
+ {"id": "conveyor",  "d": 2.0, "p": 0.5, "t": "cartoon assembly line clanking rhythmically, busy fast food kitchen"},
+ {"id": "car_arrive","d": 3.0, "p": 0.6, "t": "1950s american car driving up and braking to a stop, V8 engine rumble, gentle tire squeal"},
+ {"id": "car_door",  "d": 1.0, "p": 0.6, "t": "vintage car door opening then slamming shut"},
+ {"id": "tada",      "d": 1.0, "p": 0.6, "t": "short cartoon brass fanfare ta-da"},
+ {"id": "mixers",    "d": 2.5, "p": 0.6, "t": "several milkshake mixers whirring and buzzing together, electric motors spinning in metal cups"},
+ {"id": "eyes_pop",  "d": 0.7, "p": 0.6, "t": "cartoon eyes popping out, springy boing"},
+ {"id": "moneybag",  "d": 0.8, "p": 0.6, "t": "heavy sack of coins dropped on a wooden desk, thud and coin jingle"},
+ {"id": "typing",    "d": 1.2, "p": 0.6, "t": "fast typing on a smartphone touchscreen keyboard, soft clicks"},
+ {"id": "phone_err", "d": 0.8, "p": 0.6, "t": "smartphone error buzz, short double vibration"},
+ {"id": "hoist",     "d": 2.5, "p": 0.6, "t": "heavy wooden sign hoisted up with ropes, creaking pulley and rope strain"},
+ {"id": "neon",      "d": 2.0, "p": 0.6, "t": "neon sign flickering on with electric buzz and crackle"},
+ {"id": "rise",      "d": 1.8, "p": 0.5, "t": "building rapidly rising out of the ground, rumbling whoosh ending in a bright ding, cartoon"},
+ {"id": "bigflash",  "d": 2.2, "p": 0.5, "t": "huge bright lights switching on with a powerful electric clunk and a heavenly choir shimmer"},
+ {"id": "wind",      "d": 2.5, "p": 0.6, "t": "lonely evening wind gust with a tumbleweed rolling by"},
+ {"id": "shimmer",   "d": 2.5, "p": 0.5, "t": "magical sparkling shimmer, lights turning on one after another, rising chimes"}
+]
