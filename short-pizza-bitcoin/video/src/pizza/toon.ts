@@ -28,6 +28,9 @@ export type Outfit = {
   /** Tour Eiffel : gilet de costume sous la veste (trois-pièces), œillet à la boutonnière, pèlerine du sergent de ville,
    *  numéro de détenu sur la poitrine */
   waist?: string; flower?: string; cape?: string; number?: string;
+  /** Pizza bitcoin : lunettes rectangulaires, barbe de trois jours, sweat à capuche (capuche autour du cou + cordons),
+   *  casque audio autour du cou, chaussette/chaussure dépareillée (pied droit), tablier du vendeur */
+  rect?: boolean; stubble?: string; hood?: string; phones?: string; boots2?: string; apron?: string;
 };
 type P2 = [number, number];
 
@@ -550,7 +553,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
 export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["brush", number] | ["pen", number] | ["quill", number] | ["ruler", number] | ["chalk", number] | ["spyglass", number]
-  | ["notes", number] | ["case", number] | ["envelope", number];
+  | ["notes", number] | ["case", number] | ["envelope", number]
+  | ["slice", number] | ["camera", number] | ["card", number] | ["phone", number] | ["box", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -569,12 +573,14 @@ export type FrontOpts = {
   /** Lambo : bras droit tendu, index pointé (0 = coude plié, 1 = bras tendu) */
   point?: number;
   /** Gimli: both hands hold an object in front of the chest */
-  hold?: "calc" | "sheet" | "box" | "grip" | null;
+  hold?: "calc" | "sheet" | "box" | "grip" | "pizza" | null;
   /** Napoléon : main droite glissée dans le gilet */
   tuck?: boolean;
   /** Tour Eiffel : main droite tendue, paume ouverte (le pot-de-vin) 0..1 ; poches retournées (bras écartés) ;
    *  index sur la bouche (« chut ») ; sifflet à la bouche ; les deux mains plaquent le chapeau sur le visage (0..1) */
   palm?: number; pockets?: boolean; shush?: boolean; whistle?: boolean; hide?: number;
+  /** Pizza : téléphone collé à l'oreille (main droite) ; carte bancaire dans la main gauche */
+  call?: boolean; cardL?: boolean;
   /** Gimli: drawn last, in the head's frame (sunglasses, sweat) */
   after?: (p: Pen, k: { cx: number; hc: number; W: number; u: number; HH: number }) => void;
 };
@@ -586,7 +592,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1, thumb = false, hold = null, after, point, tuck = false, palm, pockets = false, shush = false, whistle = false, hide = 0 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, thumb = false, hold = null, after, point, tuck = false, palm, pockets = false, shush = false, whistle = false, hide = 0, call = false, cardL = false } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -603,7 +609,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     for (const side of [-1, 1]) {
       const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
       p.stroke(curve(h, k, f), legW, legCol);
-      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
+      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, side > 0 && o.boots2 ? o.boots2 : footCol);
     }
   } else if (mode === "fall") {
     const legs: [P2, P2, P2][] = [
@@ -627,7 +633,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u - up;
       const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16), (hipY + fy) / 2 - up * 0.08];
       p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
-      footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
+      footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, side > 0 && o.boots2 ? o.boots2 : footCol);
     }
   }
   // ---- upper body: rotates about the hips (tilt + a small weight-shift sway on every step) ----
@@ -650,7 +656,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  const gesture = pockets || hide > 0 || !!hold || palm !== undefined || shush || whistle || !!prop || wave !== undefined || point !== undefined || thumb;
+  const gesture = pockets || hide > 0 || !!hold || palm !== undefined || shush || whistle || call || !!prop || wave !== undefined || point !== undefined || thumb;
   if (mode === "sit" && !gesture) for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else if (pockets) { // poches retournées : bras écartés, mains ouvertes vers le haut (haussement d'épaules)
@@ -674,6 +680,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (shush || whistle) { // index (ou sifflet) sur la bouche
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 8 * u, S[1] + 0.38 * HH], [300 + 7 * u * facing + 3 * u, hc + 0.27 * HH]], front: true });
+    } else if (call) { // téléphone à l'oreille : la main monte au bord droit du visage
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.15 * T.a + 12 * u, S[1] + 0.3 * HH], [300 + 0.47 * W, hc + 0.12 * HH]], front: true });
     } else if (palm !== undefined) { // bras tendu vers l'avant-bas, paume ouverte
       const S = sh(1), k = clamp(palm, 0, 1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 8 * u + 6 * u * k, S[1] + 0.42 * HH - 0.1 * HH * k], [tcx + 1.2 * T.a + 18 * u + 22 * u * k, S[1] + 0.46 * HH - 0.08 * HH * k]], front: false });
@@ -745,7 +754,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         for (let i = 0; i < 4; i++) { const y = chin + 0.12 * HH + i * 0.17 * HH; p.dot(tcx, y, 2.4 * u, INK); p.dot(tcx, y, 1.7 * u, "#e8c45a"); }
         for (const s2 of [-1, 1]) p.stroke([[tcx + s2 * 0.36 * T.a, y0], [tcx + s2 * 0.3 * T.a, y1], [tcx + s2 * 0.44 * T.a, torsoBot + 0.1 * HH]], 2.6 * u, mix(o.jacket, INK, 0.45));
       }
-      for (let i = 0; i < (o.tie || o.vest ? 0 : 4); i++) {
+      if (o.apron) { // tablier du vendeur (bavette + poche)
+        p.poly([[tcx - 0.62 * T.a, chin + 0.22 * HH], [tcx + 0.62 * T.a, chin + 0.22 * HH], [tcx + 0.8 * T.a, torsoBot + 0.1 * HH], [tcx - 0.8 * T.a, torsoBot + 0.1 * HH]], o.apron, 1.8 * u);
+        p.poly([[tcx - 0.3 * T.a, torsoBot - 0.42 * HH], [tcx + 0.3 * T.a, torsoBot - 0.42 * HH], [tcx + 0.3 * T.a, torsoBot - 0.24 * HH], [tcx - 0.3 * T.a, torsoBot - 0.24 * HH]], shade(o.apron, 0.85), 1.4 * u);
+        for (const s2 of [-1, 1]) p.stroke([[tcx + s2 * 0.6 * T.a, chin + 0.22 * HH], [tcx + s2 * 0.5 * T.a, chin - 0.02 * HH]], 2 * u, shade(o.apron, 0.8));
+      }
+      if (o.hood) for (const s2 of [-1, 1]) { // cordons du sweat
+        p.stroke([[tcx + s2 * 7 * u, chin + 0.08 * HH], [tcx + s2 * 8 * u, chin + 0.42 * HH]], 2 * u, "#f2efe6");
+        p.dot(tcx + s2 * 8 * u, chin + 0.43 * HH, 2.6 * u, "#f2efe6");
+      }
+      for (let i = 0; i < (o.tie || o.vest || o.hood || o.apron ? 0 : 4); i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
@@ -768,6 +786,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
+    if (o.hood) { // capuche retombée autour du cou
+      const hb: P2[] = []; for (let i = 0; i <= 24; i++) { const t = Math.PI * (i / 24); hb.push([tcx - 0.62 * T.a * Math.cos(t), chin + 0.04 * HH + 0.2 * HH * Math.sin(t) - 0.02 * HH]); }
+      for (let i = 0; i <= 24; i++) { const t = Math.PI * (1 - i / 24); hb.push([tcx - 0.42 * T.a * Math.cos(t), chin + 0.02 * HH + 0.08 * HH * Math.sin(t)]); }
+      p.gradFill(hb, o.hood, mul(o.hood, SH_CLOTH), light); p.poly(hb, null, ow * 0.8);
+    }
     if (o.cravat) { p.ell(tcx, chin + 0.02 * HH, 13 * u, 7 * u, o.cravat, 1.8 * u); p.poly([[tcx - 5 * u, chin + 0.04 * HH], [tcx + 5 * u, chin + 0.04 * HH], [tcx + 3 * u, chin + 0.16 * HH], [tcx - 3 * u, chin + 0.16 * HH]], o.cravat, 1.6 * u); }
     if (o.epaulettes) for (const s2 of [-1, 1]) {
       const ex = tcx + s2 * 0.8 * T.a, ey = chin + 0.1 * HH;
@@ -786,6 +809,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       g.fillStyle = "#b8282a"; g.font = `900 ${Math.round(0.15 * HH)}px Montserrat, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText("MULTI", cxh, y0 + 0.3 * h1); g.fillText("MIXER", cxh, y0 + 0.56 * h1);
       p.stroke([[cxh - w2 + 14 * u, y0 + 0.82 * h1], [cxh + w2 - 14 * u, y0 + 0.82 * h1]], 2.4 * u, "#8a5a2a");
+    } else if (hold === "pizza") { // deux boîtes de pizza empilées (sans logo), un filet de vapeur
+      const w2 = 0.78 * W, h1 = 0.17 * HH, y0 = ly - 0.42 * HH;
+      for (let b = 0; b < 2; b++) {
+        const yb = y0 + b * (h1 + 2 * u), dx = (b ? -5 : 4) * u;
+        p.poly([[cxh - w2 + dx, yb], [cxh + w2 + dx, yb], [cxh + w2 + dx, yb + h1], [cxh - w2 + dx, yb + h1]], "#f4efe4", 4.5 * u);
+        p.poly([[cxh - w2 + dx, yb], [cxh - w2 + 14 * u + dx, yb - 10 * u], [cxh + w2 + 14 * u + dx, yb - 10 * u], [cxh + w2 + dx, yb]], b ? "#d8d0c0" : "#fbf8f0", 3.5 * u);
+        p.poly([[cxh + w2 + dx, yb], [cxh + w2 + 14 * u + dx, yb - 10 * u], [cxh + w2 + 14 * u + dx, yb + h1 - 10 * u], [cxh + w2 + dx, yb + h1]], "#cfc6b4", 3.5 * u);
+        p.band([[cxh - w2 + dx + 4 * u, yb + h1 * 0.5], [cxh + w2 + dx - 4 * u, yb + h1 * 0.5]], "#d6342c", 0.06 * HH, 0.6 * u);
+      }
+      for (let i = 0; i < 2; i++) p.stroke(curve([cxh - 18 * u + i * 30 * u, y0 - 14 * u], [cxh - 28 * u + i * 30 * u, y0 - 34 * u], [cxh - 14 * u + i * 30 * u, y0 - 56 * u], 8), 2.6 * u, "#ffffff");
     } else if (hold === "calc") {
       const w2 = 0.62 * W, h1 = 0.95 * HH, y0 = ly - 0.62 * HH;
       p.poly(rrect(cxh - w2, y0, cxh + w2, y0 + h1, 9 * u), "#ffb02e", 5 * u);
@@ -866,6 +899,25 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly(Rh([[hx - 22 * u, hy + 8 * u], [hx + 22 * u, hy + 8 * u], [hx + 22 * u, hy - 22 * u], [hx - 22 * u, hy - 22 * u]]), "#e0b97a", 2.2 * u);
         p.stroke(Rh([[hx - 22 * u, hy - 22 * u], [hx, hy - 6 * u], [hx + 22 * u, hy - 22 * u]]), 1.8 * u, "#8a6a3a");
         p.poly(Rh([[hx - 6 * u, hy - 24 * u], [hx + 8 * u, hy - 24 * u], [hx + 8 * u, hy - 30 * u], [hx - 6 * u, hy - 30 * u]]), "#9fd49a", 1.2 * u);
+      } else if (prop[0] === "slice") { // part de pizza tenue pointe en l'air, le fromage qui file
+        const tip: P2 = [hx + 4 * u, hy - 62 * u];
+        p.poly(Rh([[hx - 22 * u, hy - 2 * u], [hx + 24 * u, hy - 4 * u], tip]), "#ffc94a", 2.6 * u);
+        p.band(Rh([[hx - 24 * u, hy], [hx + 26 * u, hy - 2 * u]]), "#d88a3a", 9 * u, 2 * u, "round");
+        for (const [dx, dy] of [[-6, -20], [8, -30], [0, -44]]) p.ell(...Rh([[hx + dx * u, hy + dy * u]])[0], 5.5 * u, 5 * u, "#d6342c", 1.6 * u);
+        const k2 = prop[1]; if (k2 > 0) p.stroke(Rh([[hx - 10 * u, hy - 8 * u], [hx - 16 * u, hy + 20 * u * k2], [hx - 8 * u, hy + 46 * u * k2]]), 3 * u, "#ffd65a");
+      } else if (prop[0] === "camera") { // appareil photo compact (flash en haut)
+        p.poly(Rh([[hx - 26 * u, hy - 30 * u], [hx + 26 * u, hy - 30 * u], [hx + 26 * u, hy + 4 * u], [hx - 26 * u, hy + 4 * u]]), "#3a3d48", 2.6 * u);
+        p.ell(...Rh([[hx + 2 * u, hy - 13 * u]])[0], 12 * u, 12 * u, "#1a1a22", 2.4 * u); p.ell(...Rh([[hx + 2 * u, hy - 13 * u]])[0], 6 * u, 6 * u, "#5a7ab8", 1.4 * u);
+        p.poly(Rh([[hx - 22 * u, hy - 27 * u], [hx - 10 * u, hy - 27 * u], [hx - 10 * u, hy - 21 * u], [hx - 22 * u, hy - 21 * u]]), prop[1] > 0.5 ? "#fffbe0" : "#c8ccd6", 1.2 * u);
+      } else if (prop[0] === "card") { // carte bancaire
+        p.poly(Rh([[hx - 14 * u, hy - 26 * u], [hx + 14 * u, hy - 26 * u], [hx + 14 * u, hy - 2 * u], [hx - 14 * u, hy - 2 * u]]), "#3a7ad8", 2.2 * u);
+        p.poly(Rh([[hx - 9 * u, hy - 20 * u], [hx - 2 * u, hy - 20 * u], [hx - 2 * u, hy - 15 * u], [hx - 9 * u, hy - 15 * u]]), "#e8c45a", 1 * u);
+      } else if (prop[0] === "phone") { // téléphone portable
+        p.poly(Rh([[hx - 9 * u, hy - 34 * u], [hx + 9 * u, hy - 34 * u], [hx + 9 * u, hy + 2 * u], [hx - 9 * u, hy + 2 * u]]), "#2a2c34", 2.2 * u);
+        p.poly(Rh([[hx - 6 * u, hy - 30 * u], [hx + 6 * u, hy - 30 * u], [hx + 6 * u, hy - 12 * u], [hx - 6 * u, hy - 12 * u]]), "#9fd4ff", 1 * u);
+      } else if (prop[0] === "box") { // une boîte de pizza tenue à plat au bout du bras
+        p.poly([[hx - 40 * u, hy - 12 * u], [hx + 40 * u, hy - 12 * u], [hx + 40 * u, hy + 2 * u], [hx - 40 * u, hy + 2 * u]], "#f4efe4", 3 * u);
+        p.band([[hx - 38 * u, hy - 5 * u], [hx + 38 * u, hy - 5 * u]], "#d6342c", 5 * u, 0.6 * u);
       } else if (prop[0] === "brush") {
         p.band(Rh([[hx, hy + 10 * u], [hx, hy - 30 * u]]), "#c98a4a", 4 * u, 1.4 * u, "round");
         p.poly(Rh([[hx - 6 * u, hy - 30 * u], [hx + 6 * u, hy - 30 * u], [hx + 7 * u, hy - 38 * u], [hx - 7 * u, hy - 38 * u]]), "#b9bec6", 1.6 * u);
@@ -902,7 +954,18 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "paper" && o.hat !== "slick";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.brows ?? 1);
-  if (o.glasses) { // lunettes rondes cerclées
+  if (o.stubble) { // barbe de trois jours : pointillé sur la mâchoire
+    const r0 = (k: number) => rnd(seed + 5, k);
+    for (let i = 0; i < 70; i++) { const a = rad(25 + 130 * r0(i)), rr = 0.62 + 0.36 * r0(i + 100);
+      const x = 300 + 7 * u * facing + Math.cos(a) * H.a * rr * 0.92, y = hc + Math.sin(a) * H.b * rr * 0.95;
+      if (y > hc + 0.25 * H.b) p.dot(x, y, 1.25 * u, o.stubble); }
+  }
+  if (o.glasses && o.rect) { // lunettes rectangulaires
+    const fx = 300 + 7 * u * facing;
+    for (const sd of [-1, 1]) p.poly([[fx + sd * 3 * u, hc - 9 * u], [fx + sd * 24 * u, hc - 9 * u], [fx + sd * 23 * u, hc + 5 * u], [fx + sd * 4 * u, hc + 5 * u]], null, 2.6 * u);
+    p.stroke([[fx - 3 * u, hc - 5 * u], [fx + 3 * u, hc - 5 * u]], 2.4 * u);
+    for (const sd of [-1, 1]) p.stroke([[fx + sd * 24 * u, hc - 7 * u], [fx + sd * 34 * u, hc - 8 * u]], 2.2 * u, o.glasses);
+  } else if (o.glasses) { // lunettes rondes cerclées
     const fx = 300 + 7 * u * facing;
     for (const sd of [-1, 1]) p.ell(fx + sd * 13 * u, hc - u, 10.5 * u, 9.5 * u, null, 2.6 * u, 0, 360);
     p.stroke([[fx - 3 * u, hc - 3 * u], [fx + 3 * u, hc - 3 * u]], 2.4 * u);
@@ -912,6 +975,21 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const mx = 300 + 7 * u * facing + 13 * u;
     p.ell(mx, hc, 12 * u, 12 * u, null, 2.8 * u);
     p.stroke(curve([mx + 10 * u, hc + 8 * u], [mx + 24 * u, hc + 40 * u], [mx + 6 * u, chin + 0.2 * HH], 10), 1.4 * u, "#c9a24a");
+  }
+  if (call) { // le bras monte à l'oreille, le téléphone contre la joue
+    const a = arms[arms.length - 1]; p.rot = A ? [rad(A), 300, hipY] : null;
+    p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
+    const [hx, hy] = a.pts[2];
+    p.poly(rotPts([[hx - 8 * u, hy - 30 * u], [hx + 8 * u, hy - 30 * u], [hx + 8 * u, hy + 8 * u], [hx - 8 * u, hy + 8 * u]], rad(-12), hx, hy), "#2a2c34", 2.4 * u);
+    p.dot(hx + 4 * u, hy + 4 * u, 6 * u);
+    p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
+  }
+  if (cardL && arms.length) { // carte bancaire dans la main gauche
+    const [hx, hy] = arms[0].pts[2]; p.rot = A ? [rad(A), 300, hipY] : null;
+    p.poly(rotPts([[hx - 15 * u, hy - 24 * u], [hx + 15 * u, hy - 24 * u], [hx + 15 * u, hy], [hx - 15 * u, hy]], rad(14), hx, hy), "#3a7ad8", 2.2 * u);
+    p.poly(rotPts([[hx - 10 * u, hy - 18 * u], [hx - 3 * u, hy - 18 * u], [hx - 3 * u, hy - 13 * u], [hx - 10 * u, hy - 13 * u]], rad(14), hx, hy), "#e8c45a", 1 * u);
+    p.dot(hx, hy, 5.5 * u);
+    p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
   }
   if (shush || whistle) { // bras devant le visage : index levé ou sifflet
     const a = arms[arms.length - 1]; p.rot = A ? [rad(A), 300, hipY] : null;
@@ -928,6 +1006,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.band([[300 - wd + 2 * u, yc + 0.05 * ht], [300 + wd - 2 * u, yc + 0.05 * ht]], shade(col, 0.6), 0.12 * ht, 0.8 * u);
     p.ell(300, yc + 0.2 * ht, wd * 1.3, 0.1 * ht, col, ow * 0.8);
     for (const a of arms) { p.rot = A ? [rad(A), 300, hipY] : null; p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 6 * u); }
+  }
+  if (o.phones) { // casque audio autour du cou
+    p.rot = A ? [rad(A), 300, hipY] : null;
+    p.arc(300, chin + 0.02 * HH, 0.36 * W, 0.12 * HH, 10, 170, 4.4 * u, INK); p.arc(300, chin + 0.02 * HH, 0.36 * W, 0.12 * HH, 12, 168, 2.4 * u, o.phones);
+    for (const sd of [-1, 1]) p.ell(300 + sd * 0.36 * W, chin + 0.03 * HH, 10 * u, 13 * u, o.phones, 2.4 * u);
+    p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
   }
   if (after) after(p, { cx: 300, hc, W, u, HH });
   p.rot = null;

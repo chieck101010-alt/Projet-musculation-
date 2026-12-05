@@ -7,8 +7,8 @@ import { WD, FPS } from "./story";
 type Cap = { t: string; a: number; b: number };
 const SHORT = (w: string) => w.replace(/[^\p{L}\d']/gu, "").length <= 3 && !/[.,:;?!]$/.test(w) && !/\d,\d/.test(w);
 /** nombres dits en toutes lettres -> affichés en chiffres (la voix les lit, l'écran les montre) */
-const MERGE: [string[], string][] = [[["sept", "mille"], "7 000"]];
-const ONE: Record<string, string> = {};
+const MERGE: [string[], string][] = [[["« dix", "mille"], "« 10 000"], [["quarante", "et", "un"], "41"]];
+const ONE: Record<string, string> = { "dix-neuf": "19" };
 const WDX = (() => {
   const out: { w: string; s: number; e: number }[] = [];
   for (let i = 0; i < WD.length; i++) {

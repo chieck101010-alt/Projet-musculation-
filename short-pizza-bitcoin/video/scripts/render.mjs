@@ -6,7 +6,7 @@ import path from "node:path";
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const chromiumOptions = { gl: "swangle" };
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "TourEiffel", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: "PizzaBitcoin", browserExecutable, chromiumOptions });
 const t0 = Date.now();
 await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, muted: true, outputLocation: path.resolve("out/eiffel_video.mp4"),
   browserExecutable, chromiumOptions, concurrency: 3, timeoutInMilliseconds: 240000,

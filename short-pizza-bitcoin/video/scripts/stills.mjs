@@ -8,7 +8,7 @@ const chromiumOptions = { gl: process.env.GL || "swangle" };
 const t0 = Date.now();
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
 const inputProps = JSON.parse(process.env.PROPS || "{}");
-const composition = await selectComposition({ serveUrl, id: "TourEiffel", browserExecutable, chromiumOptions, inputProps });
+const composition = await selectComposition({ serveUrl, id: "PizzaBitcoin", browserExecutable, chromiumOptions, inputProps });
 console.log("bundle", ((Date.now() - t0) / 1000).toFixed(1) + "s");
 const onBrowserLog = (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}]`, l.text.slice(0, 300)); };
 for (const f of frames.split(",").map(Number)) {

@@ -1,4 +1,4 @@
-// « L'homme qui a vendu la tour Eiffel » : monde three.js posé image par image (story.ts), encre du monde (ink.ts),
+// « Deux pizzas à un milliard » : monde three.js posé image par image (story.ts), encre du monde (ink.ts),
 // bloom des sources émissives, tone mapping NEUTRAL, étalonnage par ambiance (grade.ts), sous-titres, flash.
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
@@ -16,11 +16,11 @@ import { preloadImages } from "./images";
 import { Captions } from "./Captions";
 
 const GR: Record<GradeId, GradeParams> = {
-  salon: { ky: [0, 0.08, 0.24, 0.53, 0.81, 0.95, 1], sat: [0.9, 0.95, 0.92], tintS: [0.02, 0.006], tintM: [0, 0.004], tintH: [-0.006, 0.006], vig: [0.26, 0.4] },
-  dusk: { ky: [0, 0.075, 0.22, 0.5, 0.79, 0.95, 1], sat: [0.9, 0.95, 0.92], tintS: [0.03, 0.0], tintM: [0.01, 0.0], tintH: [-0.01, 0.01], vig: [0.22, 0.4] },
-  golden: { ky: [0, 0.08, 0.235, 0.52, 0.81, 0.95, 1], sat: [0.86, 0.94, 0.96], tintS: [0.025, 0.004], tintM: [0, 0], tintH: [-0.014, 0.008], vig: [0.22, 0.4] },
-  day: { ky: [0, 0.085, 0.25, 0.55, 0.83, 0.96, 1], sat: [0.88, 0.92, 0.88], tintS: [0.02, 0.0], tintM: [0, 0], tintH: [0, 0], vig: [0.16, 0.42] },
-  night: { ky: [0, 0.07, 0.2, 0.47, 0.76, 0.92, 1], sat: [1, 1.05, 1], tintS: [0.03, 0], tintM: [0.01, 0], tintH: [0, 0], vig: [0.25, 0.4] },
+  night: { ky: [0, 0.075, 0.22, 0.5, 0.79, 0.95, 1], sat: [0.95, 1.0, 0.95], tintS: [0.035, -0.004], tintM: [0.008, 0], tintH: [-0.012, 0.012], vig: [0.24, 0.4] },
+  room: { ky: [0, 0.08, 0.24, 0.53, 0.81, 0.95, 1], sat: [0.92, 0.98, 0.94], tintS: [0.02, 0.004], tintM: [0, 0.004], tintH: [-0.008, 0.008], vig: [0.26, 0.4] },
+  shop: { ky: [0, 0.085, 0.25, 0.54, 0.82, 0.96, 1], sat: [0.9, 0.95, 0.92], tintS: [0.025, -0.006], tintM: [0.006, -0.004], tintH: [0, 0], vig: [0.22, 0.42] },
+  day: { ky: [0, 0.085, 0.25, 0.55, 0.83, 0.96, 1], sat: [0.9, 0.96, 0.92], tintS: [0.02, 0.0], tintM: [0, 0], tintH: [-0.006, 0.006], vig: [0.18, 0.42] },
+  golden: { ky: [0, 0.08, 0.235, 0.52, 0.81, 0.95, 1], sat: [0.88, 0.95, 0.96], tintS: [0.025, 0.004], tintM: [0, 0], tintH: [-0.014, 0.008], vig: [0.22, 0.4] },
   studio: { ky: [0, 0.08, 0.24, 0.53, 0.82, 0.95, 1], sat: [0.92, 0.98, 0.95], tintS: [0.03, -0.004], tintM: [0, 0], tintH: [-0.004, 0.004], vig: [0.28, 0.38] },
 };
 
@@ -75,15 +75,69 @@ export const SegView: React.FC<{ seg: Seg; alpha: number; frame?: number }> = ({
 );
 
 
-/** étiquette d'année en haut à gauche (vieille étiquette crème, bord encré), 1,6 s */
+const ink = (w: number) => `${w}px ${w}px 0 #1a1014, -${w}px ${w}px 0 #1a1014, ${w}px -${w}px 0 #1a1014, -${w}px -${w}px 0 #1a1014, 0 ${w + 5}px 0 #1a1014`;
+const easeOut = (k: number) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
+
+/** étiquette de lieu / d'année en haut à gauche (étiquette crème, bord encré), 1,6 s ; « 2010 -> 2025 » qui défile pendant l'envol */
 const YearTag: React.FC<{ f: number }> = ({ f }) => {
+  let txt: string | null = null, t0 = 0, dur = 48;
   const y = YEARS.find(([, at]) => f >= at - 2 && f < at + 48);
-  if (!y) return null;
-  const t = f - (y[1] - 2), k = Math.min(1, (t + 1) / 5), out = Math.max(0, (t - 42) / 6);
+  if (y) { txt = y[0]; t0 = y[1] - 2; }
+  const ra = T.envole - 2, rb = T.an25;
+  if (f >= ra && f < T.depassent + 10) { const yr = Math.round(2010 + 15 * Math.min(1, (f - ra) / (rb - ra))); txt = String(yr); t0 = ra; dur = T.depassent + 10 - ra; }
+  if (!txt) return null;
+  const t = f - t0, k = Math.min(1, (t + 1) / 5), out = Math.max(0, (t - dur + 6) / 6);
   return (
-    <AbsoluteFill style={{ top: 230, left: 80, width: 420, height: 160, opacity: 1 - out }}>
+    <AbsoluteFill style={{ top: 230, left: 80, width: 700, height: 160, opacity: 1 - out }}>
       <div style={{ transform: `rotate(-4deg) scale(${1.4 - 0.4 * k})`, transformOrigin: "left center", display: "inline-block", background: "#fbf3df", border: "7px solid #1a1014",
-        borderRadius: 12, padding: "6px 26px", fontFamily: "Montserrat", fontWeight: 900, fontSize: 84, color: "#d8282e", letterSpacing: 2, boxShadow: "6px 8px 0 #1a1014" }}>{y[0]}</div>
+        borderRadius: 12, padding: "6px 26px", fontFamily: "Montserrat", fontWeight: 900, fontSize: txt.length > 8 ? 62 : 84, color: "#d8282e", letterSpacing: 2, boxShadow: "6px 8px 0 #1a1014" }}>{txt}</div>
+    </AbsoluteFill>
+  );
+};
+
+/** compteur doré en dollars (accroche : 0 -> 1 milliard ; puis 41 $ -> 1 milliard pendant l'envol) */
+const fmt = (n: number) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " $";
+const Counter: React.FC<{ f: number }> = ({ f }) => {
+  let v = -1, a = 0;
+  if (f >= T.plus - 2 && f < BOUNDS.s3) { a = T.plus - 2; const k = Math.min(1, (f - a) / (T.dollars - a)); v = 1e9 * easeOut(k) ** 2.2; }
+  else if (f >= BOUNDS.s11 && f < BOUNDS.s12) { a = BOUNDS.s11; const r0 = T.envole - 2, k = f < r0 ? 0 : Math.min(1, (f - r0) / (FLASH_AT - r0)); v = 41 * Math.pow(1e9 / 41, k ** 1.6); }
+  if (v < 0) return null;
+  const k = Math.min(1, (f - a + 1) / 5), done = v >= 1e9 - 1;
+  return (
+    <AbsoluteFill style={{ alignItems: "center", top: done ? 400 : 420 }}>
+      <div style={{ transform: `scale(${(1.3 - 0.3 * k) * (done ? 1.12 : 1)}) rotate(-2deg)`, fontFamily: "Montserrat", fontWeight: 900, fontSize: done ? 104 : 92, color: done ? "#ffd23a" : "#ffffff",
+        textShadow: ink(7), letterSpacing: 1, whiteSpace: "nowrap" }}>{fmt(v)}</div>
+    </AbsoluteFill>
+  );
+};
+
+/** nom du programmeur (« Laszlo Hanyecz ») */
+const NameTag: React.FC<{ f: number }> = ({ f }) => {
+  const a = T.laszlo - 2, b = T.ordi + 14;
+  if (f < a || f >= b) return null;
+  const k = easeOut((f - a + 1) / 6), out = Math.max(0, (f - b + 6) / 6);
+  return (
+    <AbsoluteFill style={{ top: 400, left: 80, opacity: 1 - out }}>
+      <div style={{ transform: `translateX(${(1 - k) * -500}px) rotate(-2deg)`, display: "inline-block", fontFamily: "Montserrat", lineHeight: 1.0 }}>
+        <div style={{ background: "#f7931a", border: "6px solid #1a1014", borderRadius: 10, padding: "8px 22px", fontSize: 58, fontWeight: 900, color: "#ffffff", textShadow: ink(3), boxShadow: "6px 8px 0 #1a1014" }}>LASZLO HANYECZ</div>
+        <div style={{ display: "inline-block", marginTop: 10, marginLeft: 20, background: "#fbf3df", border: "5px solid #1a1014", borderRadius: 8, padding: "4px 16px", fontSize: 36, fontWeight: 800, color: "#1a1014" }}>programmeur</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** la photo-flash des deux pizzas + tampon « 1er ACHAT EN BITCOIN » */
+const Photo: React.FC<{ f: number }> = ({ f }) => {
+  const a = T.vrai + 1, b = BOUNDS.s10 + 22;
+  if (f < a || f >= b) return null;
+  const k = easeOut((f - a + 1) / 7), out = easeOut((f - b + 8) / 8), st = f >= a + 6 ? Math.min(1, (f - a - 5) / 4) : 0;
+  return (
+    <AbsoluteFill style={{ alignItems: "center", top: 560 }}>
+      <div style={{ position: "relative", transform: `translateY(${(1 - k) * 900 + out * -1400}px) rotate(${-6 + 3 * k}deg)` }}>
+        <img src={imgUrl("photo")} style={{ width: 780, border: "6px solid #1a1014", boxShadow: "12px 16px 0 rgba(10,8,14,0.85)", display: "block" }} />
+        {st > 0 && <div style={{ position: "absolute", left: 300, top: 330, transform: `rotate(-12deg) scale(${1.8 - 0.8 * st})`, opacity: st, border: "9px solid #d8282e", borderRadius: 14,
+          padding: "6px 22px", fontFamily: "Montserrat", fontWeight: 900, fontSize: 52, color: "#d8282e", background: "rgba(251,243,223,0.85)", lineHeight: 1.0, textAlign: "center" }}>1<sup style={{ fontSize: 30 }}>er</sup> ACHAT<br />EN BITCOIN</div>}
+      </div>
     </AbsoluteFill>
   );
 };
@@ -110,45 +164,7 @@ const useImages = () => {
   return ok;
 };
 
-/** la fiche d'écrou d'Alcatraz glisse dans le cadre (« pour fausse monnaie ») */
-const Fiche: React.FC<{ f: number }> = ({ f }) => {
-  const a = T.monnaie - 6;
-  if (f < a || f >= BOUNDS.s16) return null;
-  const k = Math.min(1, (f - a + 1) / 7), e = 1 - (1 - k) ** 3;
-  return (
-    <AbsoluteFill style={{ top: 520, left: 0 }}>
-      <img src={imgUrl("fiche")} style={{ position: "absolute", width: 430, left: 600 - 40 + (1 - e) * 600, top: 0, transform: `rotate(${6 - 2 * e}deg)`, boxShadow: "10px 14px 0 rgba(10,8,14,0.85)", border: "6px solid #1a1014" }} />
-    </AbsoluteFill>
-  );
-};
-
-/** « rêve de décrocher ce contrat » : le contrat de vente (retouché dans Adobe) glisse depuis la gauche */
-const Contrat: React.FC<{ f: number }> = ({ f }) => {
-  const a = T.contrat - 5;
-  if (f < a || f >= BOUNDS.s9) return null;
-  const k = Math.min(1, (f - a + 1) / 7), e = 1 - (1 - k) ** 3;
-  return (
-    <AbsoluteFill>
-      <img src={imgUrl("contrat")} style={{ position: "absolute", width: 300, left: 30 - (1 - e) * 460, top: 850, transform: `rotate(${-7 + 2 * e}deg)`, boxShadow: "10px 14px 0 rgba(10,8,14,0.85)", border: "6px solid #1a1014" }} />
-    </AbsoluteFill>
-  );
-};
-/** « Il paie… » : trois billets de cent francs (retouchés dans Adobe) tombent en éventail */
-const Billets: React.FC<{ f: number }> = ({ f }) => {
-  const a = T.paie - 3;
-  if (f < a || f >= BOUNDS.s12b) return null;
-  return (
-    <AbsoluteFill>
-      {[0, 1, 2].map((i) => {
-        const k = Math.min(1, Math.max(0, (f - a - i * 3) / 8)), e = 1 - (1 - k) ** 3;
-        if (k <= 0) return null;
-        return <img key={i} src={imgUrl("billet")} style={{ position: "absolute", width: 400, left: 120 + i * 170, top: -260 + e * (330 + i * 70), transform: `rotate(${[-14, 6, -4][i] + (1 - e) * 30}deg)`, boxShadow: "8px 10px 0 rgba(10,8,14,0.8)", border: "5px solid #1a1014" }} />;
-      })}
-    </AbsoluteFill>
-  );
-};
-
-export const Eiffel: React.FC = () => {
+export const Pizza: React.FC = () => {
   const f = useCurrentFrame();
   const ok = useFonts();
   const imgs = useImages();
@@ -156,16 +172,19 @@ export const Eiffel: React.FC = () => {
   if (!ok || !imgs) return null;
   const d = f - FLASH_AT;
   const flash = d >= 0 && d < 15 ? (d < 6 ? (d + 1) / 6 : 1 - (d - 5) / 10) : 0;
+  const dc = f - T.vrai;
+  const camFlash = dc >= 0 && dc < 8 ? 0.85 * (dc < 2 ? 1 : 1 - (dc - 1) / 7) : 0;
   void TOTAL;
   return (
     <AbsoluteFill style={{ background: "#141018" }}>
       {layersAt(f).map((l) => <SegView key={l.seg.a} seg={l.seg} alpha={l.alpha} />)}
       {clean ? null : <>
         <YearTag f={f} />
+        <NameTag f={f} />
+        <Counter f={f} />
+        <Photo f={f} />
         <Verified f={f} />
-        <Contrat f={f} />
-        <Billets f={f} />
-        <Fiche f={f} />
+        {camFlash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: camFlash }} />}
         {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: Math.min(1, flash) }} />}
         <Captions />
       </>}

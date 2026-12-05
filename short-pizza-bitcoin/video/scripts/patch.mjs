@@ -9,7 +9,7 @@ const ranges = JSON.parse(process.argv[2]);
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const chromiumOptions = { gl: "swangle" };
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "TourEiffel", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: "PizzaBitcoin", browserExecutable, chromiumOptions });
 fs.mkdirSync("out/patch", { recursive: true });
 const pieces = [];
 for (const [a, b] of ranges) {

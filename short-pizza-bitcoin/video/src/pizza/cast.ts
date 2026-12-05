@@ -1,47 +1,21 @@
-// Personnages du short « L'homme qui a vendu la tour Eiffel » (dessinés au Pen, visages blancs, encre prune) :
-// Victor Lustig (trois-pièces gris perle, chapeau mou, œillet rouge, fine moustache), André Poisson (ferrailleur rond,
-// tweed brun, melon trop petit, grosse moustache), les autres ferrailleurs, le ferrailleur méfiant de la récidive,
-// le chauffeur, le sergent de ville (képi, pèlerine), le guichetier des Postes (la bulle), les peintres de la tour,
-// les passants de 1925, Lustig détenu. Plus les effets 2D (fumée, étincelles, pièces).
+// Personnages du short « Deux pizzas à un milliard » (dessinés au Pen, visages blancs, encre prune ; têtes en haricot de
+// la série, pas des portraits ressemblants) : Laszlo (programmeur, lunettes rectangulaires, barbe de trois jours, sweat
+// gris à capuche, chaussures dépareillées), Jeremy (19 ans, maigre, cheveux en bataille, t-shirt trop grand, casque
+// autour du cou), le livreur (casquette rouge sans logo), le vendeur de la supérette, des voisins. Plus les effets 2D.
 import { Pen, bodyFront, Outfit, Expr, SKINS, INK, mix, Prop } from "./toon";
 
-/** Victor Lustig : costume trois-pièces gris perle, gilet anthracite, cravate bordeaux, œillet rouge, chapeau mou */
-export const LUSTIG: Outfit = { jacket: "#aeb1ba", pants: "#9a9ea8", boots: "#16151b", hat: "fedora", cap: "#3b3742", hair: "#231c1e",
-  tie: "#8a2236", shirt: "#f8f6f0", waist: "#5e616c", flower: "#e0323e", moustache: "#231c1e", skin: SKINS[0], brows: 0.95 };
-/** Lustig sans chapeau (salon, miroir) */
-export const LUSTIG_NU: Outfit = { ...LUSTIG, hat: "slick" };
-/** Lustig à Alcatraz : chemise de toile bleue, cheveux plaqués */
-export const LUSTIG_PRISON: Outfit = { jacket: "#6f86a8", pants: "#3e4d6c", boots: "#1a1a20", hat: "slick", hair: "#3a3236", buttons: "#d9dde3", number: "300",
-  moustache: "#3a3236", skin: SKINS[0], brows: 0.95 };
-/** André Poisson : tweed brun, gilet moutarde, cravate bleue, melon trop petit, grosse moustache */
-export const POISSON: Outfit = { jacket: "#8a6644", pants: "#6e5038", boots: "#2a1e18", hat: "bowler", cap: "#2a2630", hair: "#3a2a22",
-  tie: "#2f4f86", shirt: "#f4f1e8", waist: "#c8a04a", moustache: "#3a2a20", build: "stout", skin: SKINS[1], brows: 1.25 };
-/** les autres gros ferrailleurs : costumes sombres, melons ou casquettes, moustaches */
-export const dealer = (v = 0): Outfit => ({
-  jacket: ["#3d4a5e", "#5a4632", "#4a4f46", "#6a3a34"][v % 4], pants: ["#30394a", "#4a3a2a", "#3c3f38", "#4a2e2a"][v % 4], boots: "#1c1a20",
-  hat: v % 2 ? "cap" : "bowler", cap: ["#2a2630", "#5a5048", "#3a3430", "#4a4038"][v % 4], hair: "#3a2a22",
-  tie: ["#c8a04a", "#2f6a4a", "#8a2236", "#2f4f86"][v % 4], shirt: "#f4f1e8", moustache: ["#4a3426", "#8a8580", "#2a201a", "#6a4a2a"][v % 4],
-  build: v % 3 === 0 ? "stout" : v % 3 === 1 ? "tall" : "adult", skin: SKINS[(v + 1) % 4], brows: 1.15 });
-/** le ferrailleur méfiant (la deuxième tentative) : grand, sec, favoris gris */
-export const MEFIANT: Outfit = { jacket: "#2f3f36", pants: "#2a3530", boots: "#151519", hat: "bowler", cap: "#3a3028", hair: "#8a8580",
-  sideburns: "#9a958e", tie: "#5a2a2a", shirt: "#f4f1e8", build: "tall", skin: SKINS[2], brows: 1.35 };
-/** le chauffeur de la limousine */
-export const CHAUFFEUR: Outfit = { jacket: "#25252e", pants: "#25252e", boots: "#111114", hat: "pilot", cap: "#25252e", buttons: "#e8c45a", skin: SKINS[3] };
-/** le sergent de ville (1925) : képi, pèlerine bleu nuit, moustache */
-export const SERGENT: Outfit = { jacket: "#1f2a4a", pants: "#1f2a4a", boots: "#111114", hat: "kepi", cap: "#1c2644", cape: "#26315a", buttons: "#d9dde3",
-  moustache: "#2a201a", build: "stout", skin: SKINS[2] };
-/** le guichetier des Postes (dans la bulle de Poisson) : lunettes rondes, manchettes, cheveux gris */
-export const GUICHET: Outfit = { jacket: "#5d6068", pants: "#4a4d55", boots: "#1c1a20", hat: "slick", hair: "#9a958e", glasses: "#2a2228", tie: "#2a2a3a",
-  shirt: "#f4f1e8", skin: SKINS[0] };
-/** peintres de la tour (bleu de travail, casquette) */
-export const painter = (v = 0): Outfit => ({ jacket: ["#3a5f9a", "#e8e2d2"][v % 2], pants: ["#33558c", "#ddd6c4"][v % 2], boots: "#3a2a20", hat: "cap",
-  cap: ["#d63a2e", "#2f4f86"][v % 2], buttons: "#c9c4b6", skin: SKINS[v % 4], moustache: v % 2 ? "#4a3426" : undefined });
-/** passants de 1925 : messieurs en canotier/melon, dames en robe droite et chapeau cloche */
-export const passant = (v = 0): Outfit => v % 2
-  ? { jacket: ["#c25a5a", "#3f6f8f", "#7a5aa8"][v % 3], dress: ["#c25a5a", "#3f6f8f", "#7a5aa8"][v % 3], pants: "#3b3f52", boots: "#2a1e18", hat: "hair",
-    hair: ["#2a1e1a", "#6a4a2a", "#1c1a20"][v % 3], skin: SKINS[v % 4] }
-  : { jacket: ["#4a5560", "#6a5a44", "#2f3a4a"][v % 3], pants: "#3a3a42", boots: "#1c1a20", hat: v % 4 === 0 ? "fedora" : "bowler",
-    cap: ["#4f4a56", "#2a2630", "#5a4a3a"][v % 3], tie: "#7a3a2a", shirt: "#f4f1e8", moustache: v % 4 === 2 ? "#3a2a20" : undefined, skin: SKINS[v % 4] };
+/** Laszlo : sweat gris à capuche, jean, lunettes rectangulaires, barbe de trois jours, chaussures dépareillées */
+export const LASZLO: Outfit = { jacket: "#8e939e", pants: "#3c4f78", boots: "#d6342c", boots2: "#2f6fc8", hat: "hair", hair: "#5a3e2c",
+  glasses: "#2a2228", rect: true, stubble: "#6a5244", hood: "#9aa0ab", skin: SKINS[0], brows: 1.05 };
+/** Jeremy : 19 ans, maigre, t-shirt vert trop grand, casque audio autour du cou, cheveux en bataille */
+export const JEREMY: Outfit = { jacket: "#3fa07a", pants: "#2e3446", boots: "#f2efe6", hat: "hair", hair: "#2a1e1a", phones: "#e2453c",
+  build: "tall", skin: SKINS[1], brows: 0.9 };
+/** le livreur : polo rouge, casquette rouge sans logo */
+export const LIVREUR: Outfit = { jacket: "#c8302c", pants: "#2a2c36", boots: "#1c1a20", hat: "cap", cap: "#d6342c", buttons: "#f2efe6",
+  skin: SKINS[2], build: "stout" };
+/** le vendeur de la supérette : chemise bleue, tablier vert, moustache */
+export const VENDEUR: Outfit = { jacket: "#4a78b0", pants: "#2a2c36", boots: "#1c1a20", hat: "hair", hair: "#3a2a22", apron: "#3f8a5a",
+  moustache: "#3a2a22", skin: SKINS[3], build: "stout", brows: 1.2 };
 
 export type Pose = { expr?: Expr; mode?: "stand" | "sit" | "stroll"; blink?: number; look?: number; wave?: number; thumb?: boolean; point?: number;
   tilt?: number; headTilt?: number; seed?: number; facing?: -1 | 0 | 1; phase?: number;
@@ -57,7 +31,9 @@ export type Pose = { expr?: Expr; mode?: "stand" | "sit" | "stroll"; blink?: num
   /** cigare au coin de la bouche */
   cigar?: boolean;
   /** gestes : paume tendue (0..1), poches retournées, chut, sifflet, chapeau sur le visage (0..1), journal ou plan tenu à deux mains */
-  palm?: number; pockets?: boolean; shush?: boolean; whistle?: boolean; hide?: number; hold?: "sheet" | "grip" | null;
+  palm?: number; pockets?: boolean; shush?: boolean; whistle?: boolean; hide?: number; hold?: "sheet" | "grip" | "pizza" | null;
+  /** téléphone à l'oreille ; carte bancaire dans la main gauche ; « Zzz » (endormi) 0..1 ; sourcil levé */
+  call?: boolean; cardL?: boolean; zzz?: number;
   item?: Prop };
 
 export const drawChar = (p: Pen, o: Outfit, s: Pose) => {
@@ -69,7 +45,7 @@ export const drawChar = (p: Pen, o: Outfit, s: Pose) => {
   bodyFront(p, oo, {
     expr: s.expr ?? "neutral", mode: s.mode ?? "stand", blink: s.blink ?? 0, look: s.look ?? 0, wave: s.wave, thumb: s.thumb, point: s.point,
     prop: s.item ?? null, hold: s.hold ?? null, tilt: s.tilt ?? 0, headTilt: s.headTilt ?? 0, seed: s.seed ?? 3, facing: s.facing ?? 0,
-    phase: s.phase ?? 0, palm: s.palm, pockets: s.pockets, shush: s.shush, whistle: s.whistle, hide: s.hide,
+    phase: s.phase ?? 0, palm: s.palm, pockets: s.pockets, shush: s.shush, whistle: s.whistle, hide: s.hide, call: s.call, cardL: s.cardL,
     after: (pp, k) => {
       const { cx, hc, u } = k;
       if (blush > 0.3 && !((s.hide ?? 0) > 0)) for (const sd of [-1, 1]) { // joues écarlates, petits traits de gêne
@@ -108,6 +84,14 @@ export const drawChar = (p: Pen, o: Outfit, s: Pose) => {
         pp.ell(bx, by, 24 * u, 26 * u, on > 0 ? mix("#fff6c0", "#ffe14a", 0.4) : "#e8eef4", 3 * u);
         pp.poly([[bx - 10 * u, by + 22 * u], [bx + 10 * u, by + 22 * u], [bx + 9 * u, by + 36 * u], [bx - 9 * u, by + 36 * u]], "#9aa0aa", 2.4 * u);
         pp.stroke([[bx - 7 * u, by + 6 * u], [bx - 3 * u, by - 4 * u], [bx + 3 * u, by + 6 * u], [bx + 7 * u, by - 4 * u]], 2.2 * u, on > 0 ? "#c88a1a" : "#8a909a");
+      }
+      if ((s.zzz ?? 0) > 0) { // « Z z z » qui montent en biais
+        const g = pp.g, k2 = s.zzz!;
+        for (let i = 0; i < 3; i++) { const ph = (t * 0.03 + i / 3) % 1, a = Math.min(1, k2 * 3 - i);
+          if (a <= 0) continue;
+          g.save(); g.globalAlpha = a * (1 - ph * 0.6); g.font = `900 ${Math.round((26 + 22 * ph) * u)}px Montserrat, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+          g.lineJoin = "round"; g.lineWidth = 6 * u; g.strokeStyle = INK; const x = cx + (40 + 40 * ph) * u, y = hc - (60 + 70 * ph) * u;
+          g.strokeText("Z", x, y); g.fillStyle = "#9fd4ff"; g.fillText("Z", x, y); g.restore(); }
       }
       if ((s.sweat ?? -1) >= 0) {
         const y = hc - 34 * u + 30 * u * s.sweat!;

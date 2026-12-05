@@ -3,18 +3,16 @@
 import React, { useEffect, useRef } from "react";
 import { AbsoluteFill } from "remotion";
 import { Pen } from "./toon";
-import { drawChar, LUSTIG, LUSTIG_NU, LUSTIG_PRISON, POISSON, dealer, MEFIANT, CHAUFFEUR, SERGENT, GUICHET, painter, passant, Pose } from "./cast";
+import { drawChar, LASZLO, JEREMY, LIVREUR, VENDEUR, Pose } from "./cast";
 import { ART } from "./art";
 import { useFonts } from "./fonts";
 
 const CAST: [Parameters<typeof drawChar>[1], Pose][] = [
-  [LUSTIG, { expr: "sneer", item: ["notes", 1] }], [LUSTIG, { expr: "wink", shush: true }], [LUSTIG, { expr: "sad", pockets: true }],
-  [LUSTIG, { expr: "sneer", palm: 1 }], [LUSTIG, { expr: "grin", item: ["case", 1], wave: 1 }], [LUSTIG_NU, { expr: "sneer" }],
-  [POISSON, { expr: "dream", hold: "sheet" }], [POISSON, { expr: "shock", pop: 1 }], [POISSON, { expr: "suspicious", quest: 1 }],
-  [POISSON, { expr: "nervous", hide: 1, blush: 1 }], [POISSON, { expr: "grin", bulb: 1 }], [POISSON, { expr: "nervous", item: ["envelope", 1], sweat: 0.4 }],
-  [dealer(0), { expr: "grin", cigar: true }], [dealer(1), { expr: "neutral" }], [dealer(2), { expr: "shock", pop: 0.8 }], [dealer(3), { expr: "smile" }],
-  [MEFIANT, { expr: "suspicious" }], [CHAUFFEUR, { expr: "neutral" }], [SERGENT, { expr: "stern", whistle: true }], [GUICHET, { expr: "smile", palm: 1 }],
-  [painter(0), { expr: "grin", item: ["brush", 1] }], [painter(1), { expr: "neutral" }], [passant(1), { expr: "smile" }], [LUSTIG_PRISON, { expr: "sad", item: ["notes", 1] }],
+  [LASZLO, { expr: "grin", hold: "pizza" }], [LASZLO, { expr: "shock", pop: 1, hold: "pizza", sweat: 0.6 }], [LASZLO, { expr: "smile", mode: "sit" }], [LASZLO, { expr: "neutral", mode: "sit", blink: 1, zzz: 1, headTilt: 14 }],
+  [LASZLO, { expr: "dream", mode: "sit" }], [LASZLO, { expr: "proud", mode: "sit", bulb: 1 }], [LASZLO, { expr: "lick", mode: "sit", item: ["slice", 1] }], [LASZLO, { expr: "grin", mode: "sit", item: ["camera", 1] }],
+  [LASZLO, { expr: "wink", mode: "sit", item: ["slice", 1], thumb: true }], [LASZLO, { expr: "grin", mode: "sit", point: 1 }], [LASZLO, { expr: "laugh", wave: 1, item: ["slice", 1] }], [LASZLO, { expr: "smile", mode: "sit", quest: 1 }],
+  [JEREMY, { expr: "grin", wave: 1 }], [JEREMY, { expr: "talk", call: true, cardL: true }], [JEREMY, { expr: "laugh", mode: "sit", wave: 1 }], [JEREMY, { expr: "smile" }],
+  [LIVREUR, { expr: "smile", hold: "pizza" }], [LIVREUR, { expr: "suspicious", quest: 1, headTilt: 8 }], [VENDEUR, { expr: "suspicious", headTilt: 6 }], [VENDEUR, { expr: "sneer", pockets: true }],
 ];
 
 export const SHEET_SIZE = (name: string): [number, number] => name === "cast" ? [2400, 4000] : (ART[name]?.size ?? [1024, 1024]);

@@ -7,7 +7,7 @@ const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-
 const chromiumOptions = { gl: process.env.GL || "swangle" };
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
 const inputProps = JSON.parse(process.env.PROPS || "{}");
-const composition = await selectComposition({ serveUrl, id: "Lambo", browserExecutable, chromiumOptions, inputProps });
+const composition = await selectComposition({ serveUrl, id: "PizzaBitcoin", browserExecutable, chromiumOptions, inputProps });
 const t0 = Date.now();
 await renderFrames({ composition, serveUrl, outputDir: path.resolve(dir), frameRange: [Number(a), Number(b)], everyNthFrame: Number(nth), imageFormat: "jpeg", jpegQuality: 85,
   scale: Number(scale), browserExecutable, chromiumOptions, inputProps, concurrency: Number(process.env.CONC || 1), timeoutInMilliseconds: 240000,

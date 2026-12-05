@@ -1,17 +1,18 @@
 // Fabrique des décors par identifiant de segment.
 import * as THREE from "three";
 import { SetId, Seg, camOf, kickAt } from "./story";
-import { tourSet, parisSet, salonSet, paquebotSet, alcatrazSet, SetObj } from "./sets";
+import { SetObj } from "./setkit";
+import { maisonSet } from "./maison";
+import { shopSet, jeremySet, carteSet, desertSet } from "./ailleurs";
 import { NOINK } from "./ink";
 
 const make = (id: SetId): SetObj => {
   switch (id) {
-    case "tour": return tourSet(false);
-    case "tourOr": return tourSet(true);
-    case "paris": return parisSet();
-    case "salon": return salonSet();
-    case "paquebot": return paquebotSet();
-    case "alcatraz": return alcatrazSet();
+    case "maison": return maisonSet();
+    case "shop": return shopSet();
+    case "jeremy": return jeremySet();
+    case "carte": return carteSet();
+    case "desert": return desertSet();
   }
 };
 

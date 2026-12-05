@@ -1,9 +1,9 @@
 #!/bin/sh
 # Assemble la vidéo finale : image Remotion (muette) + mix audio, H.264 yuv420p plage TV, AAC 320k, puis contrôle qualité.
-# usage : sh scripts/finalize.sh   (depuis short-tour-eiffel/video)
+# usage : sh scripts/finalize.sh   (depuis short-pizza-bitcoin/video)
 set -e
 cd "$(dirname "$0")/.."
-OUT=../renders/tour-eiffel-vendue.mp4
+OUT=../renders/pizza-bitcoin.mp4
 mkdir -p ../renders
 ffmpeg -v error -y -i out/eiffel_video.mp4 -i ../audio/mix.wav -map 0:v:0 -map 1:a:0 \
   -vf "scale=in_range=full:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 17 -profile:v high -level 4.2 \
