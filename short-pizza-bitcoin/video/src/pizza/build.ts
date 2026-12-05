@@ -32,8 +32,13 @@ export const pizzaBox = (kind: PizzaKind, glowGold = true) => {
   return { g, lid, top, open };
 };
 /** pile de boîtes fermées (InstancedMesh, couvercle imprimé sur le dessus) */
+const sideTex = () => ctx("boxSide", 512, 64, (g) => {
+  g.fillStyle = CARD; g.fillRect(0, 0, 512, 64);
+  g.fillStyle = "#d8282e"; g.fillRect(0, 6, 512, 7); g.fillRect(0, 51, 512, 7);
+  g.font = "900 30px Montserrat, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("PIZZA  ★  PIZZA", 256, 33);
+});
 export const boxStack = (n: number) => {
-  const side = toon(CARD), mats = [side, side, toon("#ffffff", { map: lidTex() }), side, side, side];
+  const side = toon("#ffffff", { map: sideTex() }), mats = [side, side, toon("#ffffff", { map: lidTex() }), side, side, side];
   const m = new THREE.InstancedMesh(new THREE.BoxGeometry(BOX_W, BOX_H, BOX_W), mats as unknown as THREE.Material, n);
   m.frustumCulled = false; return m;
 };

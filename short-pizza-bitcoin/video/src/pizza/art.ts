@@ -170,9 +170,10 @@ export const geekPoster = (g: G) => {
 export const prix = (g: G) => {
   g.fillStyle = "#fffbea"; rr(g, 16, 16, 992, 480, 40); g.fill(); g.lineWidth = 18; g.strokeStyle = INK2; g.stroke();
   g.fillStyle = "#ffe25a"; rr(g, 50, 50, 924, 412, 26); g.fill();
-  btc(g, 170, 256, 210, BTC, INK2, 0.14);
-  inked(g, "1", 80, 256, 200, INK2, INK2, 0);
-  inked(g, "= 0,004 $", 640, 262, 170, PIZRED, INK2, 0.08);
+  inked(g, "1", 150, 262, 150, INK2, INK2, 0);
+  btc(g, 285, 262, 150, BTC, INK2, 0.14);
+  inked(g, "= 0,004 $", 660, 268, 118, PIZRED, INK2, 0.08);
+  inked(g, "(prix de mai 2010)", 512, 410, 40, "#5a5060", INK2, 0, 700);
 };
 /** ticket scotché sur la boîte (768 x 1024) */
 export const ticket = (g: G) => {

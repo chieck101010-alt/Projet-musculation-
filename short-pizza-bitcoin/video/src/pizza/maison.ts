@@ -67,7 +67,7 @@ export const maisonSet = (): SetObj => {
   makeLights(root, { sun: sunVec(262, 30), sunCol: "#a8b8ff", sunI: 1.05, skyCol: "#5a6aaa", gndCol: "#1a1a30", hemiI: 1.0, amb: 0.12 });
   const porchL = new THREE.PointLight("#ffb870", 3.4, 10, 1.4); porchL.position.set(2.6, 2.3, 1.2); root.add(porchL);
   const tableL = new THREE.PointLight("#ffc890", 1.6, 4, 1.4); tableL.position.set(TX, 2.2, TZ + 0.4); root.add(tableL);
-  const stackL = new THREE.PointLight("#ffd0a0", 0, 16, 1.2); stackL.position.set(2.2, 5.5, 9.5); root.add(stackL);
+  const stackL = new THREE.PointLight("#ffd0a0", 0, 24, 1.1); stackL.position.set(2.2, 5.5, 9.5); root.add(stackL);
   const roomL = new THREE.PointLight("#ffd9a8", 9, 9, 1.1); roomL.position.set(-4.3, 2.45, -2.0); root.add(roomL);
   const deskL = new THREE.PointLight("#bfe0ff", 2.2, 3, 1.5); deskL.position.set(-4.7, 1.25, -3.6); root.add(deskL);
   // ---- sol : la ville (lumières), la pelouse, l'allée, le trottoir, la rue ----
@@ -109,7 +109,7 @@ export const maisonSet = (): SetObj => {
   for (const x of [1.15, 2.85]) { root.add(box(0.12, 0.3, 0.12, toon("#2a2a30"), [x, 1.95, 0.08])); root.add(lit(cyl(0.07, 0.07, 0.2, glowM("#ffcf88", 2.2), [x, 1.95, 0.14], undefined, 8))); }
   // ---- le porche : dalle, toit plat, poteaux, ventilateur, table, chaises, plantes ----
   root.add(box(7.0, 0.12, 3.0, conc, [4.1, 0.06, 1.5]), box(1.2, 0.06, 0.5, conc, [3.2, 0.03, 3.2]));
-  root.add(box(7.2, 0.16, 3.2, white, [4.1, 2.8, 1.5]));
+  const porchRoof = box(7.2, 0.16, 3.2, white, [4.1, 2.8, 1.5]); root.add(porchRoof);
   for (const x of [0.8, 4.0, 7.4]) root.add(box(0.14, 2.7, 0.14, white, [x, 1.43, 2.85]));
   const fan = new THREE.Group(); fan.position.set(3.4, 2.55, 1.5); root.add(fan);
   fan.add(cyl(0.02, 0.02, 0.18, toon("#d8d4cc"), [0, 0.1, 0], undefined, 6), cyl(0.09, 0.09, 0.08, toon("#d8d4cc"), [0, 0, 0], undefined, 12));
@@ -199,7 +199,8 @@ export const maisonSet = (): SetObj => {
   const laszlo = card(root, hOf(LASZLO, 1.8, 7), [0, 0, 0]);
   const livreur = card(root, hOf(LIVREUR, 1.75, 11), [2.95, 0.12, 1.25]);
   const zzzFx = fxCard(root, 0.6); void zzzFx;
-  const ideaPop = sprite(root, popTex("idee", "!", "#ffd040", 512, 512), 0.4, 0.4, [TX + 0.4, 1.95, TZ - 0.6]); void ideaPop;
+  const ideaPop = sprite(root, popTex("idee", "!", "#ffd040", 512, 512), 0.4, 0.4, [TX + 0.42, 1.95, TZ - 0.6]);
+  const zeroPop = sprite(root, popTex("zero", "0 RÉPONSE", "#ff4a3a", 1400, 300), 0.85, 0.182, [-4.55, 1.62, -4.0]);
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), s4 = new THREE.Vector3(1, 1, 1), p4 = new THREE.Vector3();
   const setI = (m: THREE.InstancedMesh, i: number, p: V3, rx: number, ry: number, rz: number, sc = 1) => { e4.set(rx, ry, rz); q4.setFromEuler(e4); p4.set(...p); s4.setScalar(sc); m4.compose(p4, q4, s4); m.setMatrixAt(i, m4); };
   const hide = (m: THREE.InstancedMesh, from = 0) => { for (let i = from; i < m.count; i++) setI(m, i, [0, -50, 0], 0, 0, 0, 0.0001); };
@@ -210,7 +211,9 @@ export const maisonSet = (): SetObj => {
       const inRoom = cam.position.z < -0.1 && cam.position.x < -1.5 && cam.position.y < 2.8;
       roomL.intensity = inRoom ? 10 : 7; deskL.intensity = inRoom ? 2.2 : 0;
       blades.rotation.y = -f * 0.22;
-      stackL.intensity = between(f, B.s13c, B.s14) ? 7 : 0;
+      stackL.intensity = between(f, B.s13c, B.s14) ? 12 : 0; if (stackL.intensity > 0) stackL.position.set(cam.position.x - 0.8, cam.position.y + 1.2, cam.position.z + 0.6);
+      const ik = between(f, T.prouver, T.acheter - 4) ? pop(f, T.prouver, 7) : 0; ideaPop.visible = ik > 0; if (ik > 0) { ideaPop.scale.setScalar(ik); faceCam(ideaPop, cam); }
+      const zk = between(f, T.personne - 2, B.s7) ? pop(f, T.personne - 2, 8) : 0; zeroPop.visible = zk > 0; if (zk > 0) { zeroPop.scale.setScalar(zk); faceCam(zeroPop, cam); }
       // ---- écran : le forum ----
       const nTyped = Math.round(A.FORUM_MSG.length * clamp01((f - 505) / (652 - 505)));
       const zero = f >= T.personne - 2 ? clamp01((f - T.personne + 2) / 6) : 0;
@@ -255,6 +258,7 @@ export const maisonSet = (): SetObj => {
       bTicket.g.visible = S10; bTicket.open(0);
       drawCircle(clamp01((f - T.quarante + 2) / 12));
       const flying = f >= LAUNCH && f < FLASH_AT;
+      porchRoof.visible = fan.visible = !between(f, LAUNCH + 7, B.s12); // la boîte-fusée traverse le toit du porche
       if (S10) {
         const p = rocket(f); bTicket.g.position.set(p[0], p[1], p[2]);
         const t = Math.max(0, f - LAUNCH); bTicket.g.rotation.set(flying ? 0.25 * Math.sin(t * 0.21) : 0, flying ? t * 0.05 : 0, flying ? 0.2 * Math.sin(t * 0.17) : 0);
@@ -266,8 +270,10 @@ export const maisonSet = (): SetObj => {
       smoke.forEach((c, i) => {
         if (!(f >= LAUNCH - 6 && f < FLASH_AT + 10)) { c.mesh.visible = false; return; }
         const age = (f - LAUNCH + i * 5) % 30, born = f - age, p = rocket(Math.max(LAUNCH, Math.min(born, FLASH_AT)));
-        showPuff(c, age / 30, [p[0], p[1] - 0.4, p[2]], "#c8ccd8", cam, [0.3, -1.5, 0.2]);
-        c.mesh.scale.setScalar(0.5 + 2.6 * (age / 30) * (born > LAUNCH + 30 ? 3 : 1));
+        const early = born < LAUNCH + 12; // fumée sur la table : petite, elle s'étale sur les côtés (la caméra est tout près)
+        if (early) showPuff(c, age / 30, [p[0], p[1] - 0.05, p[2]], "#c8ccd8", cam, [0.75 * (i % 2 ? 1 : -1), 0.12, -0.35]);
+        else showPuff(c, age / 30, [p[0], p[1] - 0.4, p[2]], "#c8ccd8", cam, [0.3, -1.5, 0.2]);
+        c.mesh.scale.setScalar(early ? 0.15 + 0.4 * (age / 30) : 0.5 + 2.6 * (age / 30) * (born > LAUNCH + 30 ? 3 : 1));
       });
       const bt = f - FLASH_AT, b0 = rocket(FLASH_AT);
       for (let i = 0; i < burst.count; i++) {
@@ -287,7 +293,7 @@ export const maisonSet = (): SetObj => {
       }
       rain.instanceMatrix.needsUpdate = true;
       // ---- piles de boîtes ----
-      const grow = (k: number) => smooth(clamp01((f - B.s13c - k * 3) / (T.pizzas3 - B.s13c - 10)));
+      const grow = (k: number) => smooth(clamp01((f - B.s13c - k * 3) / (B.s13d - B.s13c - 18)));
       let ii = 0;
       STACKS.forEach(([x, z, hmax], k) => {
         const on = f >= B.s13c && f < B.s14, n = on ? Math.floor((hmax / BOX_H) * grow(k)) : 0, r = rng(k * 13 + 2);
@@ -335,7 +341,7 @@ export const maisonSet = (): SetObj => {
             point: pt ? 1 : undefined, quest: q && f < VERIFIED_AT ? Math.min(1, pop(f, T.ces2, 7)) : 0, thumb: f >= VERIFIED_AT }, cam);
         }
       } else if (between(f, B.s13c, B.s14)) {
-        if (f < B.s13d) { L.mesh.position.set(2.3, 0, 6.0); pose(L, LASZLO, { expr: f >= T.dizaines ? "laugh" : "shock", seed: 7, blink: blinkAt(f, 7), look: 1, item: ["slice", 1], pop: f < T.dizaines ? 0.6 : 0 }, cam); }
+        if (f < B.s13d) { L.mesh.position.set(3.6, 0, 6.9); pose(L, LASZLO, { expr: f >= T.dizaines ? "laugh" : "shock", seed: 7, blink: blinkAt(f, 7), look: 1, item: ["slice", 1], pop: f < T.dizaines ? 0.6 : 0 }, cam); }
         else { const [x, z, h] = STACKS[3]; L.mesh.position.set(x, h + 0.02, z); pose(L, LASZLO, { expr: "laugh", seed: 7, blink: blinkAt(f, 7), look: 0, wave: 1, item: ["slice", 1] }, cam); }
       } else L.mesh.visible = false;
       // ---- le livreur ----

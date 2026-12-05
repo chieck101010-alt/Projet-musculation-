@@ -53,7 +53,8 @@ export const shopSet = (): SetObj => {
   const tag = new THREE.Group(); tag.position.set(0.32, 1.0, 0.26); tag.rotation.y = -0.25; root.add(tag);
   const tagM = toon("#ffffff", { map: imgTex("prix", () => ctx("prix", 1024, 512, A.prix)) });
   const tagF = plane(0.44, 0.22, tagM, [0, 0.11, 0.035], [-0.3, 0, 0]); tag.add(tagF, plane(0.44, 0.22, toon("#fffbea"), [0, 0.11, -0.035], [0.3, Math.PI, 0]));
-  const sparkle = sprite(root, popTex("crack", "CRAC !", "#ffffff", 1024, 300), 0.3, 0.09, [-0.25, 1.32, 0.15]);
+  const sparkle = sprite(root, popTex("crack", "CRAC !", "#ffffff", 1024, 300), 0.17, 0.051, [-0.31, 1.25, 0.2]);
+  (sparkle.material as THREE.Material).depthTest = false; sparkle.renderOrder = 12; // l'onomatopée passe devant la pièce
   const vendor = card(root, hOf(VENDEUR, 1.72, 13), [0.25, 0, -0.55]);
   return {
     root, fog: new THREE.Fog("#c8dcd8", 30, 80),

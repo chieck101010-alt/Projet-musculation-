@@ -97,10 +97,20 @@ const YearTag: React.FC<{ f: number }> = ({ f }) => {
 
 /** compteur doré en dollars (accroche : 0 -> 1 milliard ; puis 41 $ -> 1 milliard pendant l'envol) */
 const fmt = (n: number) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " $";
+// valeur approximative des 10 000 ₿ selon l'année affichée (interpolation log), puis 9,2e8 -> 1e9 jusqu'au flash
+const VAL: [number, number][] = [[2010, 41], [2011, 5e4], [2013, 5e6], [2017, 1.5e8], [2021, 5e8], [2025, 9.2e8]];
+const valueAt = (f: number) => {
+  const ra = T.envole - 2, rb = T.an25;
+  if (f < ra) return 41;
+  if (f >= rb) { const k = Math.min(1, (f - rb) / (FLASH_AT - rb)); return 9.2e8 + 0.8e8 * k ** 1.7; }
+  const yr = 2010 + 15 * (f - ra) / (rb - ra);
+  const i = Math.max(0, VAL.findIndex(([y]) => y > yr) - 1), [y0, v0] = VAL[i], [y1, v1] = VAL[i + 1];
+  return v0 * Math.pow(v1 / v0, (yr - y0) / (y1 - y0));
+};
 const Counter: React.FC<{ f: number }> = ({ f }) => {
   let v = -1, a = 0;
   if (f >= T.plus - 2 && f < BOUNDS.s3) { a = T.plus - 2; const k = Math.min(1, (f - a) / (T.dollars - a)); v = 1e9 * easeOut(k) ** 2.2; }
-  else if (f >= BOUNDS.s11 && f < BOUNDS.s12) { a = BOUNDS.s11; const r0 = T.envole - 2, k = f < r0 ? 0 : Math.min(1, (f - r0) / (FLASH_AT - r0)); v = 41 * Math.pow(1e9 / 41, k ** 1.6); }
+  else if (f >= BOUNDS.s11 && f < BOUNDS.s12) { a = BOUNDS.s11; v = valueAt(f); }
   if (v < 0) return null;
   const k = Math.min(1, (f - a + 1) / 5), done = v >= 1e9 - 1;
   return (
