@@ -4,7 +4,7 @@
 
 **Vidéo** : `pizza-bitcoin.mp4` (1080×1920, 30 i/s, 58 s, son à -14 LUFS).
 
-**Couverture** : `pizza-bitcoin_couverture.png` (1080×1920). On y voit la pizza en or aux parts ₿, avec @loftuscheek08 en bas.
+**Couverture** : `cover_tiktok.png` (1080×1920, aussi en `cover_tiktok.jpg`). On y voit la pizza en or aux parts ₿, avec @loftuscheek08 en bas.
 Texte : « Tu savais ? Il a payé 2 pizzas 1 MILLIARD $ — en bitcoins, 2010 ». Il est placé dans la zone visible de la grille du profil.
 
 **Description** :

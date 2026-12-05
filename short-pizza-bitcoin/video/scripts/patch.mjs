@@ -1,4 +1,4 @@
-// Re-rend seulement des plages d'images et les remonte dans out/eiffel_video.mp4 (un seul bundle).
+// Re-rend seulement des plages d'images et les remonte dans out/pizza_video.mp4 (un seul bundle).
 // usage : node scripts/patch.mjs '[[330,349],[405,421]]'
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
@@ -20,7 +20,7 @@ for (const [a, b] of ranges) {
   console.log("plage", a, b, "ok");
 }
 // montage : original découpé + morceaux re-rendus, dans l'ordre
-const inputs = ["-i", "out/eiffel_video_base.mp4"], parts = [];
+const inputs = ["-i", "out/pizza_video_base.mp4"], parts = [];
 let cur = 0, fc = "";
 pieces.forEach(([a, b, out], i) => {
   inputs.push("-i", out);
@@ -30,6 +30,6 @@ pieces.forEach(([a, b, out], i) => {
 });
 fc += `[0:v]trim=start_frame=${cur},setpts=PTS-STARTPTS[tail];`; parts.push("[tail]");
 fc += `${parts.join("")}concat=n=${parts.length}:v=1:a=0[v]`;
-if (!fs.existsSync("out/eiffel_video_base.mp4")) fs.renameSync("out/eiffel_video.mp4", "out/eiffel_video_base.mp4");
-execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", fc, "-map", "[v]", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuvj420p", "out/eiffel_video.mp4"], { stdio: "inherit" });
+if (!fs.existsSync("out/pizza_video_base.mp4")) fs.renameSync("out/pizza_video.mp4", "out/pizza_video_base.mp4");
+execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", fc, "-map", "[v]", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuvj420p", "out/pizza_video.mp4"], { stdio: "inherit" });
 console.log("montage ok");

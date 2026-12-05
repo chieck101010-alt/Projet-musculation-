@@ -1,5 +1,5 @@
-# Remplace des images de out/gimli_video_base.mp4 par celles des morceaux out/patch/p_A_B.mp4, par numéro d'image.
-# usage : python3 scripts/splice.py   -> out/gimli_video.mp4
+# Remplace des images de out/pizza_video_base.mp4 par celles des morceaux out/patch/p_A_B.mp4, par numéro d'image.
+# usage : python3 scripts/splice.py   -> out/pizza_video.mp4
 import glob, re, subprocess
 W, H = 1080, 1920
 N = W * H * 3
@@ -8,9 +8,9 @@ def reader(path):
 patches = {}
 for p in glob.glob("out/patch/p_*.mp4"):
     a, b = map(int, re.findall(r"p_(\d+)_(\d+)", p)[0]); patches[a] = (b, p)
-base = reader("out/gimli_video_base.mp4")
+base = reader("out/pizza_video_base.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-",
-                        "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuvj420p", "out/gimli_video.mp4"], stdin=subprocess.PIPE)
+                        "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuvj420p", "out/pizza_video.mp4"], stdin=subprocess.PIPE)
 f, swapped, cur = 0, 0, None
 while True:
     fr = base.stdout.read(N)
