@@ -10,7 +10,7 @@ import { LASZLO, LIVREUR, puff } from "./cast";
 import * as A from "./art";
 import { T, BOUNDS as B, FLASH_AT, TABLE, rocket, LAUNCH, VERIFIED_AT } from "./story";
 import { rng, planksHD, roofHD } from "./paint";
-import { imgTex } from "./images";
+import { imgTex, imgEl } from "./images";
 import { pizzaBox, boxStack, coins, coinHeap, palm, bush, streetLamp, skyline, monitor, pcTower, desk, officeChair, glowM, lit, BOX_H, BOX_W } from "./build";
 import { SetObj, hOf, card, pose, fxCard, showPuff, pop, between, noiseTex, sky, glow, sprite, faceCam, pts, popTex } from "./setkit";
 import { makeLights } from "./env";
@@ -147,7 +147,7 @@ export const maisonSet = (): SetObj => {
   const sg = scr.getContext("2d")!, scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace; scrTex.anisotropy = 8;
   mon.screen.map = scrTex; mon.screen.color.setScalar(1.08); mon.screen.needsUpdate = true;
   let scrKey = "";
-  const drawScreen = (n: number, zero: number) => { const k = n + "_" + zero.toFixed(2); if (k === scrKey) return; scrKey = k; A.forum(sg); A.forumText(sg, n, zero); scrTex.needsUpdate = true; };
+  const drawScreen = (n: number, zero: number) => { const k = n + "_" + zero.toFixed(2); if (k === scrKey) return; scrKey = k; const bg = imgEl("forum"); if (bg) sg.drawImage(bg, 0, 0, 1600, 1000); else A.forum(sg); A.forumText(sg, n, zero); scrTex.needsUpdate = true; };
   root.add(lit(mesh(new THREE.SphereGeometry(0.05, 10, 8), glowM("#fff2c8", 2.4), [-5.25, 1.12, -4.35])), cyl(0.012, 0.012, 0.34, toon("#3a3a44"), [-5.25, 0.94, -4.35], undefined, 6));
   const pc = pcTower(); pc.g.position.set(-2.95, 0, -4.15); root.add(pc.g);
   const ch = officeChair(); ch.position.set(-3.85, 0, -3.3); root.add(ch);

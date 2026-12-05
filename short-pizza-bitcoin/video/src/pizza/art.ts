@@ -246,12 +246,12 @@ export const reveDej = (g: G) => {
   g.beginPath(); const lobes = 11; for (let i = 0; i <= lobes; i++) { const a = (i / lobes) * Math.PI * 2, x = 560 + Math.cos(a) * 400, y = 440 + Math.sin(a) * 330; const a2 = ((i + 0.5) / lobes) * Math.PI * 2; g[i ? "quadraticCurveTo" : "moveTo"](...(i ? [560 + Math.cos(a2) * 470, 440 + Math.sin(a2) * 400, x, y] : [x, y]) as [number, number, number, number]); } g.closePath(); g.fill(); g.stroke();
   g.save(); g.beginPath(); g.ellipse(560, 440, 380, 300, 0, 0, 7); g.clip();
   g.fillStyle = "#ffe9a8"; g.fillRect(150, 120, 820, 660);
-  g.fillStyle = "#ffd04a"; g.beginPath(); g.arc(820, 240, 70, 0, 7); g.fill();
+  g.fillStyle = "#ffd04a"; g.beginPath(); g.arc(845, 305, 58, 0, 7); g.fill();
   g.fillStyle = "#b07a4a"; g.fillRect(150, 620, 820, 200);
   g.save(); g.translate(330, 150); g.scale(0.62, 0.62); drawChar(new Pen(g), LASZLO, { expr: "grin", seed: 4, item: ["slice", 0] }); g.restore();
   g.fillStyle = "#f4f1e8"; g.strokeStyle = INK2; g.lineWidth = 10; g.fillRect(680, 540, 110, 100); g.strokeRect(680, 540, 110, 100); g.beginPath(); g.arc(800, 590, 30, -1.2, 1.2); g.stroke();
   g.strokeStyle = "rgba(90,60,40,0.5)"; g.lineWidth = 6; for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(710 + i * 40, 520); g.bezierCurveTo(690 + i * 40, 490, 730 + i * 40, 470, 710 + i * 40, 440); g.stroke(); }
-  inked(g, "LE LENDEMAIN", 560, 200, 60, PIZRED, INK2, 0.14);
+  inked(g, "LE LENDEMAIN", 555, 212, 44, PIZRED, INK2, 0.1);
   g.restore();
 };
 /** page de calendrier (512 x 640) : mois + jour */

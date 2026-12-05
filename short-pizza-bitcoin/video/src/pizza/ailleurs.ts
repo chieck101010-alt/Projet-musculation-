@@ -50,7 +50,7 @@ export const shopSet = (): SetObj => {
   // l'œuf, la pièce, l'étiquette de prix
   const eg = egg(); eg.g.position.set(-0.25, 1.106, 0.15); root.add(eg.g);
   const coin = coins(1, 0.06, 1.15); root.add(coin);
-  const tag = new THREE.Group(); tag.position.set(0.32, 1.0, 0.26); tag.rotation.y = -0.25; root.add(tag);
+  const tag = new THREE.Group(); tag.position.set(0.2, 1.0, 0.26); tag.rotation.y = -0.18; root.add(tag);
   const tagM = toon("#ffffff", { map: imgTex("prix", () => ctx("prix", 1024, 512, A.prix)) });
   const tagF = plane(0.44, 0.22, tagM, [0, 0.11, 0.035], [-0.3, 0, 0]); tag.add(tagF, plane(0.44, 0.22, toon("#fffbea"), [0, 0.11, -0.035], [0.3, Math.PI, 0]));
   const sparkle = sprite(root, popTex("crack", "CRAC !", "#ffffff", 1024, 300), 0.17, 0.051, [-0.31, 1.25, 0.2]);

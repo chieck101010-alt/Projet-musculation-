@@ -15,6 +15,8 @@ export const preloadImages = () => Promise.all(ADOBE.map((n) => new Promise<void
   im.onerror = () => ko(new Error("image Adobe introuvable : " + n));
   im.src = staticFile(`adobe/${n}.png`);
 })));
+/** image retouchée chargée (ou undefined) : pour la dessiner dans un canevas animé (écran du forum) */
+export const imgEl = (name: string) => IMG.get(name);
 /** texture de l'image retouchée si elle existe, sinon le dessin de repli */
 export const imgTex = (name: string, fallback: () => THREE.Texture) => {
   const im = IMG.get(name);
