@@ -122,6 +122,32 @@ const Fiche: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/** « rêve de décrocher ce contrat » : le contrat de vente (retouché dans Adobe) glisse depuis la gauche */
+const Contrat: React.FC<{ f: number }> = ({ f }) => {
+  const a = T.contrat - 5;
+  if (f < a || f >= BOUNDS.s9) return null;
+  const k = Math.min(1, (f - a + 1) / 7), e = 1 - (1 - k) ** 3;
+  return (
+    <AbsoluteFill>
+      <img src={imgUrl("contrat")} style={{ position: "absolute", width: 300, left: 30 - (1 - e) * 460, top: 850, transform: `rotate(${-7 + 2 * e}deg)`, boxShadow: "10px 14px 0 rgba(10,8,14,0.85)", border: "6px solid #1a1014" }} />
+    </AbsoluteFill>
+  );
+};
+/** « Il paie… » : trois billets de cent francs (retouchés dans Adobe) tombent en éventail */
+const Billets: React.FC<{ f: number }> = ({ f }) => {
+  const a = T.paie - 3;
+  if (f < a || f >= BOUNDS.s12b) return null;
+  return (
+    <AbsoluteFill>
+      {[0, 1, 2].map((i) => {
+        const k = Math.min(1, Math.max(0, (f - a - i * 3) / 8)), e = 1 - (1 - k) ** 3;
+        if (k <= 0) return null;
+        return <img key={i} src={imgUrl("billet")} style={{ position: "absolute", width: 400, left: 120 + i * 170, top: -260 + e * (330 + i * 70), transform: `rotate(${[-14, 6, -4][i] + (1 - e) * 30}deg)`, boxShadow: "8px 10px 0 rgba(10,8,14,0.8)", border: "5px solid #1a1014" }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
 export const Eiffel: React.FC = () => {
   const f = useCurrentFrame();
   const ok = useFonts();
@@ -137,6 +163,8 @@ export const Eiffel: React.FC = () => {
       {clean ? null : <>
         <YearTag f={f} />
         <Verified f={f} />
+        <Contrat f={f} />
+        <Billets f={f} />
         <Fiche f={f} />
         {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: Math.min(1, flash) }} />}
         <Captions />

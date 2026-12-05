@@ -19,7 +19,7 @@ export type SetObj = { root: THREE.Group; fog?: THREE.Fog; update: (f: number, c
 // ---------- petits outils ----------
 /** hauteur de carte pour une taille réelle (sommet du crâne) en mètres */
 const hOf = (o: Outfit, m: number, seed: number) => m / heightFrac(o, seed);
-const card = (root: THREE.Object3D, h: number, p: V3) => { const c = new Card(0.62 * h, h); c.mesh.position.set(...p); root.add(c.mesh); return c; };
+const card = (root: THREE.Object3D, h: number, p: V3) => { const c = new Card(0.62 * h, h); c.cloth = 1; c.mesh.position.set(...p); root.add(c.mesh); return c; };
 const pose = (c: Card, o: Outfit, s: Pose, cam: THREE.Camera) => { c.draw(JSON.stringify([o, s]), (p) => drawChar(p, o, s)); c.face(cam); };
 const fxCard = (root: THREE.Object3D, size: number) => { const c = new Card(size, size, 600, 600, 0.45, false); c.mesh.visible = false; root.add(c.mesh); return c; };
 const showPuff = (c: Card, t: number, p: V3, col: string, cam: THREE.Camera, drift: V3 = [0, 1, 0]) => {
@@ -158,7 +158,7 @@ export const tourSet = (gold = false): SetObj => {
   const car = buildCar("#5a1e2a", "#c9a24a"); root.add(car);
   const poissonCar = card(car, hOf(POISSON, 1.68, 5) * 0.97, [0.38, 0.62, 1.15]);
   const chauffeur = card(car, hOf(CHAUFFEUR, 1.72, 7) * 0.97, [0.38, 0.62, -0.7]);
-  const dream = sprite(root, imgTex("reveCamion", () => ctx("reveCamion", 1024, 1024, A.reveCamion)), 0.8, 0.8, [0, 0, 0]);
+  const dream = sprite(root, imgTex("reveCamion", () => ctx("reveCamion", 1024, 1024, A.reveCamion)), 0.52, 0.52, [0, 0, 0]);
   const fog = new THREE.Fog(gold ? "#c89a8a" : "#5a5a86", 220, 1600);
   return {
     root, fog,
@@ -207,7 +207,7 @@ export const tourSet = (gold = false): SetObj => {
       }
       const dk = between(f, T.reve - 2, B.s9) ? pop(f, T.reve - 2, 8) : 0;
       dream.visible = dk > 0;
-      if (dream.visible) { dream.position.set(CAR_X + 0.55, 2.36 + 0.03 * Math.sin(f * 0.15), carZ(f) + 0.7); dream.scale.setScalar(dk); faceCam(dream, cam); }
+      if (dream.visible) { dream.position.set(CAR_X + 1.55, 2.27 + 0.02 * Math.sin(f * 0.15), carZ(f) + 1.32); dream.scale.setScalar(dk); faceCam(dream, cam); }
     },
   };
 };
@@ -512,7 +512,7 @@ export const salonSet = (): SetObj => {
       dealersC.forEach((c, i) => { c.mesh.visible = meet; if (!meet) return;
         const eyes = f >= T.tonnes + 8 ? Math.min(1, pop(f, T.tonnes + 8 + i * 2, 6)) : 0;
         pose(c, dealer(i), { expr: eyes > 0 ? "shock" : f >= T.top ? "neutral" : i === 0 ? "grin" : "neutral", mode: "sit", seed: 60 + i, blink: blinkAt(f, 60 + i), cigar: i === 0 || i === 3, t: f, pop: eyes, look: -1 }, cam); });
-      smoke.forEach((c, i) => { const t = ((f + i * 22) % 66) / 66; if (meet) showPuff(c, t, [[0.9, -1.3, 0.2][i] + 0.2, 1.55, [1.08, -1.08, -1.08][i]], "#d8d4cc", cam, [0.1, 1.0, 0]); else c.mesh.visible = false; });
+      smoke.forEach((c, i) => { const t = ((f + i * 22) % 66) / 66; if (meet && !between(f, B.s7c, B.s7d)) showPuff(c, t, [[0.9, -1.3, 0.2][i] + 0.2, 1.55, [1.08, -1.08, -1.08][i]], "#d8d4cc", cam, [0.1, 1.0, 0]); else c.mesh.visible = false; });
       // ---- Poisson ----
       poisson.mesh.visible = meet || between(f, B.s10, B.s12b);
       if (meet) {

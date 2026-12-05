@@ -4,13 +4,14 @@
 import * as THREE from "three";
 import { staticFile } from "remotion";
 import LIST from "./adobe.json";
+import { Card } from "./kit";
 
 const IMG = new Map<string, HTMLImageElement>();
 const TEX = new Map<string, THREE.Texture>();
 export const ADOBE = LIST as string[];
 export const preloadImages = () => Promise.all(ADOBE.map((n) => new Promise<void>((ok, ko) => {
   const im = new Image();
-  im.onload = () => { IMG.set(n, im); ok(); };
+  im.onload = () => { IMG.set(n, im); if (n === "tissu") Card.fabric = im; ok(); };
   im.onerror = () => ko(new Error("image Adobe introuvable : " + n));
   im.src = staticFile(`adobe/${n}.png`);
 })));

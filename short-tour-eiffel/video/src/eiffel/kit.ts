@@ -125,6 +125,11 @@ export class Card {
   private g: CanvasRenderingContext2D;
   private tex: THREE.CanvasTexture;
   private key = "";
+  /** texture de tissu retouchée dans Adobe (public/adobe/tissu.png), posée en lumière douce sur les costumes */
+  static fabric: HTMLImageElement | null = null;
+  private static tmp: HTMLCanvasElement | null = null;
+  /** force du tissu (0 = aucun ; 1 pour les personnages) */
+  cloth = 0;
   constructor(public w: number, public h: number, private cw = 600, private ch = 1000, private res = 0.8, public upright = true) {
     this.cv = document.createElement("canvas");
     this.cv.width = Math.round(cw * res); this.cv.height = Math.round(ch * res);
@@ -147,7 +152,23 @@ export class Card {
     g.clearRect(0, 0, this.cv.width, this.cv.height);
     g.setTransform(this.res, 0, 0, this.res, 0, 0);
     fn(new Pen(g));
+    if (this.cloth > 0 && Card.fabric) this.weave();
     this.tex.needsUpdate = true;
+  }
+  /** lumière douce : le blanc (visages, yeux) et le noir (encre) ne bougent pas, seuls les tons moyens (étoffes) prennent la trame */
+  private weave() {
+    const W = this.cv.width, H = this.cv.height;
+    const t = (Card.tmp ??= document.createElement("canvas"));
+    if (t.width !== W || t.height !== H) { t.width = W; t.height = H; }
+    const tg = t.getContext("2d")!;
+    tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = "source-over"; tg.clearRect(0, 0, W, H);
+    const pat = tg.createPattern(Card.fabric!, "repeat")!;
+    pat.setTransform(new DOMMatrix().scale(0.6 * this.res));
+    tg.fillStyle = pat; tg.fillRect(0, 0, W, H);
+    tg.globalCompositeOperation = "destination-in"; tg.drawImage(this.cv, 0, 0);
+    const g = this.g;
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "soft-light"; g.globalAlpha = Math.min(1, 0.95 * this.cloth);
+    g.drawImage(t, 0, 0); g.restore();
   }
   tint(c: THREE.ColorRepresentation) { (this.mesh.material as THREE.MeshBasicMaterial).color.set(c); }
   face(cam: THREE.Camera) {
