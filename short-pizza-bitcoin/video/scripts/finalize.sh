@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 OUT=../renders/pizza-bitcoin.mp4
 mkdir -p ../renders
-ffmpeg -v error -y -i out/eiffel_video.mp4 -i ../audio/mix.wav -map 0:v:0 -map 1:a:0 \
+ffmpeg -v error -y -i out/pizza_video.mp4 -i ../audio/mix.wav -map 0:v:0 -map 1:a:0 \
   -vf "scale=in_range=full:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 17 -profile:v high -level 4.2 \
   -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart "$OUT"

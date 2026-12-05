@@ -1,0 +1,17 @@
+[
+{"id": "box_open", "d": 1.0, "p": 0.6, "t": "cardboard pizza box lid flipped open, soft cardboard flap thump with a little steam hiss"},
+{"id": "coins_pour", "d": 2.0, "p": 0.6, "t": "cascade of gold coins pouring out like a slot machine jackpot, bright metallic jingling"},
+{"id": "coin_roll", "d": 1.5, "p": 0.6, "t": "a single metal coin rolling and wobbling across a wooden shop counter then spinning to rest"},
+{"id": "egg_crack", "d": 0.8, "p": 0.7, "t": "cartoon egg shell cracking open, one crisp crack"},
+{"id": "pc_fans", "d": 2.0, "p": 0.6, "t": "old desktop computer fans spinning up loudly, hard drive clicking and whirring"},
+{"id": "crickets", "d": 3.0, "p": 0.5, "t": "warm Florida night ambience, crickets chirping, distant cicadas, calm"},
+{"id": "snore", "d": 1.5, "p": 0.6, "t": "cartoon man snoring softly once, comedic snore with a little whistle"},
+{"id": "phone_ring", "d": 1.5, "p": 0.7, "t": "old landline telephone bell ringing twice"},
+{"id": "doorbell", "d": 1.5, "p": 0.7, "t": "classic house doorbell, two tone ding dong"},
+{"id": "camera", "d": 1.0, "p": 0.6, "t": "old film camera flash charging whine then shutter click and flash pop"},
+{"id": "rocket", "d": 3.0, "p": 0.6, "t": "cartoon rocket launch, ignition boom then a roaring whoosh rising up into the sky"},
+{"id": "counter", "d": 2.0, "p": 0.6, "t": "fast mechanical number counter rolling, slot machine digits ticking very quickly"},
+{"id": "car_drive", "d": 2.5, "p": 0.6, "t": "convertible car driving fast past the camera on a desert road, engine roar with doppler"},
+{"id": "munch", "d": 1.0, "p": 0.6, "t": "cartoon person taking a big crunchy bite of pizza and chewing happily"},
+{"id": "box_stack", "d": 1.5, "p": 0.6, "t": "cardboard pizza boxes quickly stacking on top of each other, rapid soft thumps"}
+]

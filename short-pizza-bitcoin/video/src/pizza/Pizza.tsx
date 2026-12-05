@@ -174,8 +174,8 @@ const useImages = () => {
   return ok;
 };
 
-export const Pizza: React.FC = () => {
-  const f = useCurrentFrame();
+export const Pizza: React.FC<{ frame?: number }> = ({ frame }) => {
+  const cur = useCurrentFrame(), f = frame ?? cur; // frame : image imposée (couverture)
   const ok = useFonts();
   const imgs = useImages();
   const { audio, clean } = getInputProps() as { audio?: boolean; clean?: boolean };
@@ -187,7 +187,7 @@ export const Pizza: React.FC = () => {
   void TOTAL;
   return (
     <AbsoluteFill style={{ background: "#141018" }}>
-      {layersAt(f).map((l) => <SegView key={l.seg.a} seg={l.seg} alpha={l.alpha} />)}
+      {layersAt(f).map((l) => <SegView key={l.seg.a} seg={l.seg} alpha={l.alpha} frame={frame} />)}
       {clean ? null : <>
         <YearTag f={f} />
         <NameTag f={f} />
