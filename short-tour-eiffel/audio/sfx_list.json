@@ -1,0 +1,16 @@
+[
+{"id": "hammer", "d": 1.2, "p": 0.6, "t": "rivet hammer clanging twice on a steel girder high up on an iron tower, slight metallic echo"},
+{"id": "newspaper", "d": 1.0, "p": 0.6, "t": "old newspaper snapped open and rustled, crisp paper crinkle"},
+{"id": "shush", "d": 1.0, "p": 0.6, "t": "a man whispering a playful conspiratorial shhh close to the microphone"},
+{"id": "horn", "d": 1.0, "p": 0.7, "t": "vintage 1920s car horn, two short cheerful honks"},
+{"id": "car_peel", "d": 2.5, "p": 0.6, "t": "1920s automobile engine revving up and speeding away fast, fading into the distance"},
+{"id": "tick", "d": 2.0, "p": 0.6, "t": "old clock ticking fast, clock hands spinning, time passing quickly, cartoon"},
+{"id": "whistle", "d": 1.2, "p": 0.7, "t": "policeman blowing a sharp metal police whistle twice"},
+{"id": "shiphorn", "d": 2.5, "p": 0.6, "t": "deep ocean liner steam horn blast in a harbor, seagulls"},
+{"id": "cell_door", "d": 1.5, "p": 0.6, "t": "heavy iron prison cell door with bars sliding and slamming shut, metallic clang with echo"},
+{"id": "sign_fall", "d": 1.2, "p": 0.6, "t": "small wooden sign falling off and landing on hard ground, wooden clatter"},
+{"id": "cafe", "d": 3.0, "p": 0.5, "t": "Paris cafe terrace ambience, cups and saucers clinking, soft chatter, 1920s street"},
+{"id": "scale", "d": 1.2, "p": 0.6, "t": "big mechanical weighing scale needle swinging up with a springy metal creak, cartoon"},
+{"id": "foghorn", "d": 3.0, "p": 0.5, "t": "distant foghorn over a dark bay at night with gentle waves"},
+{"id": "engine", "d": 3.0, "p": 0.5, "t": "1920s limousine engine idling and rolling slowly on gravel"}
+]
