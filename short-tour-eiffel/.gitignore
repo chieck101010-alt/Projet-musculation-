@@ -1,0 +1,7 @@
+voice/voix.wav
+video/node_modules
+video/out/
+video/.remotion/
+video/public/*.wav
+audio/stems/
+audio/*.wav
