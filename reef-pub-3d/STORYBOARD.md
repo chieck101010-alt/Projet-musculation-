@@ -15,7 +15,7 @@ Validé le 06/12/2026. Le parfum est passé de REEF 33 à REEF 19 à la demande 
 | Format | Vertical 9:16, 1080×1920, 30 images/s, pour Snapchat, TikTok et Instagram Reels |
 | Durée | 15 s, plus une version courte de 8 s montée avec les mêmes plans (sans crédit en plus) |
 | Voix off | Aucune : musique et bruitages seulement, comme la référence |
-| Plan final | REEF 19 · ~~79 €~~ **60 €** · reefperfumes.fr |
+| Plan final | REEF 19 · reefperfumes.fr (sans prix, choix du client le 06/12/2026) |
 | Outils imposés | Higgsfield pour les images 3D et le son. Montage final et textes avec HyperFrames |
 
 Fiche officielle : https://www.reefperfumes.fr/produit/reef-19-edp-100ml-parfum-classique/
@@ -82,7 +82,7 @@ Ce qu'on ne copie pas : les plans exacts. Les matières qui volent sont **les vr
 | 3–6 s | **Muguet.** Le flacon flotte de face, devant des bandes diagonales noir et or. Des brins de muguet tournent autour de lui en spirale. Il fait un quart de tour et montre les faces de l'hexagone | Caméra presque fixe, c'est le flacon qui tourne | MUGUET (petit, serif dorée) | « Whoosh » + premier coup de basse |
 | 6–9 s | **Jasmin.** Gros plan incliné sur la plaque dorée REEF 19, sur fond ivoire et champagne. Des fleurs et des pétales de jasmin passent au ralenti. Un reflet de lumière balaie l'or | Caméra qui glisse le long de la plaque | JASMIN | Scintillement doux, cordes |
 | 9–12 s | **Musc blanc.** Vue en plongée : le flacon tombe dans un bassin de liquide blanc nacré. Couronne d'éclaboussures au ralenti, puis le flacon se stabilise | Plongée, léger recul | MUSC BLANC | Gros « splash » + impact grave |
-| 12–15 s | **Fin (montage, pas d'IA).** Fondu au noir, puis le visuel officiel du flacon (détouré) sur fond noir avec un halo doré | Léger zoom avant | **REEF 19** · ~~79 €~~ 60 € · reefperfumes.fr | Impact final et résonance (pas de voix) |
+| 12–15 s | **Fin (montage, pas d'IA).** Fondu au noir, puis le visuel officiel du flacon (détouré) sur fond noir avec un halo doré | Léger zoom avant | **REEF 19** · reefperfumes.fr | Impact final et résonance (pas de voix) |
 
 **Version courte de 8 s :** plans 2, 3 et 4 raccourcis à 2 s chacun, puis la fin pendant 2 s.
 
@@ -118,4 +118,4 @@ Faire les plans finaux directement en 1080p coûterait 64 crédits par plan au l
 ## Risques
 
 - **La gravure « REEF 19 » peut se déformer** quand l'IA anime le flacon. Je vérifie chaque plan et je refais ceux qui ont un problème (c'est prévu dans la marge). Le plan final utilise le visuel officiel, donc la marque est toujours parfaite à la fin.
-- **Le prix promo (60 €)** est celui du site le 06/12/2026. S'il change, il suffit de modifier le texte du plan final : ça ne coûte aucun crédit.
+- **Pas de prix à l'écran** (choix du client). Pour en ajouter un plus tard, il suffit de modifier le texte du plan final : ça ne coûte aucun crédit.
