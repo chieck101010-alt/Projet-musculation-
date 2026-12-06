@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- REEF 19 — version courte 8 s : titres des notes et flashs de lumière aux coupes.
+     Même style que la version 15 s (tracking-in et organic-light-leak-overlay de la bibliothèque HyperFrames), rythme plus rapide. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="titres-8s" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+        <style>
+          #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+          .note { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; font-family: "EB Garamond", serif; }
+          .kicker { display: block; font-size: 30px; letter-spacing: 0.42em; padding-left: 0.42em; color: #e9dcc0; opacity: 0; text-shadow: 0 2px 14px rgba(0,0,0,0.65); }
+          .mot { display: block; margin-top: 16px; font-size: 80px; font-weight: 500; padding-left: var(--hf-tracking-value, 0.7em); color: #f3dfa2; text-shadow: 0 3px 22px rgba(0,0,0,0.55);
+                 background: linear-gradient(180deg, #fff3c9 0%, #f3dfa2 35%, #c9a45c 75%, #a7803a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+          .filet { display: block; width: 220px; height: 2px; margin: 26px auto 0; background: linear-gradient(90deg, transparent, #c9a45c, transparent); transform-origin: 50% 50%; opacity: 0; }
+          #marque { position: absolute; left: 0; top: 300px; padding-left: var(--hf-tracking-value, 0.7em); width: 1080px; text-align: center; font-family: "EB Garamond", serif; font-size: 40px; color: #f3dfa2; text-shadow: 0 2px 16px rgba(0,0,0,0.7); }
+          /* voile sombre à la taille du titre (lisibilité sur les plans clairs ou sur le bouchon doré) */
+          .voile { position: absolute; left: 90px; top: -70px; width: 900px; height: 330px; opacity: 0;
+                   background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(8 6 3 / 66%) 0%, rgb(8 6 3 / 46%) 42%, rgb(8 6 3 / 0%) 74%); }
+          .kicker, .mot, .filet { position: relative; }
+          #n2 .kicker { color: #fffaf0; text-shadow: 0 1px 10px rgb(0 0 0 / 90%), 0 0 22px rgb(0 0 0 / 70%); }
+          /* tracking-in (bibliothèque) */
+          .hf-tracking-in { opacity: 0; letter-spacing: var(--hf-tracking-value, 0.7em); transform: translateY(8px); }
+          /* organic-light-leak-overlay (bibliothèque), couleurs : or chaud + argent de lune */
+          .leak { position: absolute; inset: -16%; opacity: 0; overflow: hidden; mix-blend-mode: screen; }
+          .leak .l { position: absolute; inset: -20%; }
+          .leak .l-or { background: radial-gradient(ellipse 52% 110% at 10% 58%, rgb(255 244 210 / 92%), transparent 45%), radial-gradient(ellipse 72% 120% at 24% 54%, rgb(214 168 82 / 80%), transparent 66%); filter: blur(30px); }
+          .leak .l-lune { background: radial-gradient(ellipse 58% 105% at 78% 34%, rgb(175 195 214 / 70%), rgb(244 239 230 / 28%) 48%, transparent 76%); filter: blur(44px); }
+          .leak .l-bande { background: linear-gradient(104deg, transparent 24%, rgb(201 164 92 / 30%) 40%, rgb(255 247 220 / 75%) 51%, rgb(201 164 92 / 22%) 62%, transparent 78%); filter: blur(22px); }
+        </style>
+
+        <div id="n1" class="clip note" data-start="0.05" data-duration="1.75" data-track-index="1">
+          <span class="kicker">NOTE DE TÊTE</span>
+          <span class="mot hf-tracking-in">MUGUET</span>
+          <span class="filet"></span>
+        </div>
+        <div id="n2" class="clip note" data-start="1.95" data-duration="1.65" data-track-index="1">
+          <span class="voile"></span>
+          <span class="kicker">NOTE DE CŒUR</span>
+          <span class="mot hf-tracking-in">JASMIN</span>
+          <span class="filet"></span>
+        </div>
+        <div id="n3" class="clip note" data-start="3.75" data-duration="1.65" data-track-index="1">
+          <span class="voile"></span>
+          <span class="kicker">NOTE DE FOND</span>
+          <span class="mot hf-tracking-in">MUSC BLANC</span>
+          <span class="filet"></span>
+        </div>
+
+        <div id="f1" class="clip" data-start="1.45" data-duration="0.9" data-track-index="2" data-layout-allow-overflow>
+          <div class="leak"><div class="l l-or"></div><div class="l l-lune"></div><div class="l l-bande"></div></div>
+        </div>
+        <div id="f2" class="clip" data-start="3.2" data-duration="0.9" data-track-index="2" data-layout-allow-overflow>
+          <div class="leak"><div class="l l-or"></div><div class="l l-lune"></div><div class="l l-bande"></div></div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            var tl = gsap.timeline({ paused: true });
+
+            // titres des notes, rythme court : kicker, mot (tracking-in), filet doré, sortie
+            [["#n1", 0.05, 1.75], ["#n2", 1.95, 1.65], ["#n3", 3.75, 1.65]].forEach(function (n) {
+              var id = n[0], t = n[1], d = n[2];
+              if (id !== "#n1") {
+                tl.fromTo(id + " .voile", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "sine.out" }, t);
+                tl.to(id + " .voile", { opacity: 0, duration: 0.3, ease: "sine.in" }, t + d - 0.35);
+              }
+              tl.fromTo(id + " .kicker", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, t + 0.12);
+              tl.fromTo(id + " .mot", { opacity: 0, "--hf-tracking-value": "0.4em", y: 6 }, { opacity: 1, "--hf-tracking-value": "0.18em", y: 0, duration: 0.75, ease: "power3.out" }, t + 0.15);
+              tl.fromTo(id + " .filet", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.out" }, t + 0.35);
+              tl.to([id + " .kicker", id + " .mot", id + " .filet"], { opacity: 0, y: -6, duration: 0.3, ease: "sine.in" }, t + d - 0.35);
+            });
+
+            // flashs de lumière aux coupes (1,9 s et 3,65 s), plus doux vers les plans clairs
+            [["#f1", 1.45, 0.75], ["#f2", 3.2, 0.55]].forEach(function (f) {
+              var id = f[0], t = f[1], pic = f[2], d = 0.9;
+              tl.fromTo(id + " .leak", { opacity: 0 }, { opacity: pic, duration: d * 0.45, ease: "sine.out" }, t);
+              tl.to(id + " .leak", { opacity: 0, duration: d * 0.5, ease: "sine.in" }, t + d * 0.48);
+              tl.fromTo(id + " .l-or", { xPercent: -24, scale: 0.92 }, { xPercent: 18, scale: 1.1, duration: d, ease: "sine.inOut" }, t);
+              tl.fromTo(id + " .l-lune", { xPercent: 20, yPercent: -8 }, { xPercent: -16, yPercent: 8, duration: d, ease: "sine.inOut" }, t);
+              tl.fromTo(id + " .l-bande", { xPercent: -30 }, { xPercent: 26, duration: d, ease: "sine.inOut" }, t);
+            });
+
+            window.__timelines = window.__timelines || {};
+            window.__timelines["titres-8s"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

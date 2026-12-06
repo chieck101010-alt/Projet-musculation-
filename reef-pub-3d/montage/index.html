@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .vw { position: absolute; inset: 0; overflow: hidden; }
+      .vw video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #w1 { z-index: 1; } #w2 { z-index: 2; opacity: 0; } #w3 { z-index: 3; opacity: 0; } #w4 { z-index: 4; opacity: 0; }
+      #titres { z-index: 10; } #fin { z-index: 11; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+      <!-- REEF 19 — pub 3D 15 s (9:16). Plans animés par Kling 4.0 sur Higgsfield à partir d'images de départ faites avec les visuels officiels. -->
+
+      <!-- plans vidéo (muets : le son est posé à part) -->
+      <div id="w1" class="vw"><video id="v1" class="clip" src="assets/plan1.mp4" muted playsinline data-start="0" data-duration="3.2" data-track-index="0"></video></div>
+      <div id="w2" class="vw"><video id="v2" class="clip" src="assets/plan2.mp4" muted playsinline data-start="2.85" data-media-start="0.3" data-duration="3.35" data-track-index="1"></video></div>
+      <div id="w3" class="vw"><video id="v3" class="clip" src="assets/plan3.mp4" muted playsinline data-start="5.85" data-duration="3.35" data-track-index="0"></video></div>
+      <div id="w4" class="vw"><video id="v4" class="clip" src="assets/plan4.mp4" muted playsinline data-start="8.85" data-duration="3.15" data-track-index="1"></video></div>
+
+      <!-- textes des notes + flashs de lumière, puis plan final -->
+      <div id="titres" data-composition-id="titres" data-composition-src="compositions/titres.html" data-start="0" data-duration="15" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fin" data-composition-id="fin" data-composition-src="compositions/fin.html" data-start="11.5" data-duration="3.5" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- musique : ElevenLabs Music v2.5 (Higgsfield), décalée de 2 s pour que son coup fort tombe sur l'éclaboussure (9 s) -->
+      <audio id="musique" class="clip" src="assets/sons/musique.mp3" data-start="2" data-duration="13" data-track-index="4" data-volume="2" data-fade-out="0.8"></audio>
+      <!-- bruitages : Epidemic Sound (Higgsfield) -->
+      <audio id="nuit" class="clip" src="assets/sons/nuit.mp3" data-start="0" data-media-start="4" data-duration="3.6" data-track-index="5" data-volume="0.9" data-fade-in="0.15" data-fade-out="1.2"></audio>
+      <audio id="splash" class="clip" src="assets/sons/splash.mp3" data-start="8.95" data-media-start="0.95" data-duration="2" data-track-index="5" data-volume="0.85" data-fade-out="0.4"></audio>
+      <audio id="boom" class="clip" src="assets/sons/boom.mp3" data-start="11.45" data-duration="3.55" data-track-index="5" data-volume="0.6" data-fade-out="0.8"></audio>
+      <audio id="scintille1" class="clip" src="assets/sons/shimmer.mp3" data-start="0.25" data-duration="2.6" data-track-index="6" data-volume="0.8" data-fade-out="0.8"></audio>
+      <audio id="scintille2" class="clip" src="assets/sons/shimmer.mp3" data-start="6.4" data-duration="2.4" data-track-index="6" data-volume="0.45" data-fade-out="0.6"></audio>
+      <audio id="scintille3" class="clip" src="assets/sons/shimmer.mp3" data-start="13.05" data-duration="1.95" data-track-index="6" data-volume="0.5" data-fade-out="0.5"></audio>
+      <audio id="souffle0" class="clip" src="assets/sons/whoosh.mp3" data-start="0" data-duration="1.55" data-track-index="8" data-volume="0.35" data-fade-in="0.3" data-fade-out="0.4"></audio>
+      <audio id="souffle1" class="clip" src="assets/sons/whoosh.mp3" data-start="1.55" data-duration="3" data-track-index="7" data-volume="0.42" data-fade-out="0.6"></audio>
+      <audio id="souffle2" class="clip" src="assets/sons/whoosh.mp3" data-start="4.6" data-duration="3" data-track-index="7" data-volume="0.36" data-fade-out="0.6"></audio>
+    </div>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        // transitions « zoom traversant » : le plan qui part grossit, le suivant arrive en fondu et se pose (sous les flashs dorés)
+        [["#w1", "#w2", 3.0], ["#w2", "#w3", 6.0], ["#w3", "#w4", 9.0]].forEach(function (c) {
+          var out = c[0], inn = c[1], t = c[2];
+          tl.fromTo(out, { scale: 1.0 }, { scale: 1.09, duration: 0.5, ease: "power2.in" }, t - 0.4);
+          tl.fromTo(inn, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, t - 0.15);
+          tl.fromTo(inn, { scale: 1.07 }, { scale: 1.0, duration: 0.8, ease: "power2.out" }, t - 0.15);
+        });
+        // fin : le dernier plan se fond dans le noir pendant que le flacon officiel apparaît
+        tl.to("#w4", { opacity: 0, duration: 0.55, ease: "sine.inOut" }, 11.4);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

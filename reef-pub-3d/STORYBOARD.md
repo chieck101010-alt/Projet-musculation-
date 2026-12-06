@@ -82,38 +82,49 @@ Ce qu'on ne copie pas : les plans exacts. Les matières qui volent sont **les vr
 | 3–6 s | **Muguet.** Le flacon flotte de face, devant des bandes diagonales noir et or. Des brins de muguet tournent autour de lui en spirale. Il fait un quart de tour et montre les faces de l'hexagone | Caméra presque fixe, c'est le flacon qui tourne | MUGUET (petit, serif dorée) | « Whoosh » + premier coup de basse |
 | 6–9 s | **Jasmin.** Gros plan incliné sur la plaque dorée REEF 19, sur fond ivoire et champagne. Des fleurs et des pétales de jasmin passent au ralenti. Un reflet de lumière balaie l'or | Caméra qui glisse le long de la plaque | JASMIN | Scintillement doux, cordes |
 | 9–12 s | **Musc blanc.** Vue en plongée : le flacon tombe dans un bassin de liquide blanc nacré. Couronne d'éclaboussures au ralenti, puis le flacon se stabilise | Plongée, léger recul | MUSC BLANC | Gros « splash » + impact grave |
-| 12–15 s | **Fin (montage, pas d'IA).** Fondu au noir, puis le visuel officiel du flacon (détouré) sur fond noir avec un halo doré | Léger zoom avant | **REEF 19** · reefperfumes.fr | Impact final et résonance (pas de voix) |
+| 11,5–15 s | **Fin (montage, pas d'IA).** Fondu au noir, puis le visuel officiel du flacon (détouré) sur fond noir avec un halo doré | Léger zoom avant | **REEF 19** · reefperfumes.fr | Impact final et résonance (pas de voix) |
 
 **Version courte de 8 s :** plans 2, 3 et 4 raccourcis à 2 s chacun, puis la fin pendant 2 s.
 
-## Comment on produit (Higgsfield)
+## Production réelle (06/12/2026)
 
-1. Pour chaque plan, une **image de départ** est créée à partir des visuels officiels (GPT Image 2.6 ; Nano Banana Pro en comparaison sur le gros plan). Je vérifie le flacon et la gravure **avant** d'animer, et je montre les images au client.
-2. **Animation** avec Seedance 2.5 :
-   - d'abord un brouillon peu cher en 480p ;
-   - puis la version finale en 720p, avec les visuels officiels comme référence ;
-   - chaque plan dure 4 s et sera coupé à 3 s.
-3. **Musique** générée avec ElevenLabs Music v2.5 : luxe, nocturne et feutré, avec des coups de basse calés sur les coupes. **Bruitages** placés image par image. Pas de voix off (choix validé).
-4. **Montage** avec HyperFrames :
-   - textes ;
-   - plan final avec le visuel officiel ;
-   - agrandissement en 1080×1920 ;
-   - son mixé au niveau des réseaux sociaux.
+### Ce qui a changé par rapport au plan
 
-## Budget (crédits Higgsfield, devis vérifiés le 06/12/2026)
+- **Seedance 2.5 est refusé sur le plan Starter** (il faut le plan Plus). Les 4 plans ont donc été animés avec **Kling 4.0**, accepté sur Starter et moins cher, directement en 1080p (4 s par plan, sans brouillon).
+- Le nom **REEF 19** apparaît discrètement dès la première seconde, et chaque note a un petit titre au-dessus (« NOTE DE TÊTE », « NOTE DE CŒUR », « NOTE DE FOND »).
+- Le plan final commence à 11,5 s au lieu de 12 s, pour laisser l'adresse du site plus de 2 s à l'écran.
+- Sur le gros plan du jasmin et sur l'éclaboussure, un voile sombre, doux et à la taille du titre, garde le texte lisible.
+
+### Outils utilisés
+
+| Élément | Outil |
+|---|---|
+| Images de départ | GPT Image 2.6 (Higgsfield), avec les visuels officiels en référence |
+| Animation des 4 plans | Kling 4.0, 1080p (Higgsfield) |
+| Musique | ElevenLabs Music v2.5 (Higgsfield), instrumentale de 18 s. Elle est décalée pour que son coup fort tombe sur l'éclaboussure |
+| Bruitages | Epidemic Sound (Higgsfield) : nuit et grillons, souffle aérien, scintillement, éclaboussure, impact grave. Pour la version 8 s, ils ont été téléchargés à part, comme la licence le demande |
+| Flacon du plan final | Photo officielle agrandie en 2K (Bytedance Upscale), puis détourée (Background Remover), Higgsfield |
+| Montage, textes, transitions | HyperFrames. Composants de la bibliothèque : `tracking-in`, `text-shimmer` et `organic-light-leak-overlay`, recolorés or et argent de lune |
+| Volume final | Normalisé à -14 LUFS, avec un pic à -1,5 dB (norme des réseaux sociaux) |
+
+### Fichiers
+
+- `montage/` : projet HyperFrames de la version 15 s (`index.html`, `compositions/titres.html`, `compositions/fin.html`).
+- `montage-8s/` : projet HyperFrames de la version 8 s (plans 2, 3 et 4, puis le plan final).
+- `renders/reef19-pub-15s.mp4` et `renders/reef19-pub-8s.mp4` : les vidéos finies (1080×1920, 30 images/s, H.264 et AAC).
+
+## Crédits Higgsfield réellement dépensés
 
 | Étape | Crédits |
 |---|---|
-| 5 images de départ (dont 1 de comparaison), 2 crédits chacune | 10 |
-| 4 brouillons vidéo 480p × 4 s (3 crédits/s) | 48 |
-| Marge pour refaire 2 brouillons | 24 |
-| 4 plans finaux 720p × 4 s (7 crédits/s) | 112 |
-| Musique (2 essais) | ~6 |
-| **Total estimé** | **~200 crédits sur tes 280** |
+| 5 images de départ (dont 1 refusée) | 10 |
+| 4 plans Kling 4.0 1080p × 4 s | 60 |
+| Musique | 2,62 |
+| Agrandissement du flacon officiel | 2 |
+| Détourage du flacon | 1 |
+| **Total** | **75,62 crédits** (il en reste 204,38) |
 
-Avec les tarifs publics du plan Starter (environ 19 $ par mois pour 270 crédits), ça représente environ 14 $. Ces crédits sont déjà payés dans ton abonnement.
-
-Faire les plans finaux directement en 1080p coûterait 64 crédits par plan au lieu de 28 : ça ne rentre pas dans le solde si on veut faire des brouillons. Je recommande donc 720p, puis un agrandissement en 1080p au montage.
+C'est bien moins que les ~200 crédits prévus : Kling coûte moins cher et il n'y a pas eu de brouillons.
 
 ## Risques
 

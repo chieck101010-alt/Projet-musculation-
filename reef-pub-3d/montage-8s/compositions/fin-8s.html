@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- REEF 19 — plan final de la version courte 8 s (5,4 → 8 s), même mise en page que la version 15 s, apparitions plus rapides.
+     Visuels officiels utilisés tels quels : flacon (photo officielle agrandie puis détourée sur Higgsfield) et logo REEF.
+     « REEF 19 » : composant « tracking-in » puis balayage « text-shimmer » de la bibliothèque HyperFrames, recolorés en or. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="fin-8s" data-start="0" data-duration="2.6" data-width="1080" data-height="1920">
+        <style>
+          #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font-family: "EB Garamond", serif; }
+          #halo { position: absolute; left: 140px; top: 260px; width: 800px; height: 900px; opacity: 0;
+                  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(243 223 162 / 46%) 0%, rgb(201 164 92 / 26%) 34%, rgb(201 164 92 / 8%) 58%, transparent 72%); }
+          #logo { position: absolute; left: 487px; top: 300px; width: 106px; height: 120px; opacity: 0; }
+          #flacon { position: absolute; left: 446px; top: 446px; width: 188px; height: 540px; opacity: 0; }
+          #img-flacon { position: absolute; left: 0; top: 0; width: 188px; height: 540px; }
+          #reflet-flacon { position: absolute; left: 0; top: 540px; width: 188px; height: 135px; opacity: 0.22; }
+          #balayage { position: absolute; inset: 0; opacity: 0.9;
+                      -webkit-mask-image: url(assets/flacon-officiel.png); mask-image: url(assets/flacon-officiel.png);
+                      -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+                      background-image: linear-gradient(115deg, transparent 0%, transparent 42%, rgb(255 248 225 / 55%) 50%, transparent 58%, transparent 100%);
+                      background-size: 300% 100%; background-position: 100% 50%; mix-blend-mode: screen; }
+          #nom { position: absolute; left: 0; top: 996px; width: 1080px; text-align: center; font-size: 84px; font-weight: 500; line-height: 1.1;
+                 letter-spacing: var(--hf-tracking-value, 0.6em); padding-left: var(--hf-tracking-value, 0.6em); opacity: 0;
+                 background-image: linear-gradient(110deg, #b48b45 0%, #f3dfa2 40%, #fff8e1 50%, #f3dfa2 60%, #c9a45c 100%);
+                 background-size: 300% 100%; background-position: 100% 50%; background-repeat: no-repeat;
+                 -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+          #edp { position: absolute; left: 0; top: 1102px; width: 1080px; text-align: center; font-size: 28px; letter-spacing: 0.45em; padding-left: 0.45em; color: #e9dcc0; opacity: 0; }
+          #filet { position: absolute; left: 430px; top: 1150px; width: 220px; height: 2px; background: linear-gradient(90deg, transparent, #c9a45c, transparent); opacity: 0; }
+          #site { position: absolute; left: 0; top: 1162px; width: 1080px; text-align: center; font-size: 40px; letter-spacing: 0.08em; color: #f4efe6; opacity: 0; }
+        </style>
+
+        <div id="halo"></div>
+        <img id="logo" src="assets/logo-reef.png" alt="Logo REEF" />
+        <div id="flacon">
+          <img id="reflet-flacon" src="assets/flacon-reflet.png" alt="" />
+          <img id="img-flacon" src="assets/flacon-officiel.png" alt="Flacon REEF 19" />
+          <div id="balayage"></div>
+        </div>
+        <div id="nom">REEF 19</div>
+        <div id="edp">EAU DE PARFUM</div>
+        <div id="filet"></div>
+        <div id="site">reefperfumes.fr</div>
+
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#halo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1.0, duration: 0.9, ease: "sine.out" }, 0.0);
+            tl.to("#halo", { opacity: 0.8, scale: 1.05, duration: 1.7, ease: "sine.inOut" }, 0.9);
+            tl.fromTo("#flacon", { opacity: 0, y: 20, scale: 0.95 }, { opacity: 1, y: 0, scale: 1.0, duration: 0.7, ease: "power3.out" }, 0.0);
+            tl.to("#flacon", { scale: 1.04, duration: 1.9, ease: "sine.inOut" }, 0.7);
+            tl.fromTo("#balayage", { backgroundPosition: "100% 50%" }, { backgroundPosition: "0% 50%", duration: 0.8, ease: "sine.inOut" }, 0.6);
+            tl.fromTo("#logo", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.15);
+            tl.fromTo("#nom", { opacity: 0, "--hf-tracking-value": "0.3em", y: 8 }, { opacity: 1, "--hf-tracking-value": "0.16em", y: 0, duration: 0.7, ease: "power3.out" }, 0.2);
+            tl.fromTo("#nom", { backgroundPosition: "100% 50%" }, { backgroundPosition: "0% 50%", duration: 0.8, ease: "sine.inOut" }, 1.2);
+            tl.fromTo("#edp", { opacity: 0 }, { opacity: 0.85, duration: 0.4, ease: "sine.out" }, 0.35);
+            tl.fromTo("#filet", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.4);
+            tl.fromTo("#site", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.4);
+
+            window.__timelines = window.__timelines || {};
+            window.__timelines["fin-8s"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
