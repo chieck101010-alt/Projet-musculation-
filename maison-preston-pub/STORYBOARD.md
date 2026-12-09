@@ -2,7 +2,7 @@
 
 Studio Loftus-cheek · Pub 15 s · 9:16 · 1080×1920 · 25 i/s
 Fichier final : `renders/Maison_Preston_ClaudeCode_FINAL.mp4`
-Statut : **storyboard à valider, aucune production lancée**
+Statut : **validé et produit** — vidéo livrée dans `renders/` (timings finaux ci-dessous, section 4)
 
 ---
 
@@ -38,7 +38,7 @@ Ce que fait la référence, seconde par seconde :
 | Vue éclatée répétée sans récit | 7,8–9,7 s | Remplacée par le **réassemblage**, qui mène naturellement à la rotation |
 | Coupes sèches vers et depuis la macro | 4,8 s | Plongée « zoom à travers » dans le mouvement, puis remontée symétrique |
 | Son plat | LRA 2,6 LU, niveau constant | Vraie progression : intro feutrée → montée → pic au logo ; −14 LUFS, crête ≤ −1 dBTP |
-| Slogan en zone masquée | slogan vers 1 780 px (sous l'interface TikTok/Reels) | Bloc logo entre 990 et 1 310 px |
+| Slogan en zone masquée | slogan vers 1 780 px (sous l'interface TikTok/Reels) | Bloc logo entre 968 et 1 218 px, texte large de 480 px maximum (zones sûres TikTok, Reels, Shorts vérifiées par `hyperframes check`) |
 
 ## 3. Direction artistique
 
@@ -57,13 +57,13 @@ Ce que fait la référence, seconde par seconde :
 | 4 | 4,40–7,60 | **Le cœur** — Macro1 (0,4→3,6 s, vitesse réelle) | Travelling d'origine + mise au point qui se fait (flou → net en 0,4 s) + poussée 100→104 % | — | Tic-tac du balancier calé sur le tempo · rouages · cliquets d'échappement en très gros plan · 2e couche musicale |
 | 5 | 7,60–8,00 | **Remontée** — macro → vue éclatée | Dézoom symétrique au plan 3 | — | Souffle inversé |
 | 6 | 8,00–10,00 | **Réassemblage** — Assembly à l'endroit (0→3,9 s) | Rampe ~1,9× puis freinage ; le verre se pose pile à 9,84 s ; léger flou de mouvement | — | Cascade de cliquetis · « clac » de verrouillage à 9,84 s · 0,15 s de respiration |
-| 7 | 10,00–15,00 | **Rotation finale** — Hero_4 (0→5,0 s), vitesse d'origine, **préservée** | Raccord invisible à 10,00. 12,0–13,4 : recul doux, la montre passe à ~72 % (échelle uniforme) et monte dans le tiers haut ; bas du bracelet fondu au noir | — | 10,00 impact grave + note tenue · frottement métallique très discret pendant la rotation |
-| 7a | 12,20 | Couronne or rose (logo officiel détouré) | Fondu + montée 24 px + halo doux ; reflet qui traverse la couronne 12,9–13,6 | — | **Signature sonore** : impact feutré + carillon métallique, longue réverbération |
-| 7b | 12,50–13,10 | Nom | Interlettrage qui se resserre | MAISON PRESTON | — |
-| 7c | 12,90–13,20 | Filet or rose | Trait qui se dessine depuis le centre | — | — |
-| 7d | 13,00–15,00 | Slogan | Flou → net ; lisible 2 s | Le temps a du caractère. | Résolution musicale, fin douce à 15,00 s (pas de coupure sèche) |
+| 7 | 10,00–15,00 | **Rotation finale** — Hero_4 (0→5,0 s), vitesse d'origine, **préservée** | Raccord invisible à 10,00. 11,30–12,50 : recul doux à 55 % (échelle uniforme), boîtier centré en haut ; 12,50–15,00 : léger recul continu (55→49 %) qui compense l'avancée du plan source. Bords du plan et bas du bracelet fondus au noir (terminé à 12,20) | — | Frottement métallique discret, musique au sommet vers 11,5 s |
+| 7a | 12,20 | Couronne or rose (logo officiel détouré Adobe) | Fondu + montée 18 px + halo doux ; reflet qui traverse la couronne 12,50–13,25 | — | **Signature sonore** : impact feutré + carillon métallique (12,20) · ting du reflet (12,70) |
+| 7b | 12,30–13,20 | Nom | Interlettrage qui se resserre (0,28 → 0,18 em) | MAISON PRESTON | — |
+| 7c | 12,50–12,90 | Filet or rose | Trait qui se dessine depuis le centre | — | — |
+| 7d | 12,50–15,00 | Slogan | Flou → net mot à mot ; lisible 2,2 s et plus | Le temps a du caractère. | Résolution musicale, fin douce à 15,00 s (pas de coupure sèche) |
 
-Zones sûres 9:16 : montre entre 140 et 960 px, bloc logo entre 990 et 1 310 px, centré (rien sous la barre d'actions à droite).
+Zones sûres 9:16 : montre entre 170 et 920 px, bloc logo entre 968 et 1 218 px, centré, texte limité à 480 px de large (rien sous la barre d'actions à droite).
 
 ## 5. Son (ElevenLabs)
 

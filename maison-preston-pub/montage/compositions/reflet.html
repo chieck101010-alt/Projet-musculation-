@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    /* Bande de lumière qui traverse la lunette (d'après shimmer-sweep).
+       Le mode de fusion « overlay » est porté par l'hôte dans index.html. */
+    #rf-band {
+      position: absolute;
+      inset: 0;
+      --shimmer-pos: -25%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        transparent calc(var(--shimmer-pos) - 11%),
+        rgba(255, 248, 240, 0.5) var(--shimmer-pos),
+        transparent calc(var(--shimmer-pos) + 11%),
+        transparent 100%
+      );
+    }
+  </style>
+
+  <div id="root" data-composition-id="reflet" data-width="1080" data-height="1920">
+    <div id="rf-band"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Passage au centre de la lunette vers 0,60 s
+    tl.fromTo("#rf-band", { "--shimmer-pos": "-25%" }, { "--shimmer-pos": "125%", duration: 0.95, ease: "power2.inOut" }, 0.12);
+    window.__timelines["reflet"] = tl;
+  </script>
+</template>

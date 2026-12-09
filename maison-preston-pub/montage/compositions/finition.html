@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Vignettage discret (registry : vignette), centre légèrement remonté sur la montre */
+    #hf-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(0, 0, 0, 0.55) 100%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="finition" data-width="1080" data-height="1920">
+    <div id="hf-vignette"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#hf-vignette", { opacity: 1 }, 0);
+    window.__timelines["finition"] = tl;
+  </script>
+</template>

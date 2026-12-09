@@ -1,0 +1,5 @@
+# Intermédiaire de mixage (régénéré par scripts/mix.py)
+audio/premix.wav
+renders/work-*
+renders/.*hf-transaction*
+__pycache__/
