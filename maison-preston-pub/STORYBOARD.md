@@ -90,3 +90,38 @@ Si la musique ElevenLabs n'est pas accessible par l'API avec l'abonnement Starte
 
 1. **Texte du cadran généré par IA** : on lit « WATER RESISTAL / DAYSTETR / HEBITAGE » en gros plan final. Ce n'est pas corrigeable sans régénérer le plan ; le recul final à ~72 % le rend nettement moins lisible.
 2. **Typographie** : Cormorant Garamond (continuité) ou Bodoni Moda (plus couture).
+
+---
+
+## 8. Version 2 (retouches, sans régénération ni crédit)
+
+Demande : ouverture plus dynamique, macro plus courte, reflet du boîtier atténué, cadrage final de la référence hybride, montre et bloc logo agrandis, noirs rééquilibrés, rotation préservée, synchro des bruitages vérifiée. Outils : HyperFrames (montage) et FFmpeg (lecture, écriture, mixage). Les plates sont recalculées par le même script local qu'en v1 (`scripts/plates.py`, interpolation OpenCV, sans IA). La v1 est archivée dans `renders/archives/`.
+
+| # | Temps v2 | Plan | Changement par rapport à la v1 |
+|---|---|---|---|
+| 1-2 | 0,00–3,60 | Accroche + désassemblage (Assembly à l'envers) | Plus d'image figée : le verre décolle à 0,28 s, mouvement maximal vers 0,8–1,0 s, puis ralenti sur la vue éclatée. Poussée caméra 100→106 % en 0,7 s. Reflet de la lunette raccourci (0,04–0,64 s) et adouci |
+| 3 | 3,60–4,00 | Plongée | Zoom à travers 110→175 % avec flou de zoom |
+| 4 | 3,76–6,84 | Macro (Macro1) | **3,08 s au lieu de 3,6 s** ; mise au point flou → net en 0,6 s |
+| 5 | 6,60–7,00 | Remontée | Dézoom symétrique |
+| 6 | 7,00–10,00 | Réassemblage | Courbe revue : mouvement soutenu jusqu'à 9,48 s, arrêt net du verre à 9,84 s (le « clac » tombe dessus) |
+| 7 | 10,00–15,00 | Rotation finale (Hero_4, vitesse d'origine **préservée**) | Reflet en étoile de la source (images 4 à 19) atténué de 80 %. Recadrage façon référence : montre à **85 % puis 76 %** de l'écran (v1 : 55→49 %), boîtier en haut, bracelet fondu au noir vers 1 280 px |
+| 7a | 12,30 | Couronne or rose | **246 px de large** (v1 : 150) entre 1 342 et 1 583 px, halo élargi |
+| 7b | 12,45 | MAISON PRESTON | **72 px**, 745 px de large, à 1 624–1 672 px |
+| 7c | 12,60 | Filet | 120 px à 1 711 px |
+| 7d | 12,55–15,00 | Le temps a du caractère. | **68 px italique**, 585 px de large, à 1 749–1 817 px |
+
+Mesures prises sur la référence hybride : couronne 1 343–1 583 px (244 px de large), nom 742 px, filet 119 px, slogan 1 749–1 818 px (589 px). Le dernier plan de la référence n'est pas Hero_4 (montre plus éloignée, bracelet plus long) : sa mise en page est reproduite avec Hero_4.
+
+### Synchronisation mesurée (tolérance −45 / +125 ms, ITU-R BT.1359)
+
+| Événement image | Son | Écart |
+|---|---|---|
+| Verre qui décolle (0,36 s) | déclic | +35 ms |
+| Séparation des pièces (0,80 s) | pièces | −15 ms |
+| Pic de la plongée (3,88 s) | souffle | −25 ms |
+| Pic de la remontée (6,84 s) | souffle inversé | +10 ms |
+| Verre posé (9,84 s) | « clac » | +25 ms |
+| Raccord (10,00 s) | impact grave | −25 ms |
+| Apparition de la couronne (12,34 s) | signature | −10 ms |
+
+Son final : −14,3 LUFS, crête −1,9 dBTP, LRA 7,2 LU. Proportions de la montre conservées (rapport largeur/hauteur 0,999 à 1,000). Aucune image figée sur 375.

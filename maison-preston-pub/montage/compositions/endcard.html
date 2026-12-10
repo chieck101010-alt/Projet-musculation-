@@ -20,20 +20,20 @@
     /* Halo or rose derrière la couronne */
     #ec-halo {
       position: absolute;
-      left: 420px;
-      top: 908px;
-      width: 240px;
-      height: 220px;
-      background: radial-gradient(closest-side, rgba(248, 207, 176, 0.42), rgba(192, 137, 103, 0.14) 55%, transparent 100%);
+      left: 300px;
+      top: 1253px;
+      width: 480px;
+      height: 420px;
+      background: radial-gradient(closest-side, rgba(248, 207, 176, 0.34), rgba(192, 137, 103, 0.11) 55%, transparent 100%);
       opacity: 0;
     }
     /* Couronne officielle détourée (Adobe) */
     #ec-crown {
       position: absolute;
-      left: 489px;
-      top: 968px;
-      width: 102px;
-      height: 100px;
+      left: 410px;
+      top: 1335px;
+      width: 260px;
+      height: 256px;
       opacity: 0;
     }
     #ec-crown img {
@@ -64,19 +64,19 @@
     #ec-name {
       position: absolute;
       left: 0;
-      top: 1100px;
+      top: 1612px;
       width: 1080px;
       text-align: center;
       font-family: "Cormorant Garamond", serif;
       font-weight: 600;
-      font-size: 38px;
+      font-size: 72px;
       line-height: 1;
       color: #f3ece4;
       white-space: nowrap;
     }
     #ec-name span {
       display: inline-block;
-      --hf-tracking-value: 0.28em;
+      --hf-tracking-value: 0.22em;
       letter-spacing: var(--hf-tracking-value);
       padding-left: var(--hf-tracking-value);
       opacity: 0;
@@ -84,9 +84,9 @@
     /* Filet or rose */
     #ec-rule {
       position: absolute;
-      left: 492px;
-      top: 1160px;
-      width: 96px;
+      left: 467px;
+      top: 1711px;
+      width: 146px;
       height: 2px;
       background: linear-gradient(90deg, transparent, #c08967 22%, #f8cfb0 50%, #c08967 78%, transparent);
       transform-origin: 50% 50%;
@@ -95,15 +95,15 @@
     #ec-slogan {
       position: absolute;
       left: 0;
-      top: 1178px;
+      top: 1744px;
       width: 1080px;
       display: flex;
       justify-content: center;
-      gap: 11px;
+      gap: 18px;
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-weight: 500;
-      font-size: 40px;
+      font-size: 68px;
       line-height: 1;
       color: #ecc9b1;
     }
@@ -119,9 +119,9 @@
       <img src="assets/logo/couronne.png" alt="Couronne Maison Preston" />
       <div id="ec-crown-shine"></div>
     </div>
-    <div id="ec-name"><span data-var-text="brand">MAISON PRESTON</span></div>
+    <div id="ec-name" data-layout-allow-safe-zone><span data-var-text="brand">MAISON PRESTON</span></div>
     <div id="ec-rule"></div>
-    <div id="ec-slogan" data-layout-allow-overlap>
+    <div id="ec-slogan" data-layout-allow-overlap data-layout-allow-safe-zone>
       <span>Le</span><span>temps</span><span>a</span><span>du</span><span>caractère.</span>
     </div>
   </div>
@@ -129,31 +129,31 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // 12,20 s : la couronne se pose, halo doux
-    tl.fromTo("#ec-crown", { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "expo.out" }, 0.3);
-    tl.fromTo("#ec-halo", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.3);
-    tl.to("#ec-halo", { opacity: 0.45, duration: 1.0, ease: "sine.inOut" }, 0.85);
+    // 12,30 s : la couronne se pose, halo doux
+    tl.fromTo("#ec-crown", { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "expo.out" }, 0.4);
+    tl.fromTo("#ec-halo", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.4);
+    tl.to("#ec-halo", { opacity: 0.45, duration: 1.0, ease: "sine.inOut" }, 1.1);
 
-    // 12,30 s : MAISON PRESTON, l'interlettrage se resserre
+    // 12,45 s : MAISON PRESTON, l'interlettrage se resserre
     tl.fromTo(
       "#ec-name span",
-      { opacity: 0, y: 8, "--hf-tracking-value": "0.28em" },
-      { opacity: 1, y: 0, "--hf-tracking-value": "0.18em", duration: 0.9, ease: "power3.out" },
-      0.4,
+      { opacity: 0, y: 10, "--hf-tracking-value": "0.22em" },
+      { opacity: 1, y: 0, "--hf-tracking-value": "0.14em", duration: 0.9, ease: "power3.out" },
+      0.55,
     );
 
-    // 12,50 s : le filet se dessine depuis le centre
-    tl.fromTo("#ec-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
+    // 12,60 s : le filet se dessine depuis le centre
+    tl.fromTo("#ec-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.7);
 
-    // 12,50–13,25 s : reflet sur la couronne
-    tl.fromTo("#ec-crown-shine", { "--shimmer-pos": "-30%" }, { "--shimmer-pos": "130%", duration: 0.75, ease: "power2.inOut" }, 0.6);
+    // 12,60–13,35 s : reflet sur la couronne
+    tl.fromTo("#ec-crown-shine", { "--shimmer-pos": "-30%" }, { "--shimmer-pos": "130%", duration: 0.75, ease: "power2.inOut" }, 0.7);
 
-    // 12,50 s : le slogan sort du flou, mot à mot (tenu plus de 2 s)
+    // 12,55 s : le slogan sort du flou, mot à mot (tenu plus de 2 s)
     tl.fromTo(
       "#ec-slogan span",
-      { opacity: 0, scale: 1.06, filter: "blur(8px)" },
-      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.06 },
-      0.6,
+      { opacity: 0, scale: 1.06, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.05 },
+      0.65,
     );
 
     window.__timelines["endcard"] = tl;

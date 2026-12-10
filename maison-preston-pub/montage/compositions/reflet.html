@@ -15,9 +15,9 @@
       background: linear-gradient(
         115deg,
         transparent 0%,
-        transparent calc(var(--shimmer-pos) - 11%),
-        rgba(255, 248, 240, 0.5) var(--shimmer-pos),
-        transparent calc(var(--shimmer-pos) + 11%),
+        transparent calc(var(--shimmer-pos) - 8%),
+        rgba(255, 248, 240, 0.2) var(--shimmer-pos),
+        transparent calc(var(--shimmer-pos) + 8%),
         transparent 100%
       );
     }
@@ -29,8 +29,8 @@
 
   <script>
     const tl = gsap.timeline({ paused: true });
-    // Passage au centre de la lunette vers 0,60 s
-    tl.fromTo("#rf-band", { "--shimmer-pos": "-25%" }, { "--shimmer-pos": "125%", duration: 0.95, ease: "power2.inOut" }, 0.12);
+    // Reflet atténué (v2) : passage discret et rapide, au centre de la lunette vers 0,33 s
+    tl.fromTo("#rf-band", { "--shimmer-pos": "-25%" }, { "--shimmer-pos": "125%", duration: 0.6, ease: "power2.inOut" }, 0.04);
     window.__timelines["reflet"] = tl;
   </script>
 </template>

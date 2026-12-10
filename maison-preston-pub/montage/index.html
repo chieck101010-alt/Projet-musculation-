@@ -92,42 +92,42 @@
     >
       <div id="ground"></div>
 
-      <!-- 0,00–4,40 : accroche, désassemblage, plongée -->
+      <!-- 0,00–4,00 : accroche, désassemblage, plongée -->
       <div class="cam" id="cam-a">
         <video
           id="plate-a"
           class="clip"
           src="assets/plates/plateA_accroche_desassemblage.mp4"
           data-start="0"
-          data-duration="4.4"
+          data-duration="4"
           data-track-index="0"
           muted
           playsinline
         ></video>
       </div>
 
-      <!-- 4,16–7,84 : le cœur (macro) -->
+      <!-- 3,76–6,84 : le cœur (macro), plein écran 4,00–6,60 -->
       <div class="cam" id="cam-b">
         <video
           id="plate-b"
           class="clip"
           src="assets/plates/plateB_macro.mp4"
-          data-start="4.16"
-          data-duration="3.68"
+          data-start="3.76"
+          data-duration="3.08"
           data-track-index="1"
           muted
           playsinline
         ></video>
       </div>
 
-      <!-- 7,60–10,00 : remontée et réassemblage -->
+      <!-- 6,60–10,00 : remontée et réassemblage (verre posé à 9,84) -->
       <div class="cam" id="cam-c">
         <video
           id="plate-c"
           class="clip"
           src="assets/plates/plateC_reassemblage.mp4"
-          data-start="7.6"
-          data-duration="2.4"
+          data-start="6.6"
+          data-duration="3.4"
           data-track-index="0"
           muted
           playsinline
@@ -154,7 +154,7 @@
         data-composition-id="reflet"
         data-composition-src="compositions/reflet.html"
         data-start="0"
-        data-duration="1.4"
+        data-duration="0.8"
         data-track-index="2"
         data-track-kind="graphics"
         data-width="1080"
@@ -211,33 +211,35 @@
       const tl = gsap.timeline({ paused: true });
 
       // Mise à l'échelle autour d'un point : x = px * (1 - k), y = py * (1 - k)  (origine 0 0)
-      // --- Plate A : poussée lente (accroche + désassemblage), puis plongée dans le mouvement
+      // --- Plate A : poussée franche dès la 1re image (accroche), dérive lente pendant le ralenti
+      //     de la vue éclatée, puis plongée dans le mouvement. Échelle autour de (540, 900).
       tl.set("#cam-a", { x: 0, y: 0, scale: 1 }, 0);
-      tl.to("#cam-a", { x: -43.2, y: -72, scale: 1.08, duration: 4.0, ease: "sine.inOut" }, 0);
-      tl.to("#cam-a", { x: -335, y: -930, scale: 1.75, duration: 0.4, ease: "power3.in" }, 4.0);
+      tl.to("#cam-a", { x: -32.4, y: -54, scale: 1.06, duration: 0.7, ease: "power3.out" }, 0);
+      tl.to("#cam-a", { x: -54, y: -90, scale: 1.1, duration: 2.9, ease: "sine.inOut" }, 0.7);
+      tl.to("#cam-a", { x: -335, y: -930, scale: 1.75, duration: 0.4, ease: "power3.in" }, 3.6);
 
       // --- Plate B : la macro arrive légèrement grande et se pose, vit, puis repart
       tl.set("#cam-b", { x: -118.8, y: -211.2, scale: 1.22 }, 0);
-      tl.fromTo("#plate-b", { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power1.inOut" }, 4.16);
-      tl.to("#cam-b", { x: 0, y: 0, scale: 1, duration: 0.59, ease: "power3.out" }, 4.16);
-      tl.to("#cam-b", { x: -24.3, y: -43.2, scale: 1.045, duration: 2.85, ease: "sine.inOut" }, 4.75);
-      tl.to("#cam-b", { x: 64.8, y: 115.2, scale: 0.88, duration: 0.24, ease: "power3.in" }, 7.6);
-      tl.to("#plate-b", { opacity: 0, duration: 0.22, ease: "power1.in" }, 7.62);
+      tl.fromTo("#plate-b", { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power1.inOut" }, 3.76);
+      tl.to("#cam-b", { x: 0, y: 0, scale: 1, duration: 0.59, ease: "power3.out" }, 3.76);
+      tl.to("#cam-b", { x: -24.3, y: -43.2, scale: 1.045, duration: 2.25, ease: "sine.inOut" }, 4.35);
+      tl.to("#cam-b", { x: 64.8, y: 115.2, scale: 0.88, duration: 0.24, ease: "power3.in" }, 6.6);
+      tl.to("#plate-b", { opacity: 0, duration: 0.22, ease: "power1.in" }, 6.62);
 
       // --- Plate C : on ressort du mouvement, puis la caméra recule pendant le réassemblage
       //     et se pose exactement sur le cadrage de la rotation (raccord invisible à 10,00 s)
       tl.set("#cam-c", { x: -260, y: -768, scale: 1.6 }, 0);
-      tl.to("#cam-c", { x: -32.4, y: -54, scale: 1.06, duration: 0.4, ease: "power3.out" }, 7.6);
-      tl.to("#cam-c", { x: 1.1, y: 3.9, scale: 0.996, duration: 1.84, ease: "power2.inOut" }, 8.0);
+      tl.to("#cam-c", { x: -32.4, y: -54, scale: 1.06, duration: 0.4, ease: "power3.out" }, 6.6);
+      tl.to("#cam-c", { x: 1.1, y: 3.9, scale: 0.996, duration: 2.84, ease: "power2.inOut" }, 7.0);
 
-      // --- Plate D : rotation intacte ; à 11,30 s recul doux (échelle uniforme) pour laisser la place à la signature.
-      //     Les bords de l'image (boîtier coupé par le cadre en fin de plan) se fondent dans le noir.
+      // --- Plate D : rotation intacte (vitesse d'origine). Cadrage final repris de la version hybride :
+      //     boîtier en haut (sommet vers y 115), bracelet qui se fond vers y 1 280, signature dessous.
+      //     Bas du cadre source maintenu à y 1 280 : y = 1280 - 1920k ; boîtier centré : x = 540 - 500k.
       tl.set("#cam-d", { x: 0, y: 0, scale: 1, "--mx": "0%", "--mt": "0%", "--mb": "100%", "--mb2": "100%" }, 0);
-      //     Boîtier maintenu centré en (540, 575) : x = 540 - 500k, y = 575 - 1000k.
-      tl.to("#cam-d", { x: 265, y: 25, scale: 0.55, duration: 1.2, ease: "power2.inOut" }, 11.3);
-      tl.to("#cam-d", { "--mx": "12%", "--mt": "14%", "--mb": "82%", "--mb2": "89%", duration: 0.9, ease: "power2.inOut" }, 11.3);
-      //     12,50–15,00 : léger recul continu qui compense la poussée du plan source (la montre ne grossit plus vers la signature)
-      tl.to("#cam-d", { x: 295, y: 85, scale: 0.49, duration: 2.5, ease: "sine.inOut" }, 12.5);
+      tl.to("#cam-d", { x: 115, y: -352, scale: 0.85, duration: 1.0, ease: "power2.inOut" }, 11.4);
+      tl.to("#cam-d", { "--mx": "6%", "--mb": "90%", duration: 0.9, ease: "power2.inOut" }, 11.4);
+      //     12,40–15,00 : léger recul qui compense l'avancée du plan source (taille du boîtier stable)
+      tl.to("#cam-d", { x: 160, y: -179.2, scale: 0.76, duration: 2.6, ease: "sine.inOut" }, 12.4);
 
       window.__timelines["main"] = tl;
     </script>

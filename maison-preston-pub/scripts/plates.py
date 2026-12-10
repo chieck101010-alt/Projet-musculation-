@@ -155,63 +155,118 @@ def speed_of(fn, T, h=0.5 / FPS):
     return (fn(T + h) - fn(T - h)) / (2 * h)
 
 
-# Plate A : accroche + désassemblage + entrée de plongée (0,00 -> 4,40 s)
+# ---------------------------------------------------------------- version 2 (corrections client)
+# Ouverture plus nerveuse, macro raccourcie (2,6 s), réassemblage plus posé,
+# étoile lumineuse de Hero_4 atténuée. La rotation finale reste à vitesse d'origine.
+
+# Plate A : accroche + désassemblage + entrée de plongée (0,00 -> 4,00 s)
+#   0,00-0,28 : montre assemblée (miniature) ; 0,28-3,60 : désassemblage, départ à ~3x puis
+#   décélération jusqu'au ralenti sur la vue éclatée ; 3,60-4,00 : plongée.
+def _table_a():
+    T = np.arange(0.0, 3.6005, 0.0005)
+    u = np.clip((T - 0.28) / 0.12, 0, 1)
+    r = u * u * (3 - 2 * u) * (0.10 + 0.90 * np.exp(-np.clip(T - 0.40, 0, None) / 0.85))
+    v = r * (3.65 / np.trapezoid(r, T))
+    s = 3.95 - np.concatenate([[0.0], np.cumsum((v[1:] + v[:-1]) / 2 * 0.0005)])
+    return T, s
+
+
+TA, SA = _table_a()
+
+
 def map_a(T):
-    if T < 1.20:
-        return 5.10 - (T / 1.20) * (5.10 - 3.95)
-    if T < 4.00:
-        u = (T - 1.20) / 2.80
-        e = 0.55 * u + 0.45 * smoothstep(u)
-        return 3.95 - (3.95 - 0.30) * e
-    return 0.30 - 0.30 * (T - 4.00) / 0.40
+    if T < 0.28:
+        return 4.40 - (T / 0.28) * 0.45
+    if T < 3.60:
+        return float(np.interp(T, TA, SA))
+    return 0.30 - 0.30 * (T - 3.60) / 0.40
 
 
 def plate_a(src):
-    for f in range(0, 110):
+    for f in range(0, 100):
         T = f / FPS
         img = src.sample_blur(map_a(T), speed_of(map_a, T))
-        if T >= 4.12:  # flou de zoom croissant vers le mouvement
-            img = zoom_blur(img, 0.10 * smoothstep((T - 4.12) / 0.28))
+        if T >= 3.72:  # flou de zoom croissant vers le mouvement
+            img = zoom_blur(img, 0.10 * smoothstep((T - 3.72) / 0.28))
         yield img
 
 
-# Plate B : macro (4,16 -> 7,84 s), mise au point à l'entrée, flou à la sortie
+# Plate B : macro (3,76 -> 6,84 s), plein écran de 4,00 à 6,60 s (2,6 s au lieu de 3,2 s)
 def plate_b(src):
-    for f in range(104, 196):
+    for f in range(94, 171):
         T = f / FPS
-        img = src.sample(0.40 + (T - 4.40))
-        sigma = 9.0 * (1 - smoothstep((T - 4.16) / 0.60)) + 8.0 * smoothstep((T - 7.55) / 0.29)
+        img = src.sample(0.40 + (T - 4.00))
+        sigma = 9.0 * (1 - smoothstep((T - 3.76) / 0.60)) + 8.0 * smoothstep((T - 6.55) / 0.29)
         img = defocus(img, sigma)
-        zb = 0.07 * (1 - smoothstep((T - 4.16) / 0.30)) + 0.05 * smoothstep((T - 7.60) / 0.24)
+        zb = 0.07 * (1 - smoothstep((T - 3.76) / 0.30)) + 0.05 * smoothstep((T - 6.60) / 0.24)
         img = zoom_blur(img, zb, center=(W / 2, H / 2))
         yield img
 
 
-# Plate C : retour sur la vue éclatée + réassemblage (7,60 -> 10,00 s)
-EASE_C = bezier_ease(0.32, 0.0, 0.22, 1.0)
+# Plate C : retour sur la vue éclatée + réassemblage (6,60 -> 10,00 s), verre posé à 9,84 s.
+# Courbe qui accélère jusqu'au verrouillage : les pièces convergent de plus en plus vite et le
+# verre se pose net (vitesse ~2,5x à l'arrivée), pile sur le « clac » du son.
+EASE_C = bezier_ease(0.50, 0.05, 0.85, 0.70)
 
 
 def map_c(T):
-    if T < 8.00:
+    if T < 7.00:
         return 0.30
     if T < 9.84:
-        return 0.30 + (3.90 - 0.30) * EASE_C((T - 8.00) / 1.84)
+        return 0.30 + (3.90 - 0.30) * EASE_C((T - 7.00) / 2.84)
     return 3.90 + 0.08 * (T - 9.84) / 0.16
 
 
 def plate_c(src):
-    for f in range(190, 250):
+    for f in range(165, 250):
         T = f / FPS
         img = src.sample_blur(map_c(T), speed_of(map_c, T))
-        if T < 7.96:
-            img = zoom_blur(img, 0.10 * (1 - smoothstep((T - 7.60) / 0.36)))
+        if T < 6.96:
+            img = zoom_blur(img, 0.10 * (1 - smoothstep((T - 6.60) / 0.36)))
         yield img
 
 
-# Plate D : rotation finale, vitesse d'origine (10,00 -> 15,00 s)
+# Plate D : rotation finale, vitesse d'origine (10,00 -> 15,00 s).
+# L'éclat en étoile du rendu CGI (coin de la lunette, images 4 à 19) est atténué de 80 % :
+# on reconstruit l'image « sans étoile » par interpolation entre les images 3 et 20,
+# puis on retire 80 % de la lumière en excès, uniquement autour de l'étoile.
+STAR_C, STAR_R0, STAR_R1, STAR_ALPHA = (270.0, 724.0), 190.0, 290.0, 0.80
+
+
 def plate_d(src):
+    a, b = 3, 20
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    ga = cv2.cvtColor(cv2.resize(src.frames[a], (W // 2, H // 2)), cv2.COLOR_BGR2GRAY)
+    gb = cv2.cvtColor(cv2.resize(src.frames[b], (W // 2, H // 2)), cv2.COLOR_BGR2GRAY)
+    fab = cv2.resize(dis.calc(ga, gb, None), (W, H)) * 2.0
+    fba = cv2.resize(dis.calc(gb, ga, None), (W, H)) * 2.0
+    gx, gy = GRID
+    r = np.hypot(gx - STAR_C[0], gy - STAR_C[1])
+    mask = (1 - smoothstep_arr((r - STAR_R0) / (STAR_R1 - STAR_R0)))[..., None]
     for f in range(250, 375):
-        yield src.sample((f - 250) / FPS)
+        k = f - 250
+        img = src.sample(k / FPS)
+        if a < k < b:
+            w = np.float32((k - a) / (b - a))
+            A = cv2.remap(src.frames[a], (gx - w * fab[..., 0]).astype(np.float32), (gy - w * fab[..., 1]).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            B = cv2.remap(src.frames[b], (gx - (1 - w) * fba[..., 0]).astype(np.float32), (gy - (1 - w) * fba[..., 1]).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            clean = (1 - w) * A.astype(np.float32) + w * B.astype(np.float32)
+            diff = img - clean
+            # Sur le fond noir : les rayons fins sont retirés finement (l'image propre y est noire).
+            # Sur le métal : seul le halo diffus est retiré (différence très floutée), pour ne pas
+            # créer de fantômes sur les arêtes qui ont bougé entre les images 3 et 20.
+            lum = cv2.GaussianBlur(cv2.cvtColor(np.clip(clean, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 6)
+            wb = (1 - smoothstep_arr((lum - 12.0) / 30.0))[..., None]
+            fine = cv2.GaussianBlur(np.clip(diff, 0, None), (0, 0), 1.2)
+            soft = np.clip(cv2.GaussianBlur(diff, (0, 0), 14), 0, None)
+            excess = wb * fine + (1 - wb) * soft
+            img = img - STAR_ALPHA * mask * excess
+        yield img
+
+
+def smoothstep_arr(u):
+    u = np.clip(u, 0.0, 1.0)
+    return u * u * (3 - 2 * u)
 
 
 if __name__ == "__main__":
@@ -221,14 +276,14 @@ if __name__ == "__main__":
         asm = Source("Assembly")
         report["Assembly"] = asm.dups
         if "a" in which:
-            write_plate("plateA_accroche_desassemblage", plate_a(asm), 110)
+            write_plate("plateA_accroche_desassemblage", plate_a(asm), 100)
         if "c" in which:
-            write_plate("plateC_reassemblage", plate_c(asm), 60)
+            write_plate("plateC_reassemblage", plate_c(asm), 85)
         del asm
     if "b" in which:
         mac = Source("Macro1")
         report["Macro1"] = mac.dups
-        write_plate("plateB_macro", plate_b(mac), 92)
+        write_plate("plateB_macro", plate_b(mac), 77)
         del mac
     if "d" in which:
         hero = Source("Hero_4")

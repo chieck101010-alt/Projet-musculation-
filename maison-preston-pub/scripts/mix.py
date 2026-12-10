@@ -21,22 +21,23 @@ DUR = 15.0
 
 # (fichier, début dans la vidéo en s, gain dB, [début, fin] dans le fichier ou None, fondu de sortie s)
 PISTES = [
-    ("tick_open_2.mp3", 0.00, -3, (0.19, 0.50), 0.05),   # tic d'ouverture (transitoire à 0,04 s)
-    ("glint_1.mp3", 0.00, -8, None, 0.3),                 # ting cristallin, crête 0,64 s (reflet)
-    ("unlock_2.mp3", 1.20, -8, None, 0.2),                # déclic de déverrouillage à 1,31 s
-    ("parts_1.mp3", 1.85, -2, None, 0.3),                 # pièces qui se séparent
-    ("whoosh_in_1.mp3", 4.08, -9, None, 0.1),             # plongée, crête 4,28 s
-    ("balance_1.mp3", 4.30, -4, (0.0, 3.35), 0.25),       # tic-tac du balancier (macro)
-    ("gears_1.mp3", 4.40, -12, (0.0, 3.25), 0.25),        # rouages
-    ("whoosh_out_1.mp3", 7.42, -10, None, 0.1),           # remontée, crête 7,83 s
-    ("reassembly_2.mp3", 7.62, -2, None, 0.15),           # cascade de réassemblage
-    ("lock_2.mp3", 9.26, -6, None, 0.1),                  # clac (corps), transitoire 9,88 s
-    ("lock_1.mp3", 9.80, 0, None, 0.1),                   # clac (attaque), transitoire 9,88 s
-    ("impact_1.mp3", 9.97, -12, None, 0.6),               # impact grave du raccord, crête 10,06 s
-    ("rotation_1.mp3", 10.30, 2, None, 0.6),              # frottement métallique discret
-    ("logo_2.mp3", 12.20, -6, None, 0.2),                 # signature : impact feutré 12,22 s
-    ("logo_1.mp3", 12.22, -8, None, 0.5),                 # signature : carillon métallique
-    ("glint_2.mp3", 12.70, -12, None, 0.3),               # reflet qui traverse la couronne (12,50–13,25 s)
+    # v2 : chaque attaque est calée sur l'événement mesuré dans l'image (flux d'images, voir controle_qualite.py)
+    ("tick_open_2.mp3", 0.00, -3, (0.19, 0.50), 0.05),   # tic d'ouverture, attaque 0,03 s (1re image)
+    ("glint_1.mp3", 0.00, -14, (0.07, 2.00), 0.3),       # ting du reflet atténué, crête 0,34 s (passage sur la lunette)
+    ("unlock_2.mp3", 0.29, -8, None, 0.2),                # déclic, attaque 0,37 s = verre qui décolle (mouvement dès 0,36 s)
+    ("parts_1.mp3", 0.36, -2, None, 0.3),                 # pièces qui se séparent, attaques 0,74 et 1,02 s (pic de mouvement 0,72-0,90 s)
+    ("whoosh_in_1.mp3", 3.65, -9, None, 0.1),             # plongée, crête 3,84 s (pic de mouvement 3,84 s)
+    ("balance_1.mp3", 3.90, -4, (0.0, 2.75), 0.25),       # tic-tac du balancier (macro 3,76-6,84 s)
+    ("gears_1.mp3", 3.95, -12, (0.0, 2.65), 0.25),        # rouages
+    ("whoosh_out_1.mp3", 6.44, -10, None, 0.1),           # remontée, crête 6,84 s (pic de mouvement 6,84 s)
+    ("reassembly_2.mp3", 7.25, -2, None, 0.15),           # cascade de réassemblage, cliquetis 7,42-9,43 s (convergence)
+    ("lock_2.mp3", 9.26, -6, None, 0.1),                  # clac (corps), crête 9,88 s
+    ("lock_1.mp3", 9.81, 0, None, 0.1),                   # clac (attaque) 9,88 s = verre posé (arrêt net 9,84-9,88 s)
+    ("impact_1.mp3", 9.97, -12, None, 0.6),               # impact grave du raccord, crête 10,05 s
+    ("rotation_1.mp3", 10.30, 2, None, 0.6),              # frottement métallique discret (rotation + montée caméra)
+    ("logo_2.mp3", 12.30, -6, None, 0.2),                 # signature : impact feutré 12,34 s (couronne à 12,30 s)
+    ("logo_1.mp3", 12.32, -8, None, 0.5),                 # signature : carillon métallique
+    ("glint_2.mp3", 12.64, -12, None, 0.3),               # reflet au centre de la couronne, crête 12,97 s
 ]
 MUSIQUE = ("musique_3.mp3", 0.40)  # décalée : sommet vers 11,4–11,9 s, résolution sous le logo
 
